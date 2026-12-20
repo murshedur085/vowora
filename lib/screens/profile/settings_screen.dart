@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/vowora_constants.dart';
 import '../../core/services/supabase_service.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../routes/app_routes.dart';
@@ -29,20 +30,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          backgroundColor: VoworaColors.darkCardBackground,
+          backgroundColor: StudioTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(22),
-            side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+            side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.4)),
           ),
-          title: Text('Google OAuth Account', style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold)),
+          title: Text('Google OAuth Account', style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontWeight: FontWeight.bold)),
           content: Text(
             'You signed in using Google OAuth. Password and security options are managed directly through your Google Account.',
-            style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 13, height: 1.45),
+            style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 13, height: 1.45),
           ),
           actions: [
             ElevatedButton(
               onPressed: () => Navigator.pop(context),
-              style: ElevatedButton.styleFrom(backgroundColor: VoworaColors.champagneGold, foregroundColor: VoworaColors.darkBackground),
+              style: ElevatedButton.styleFrom(backgroundColor: StudioTheme.accent, foregroundColor: Colors.white),
               child: Text('Got It', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
             ),
           ],
@@ -61,7 +62,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: VoworaColors.darkCardBackground,
+      backgroundColor: StudioTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -85,13 +86,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Text(
                         'Change Password 🔒',
                         style: GoogleFonts.playfairDisplay(
-                          color: VoworaColors.textPrimary,
+                          color: StudioTheme.ink,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.close_rounded, color: VoworaColors.textSecondary),
+                        icon: const Icon(Icons.close_rounded, color: StudioTheme.muted),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ],
@@ -100,15 +101,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextField(
                     controller: currentPassCtrl,
                     obscureText: obscureCurrent,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: StudioTheme.ink),
                     decoration: InputDecoration(
                       labelText: 'Current Password',
-                      labelStyle: const TextStyle(color: Colors.white70),
+                      labelStyle: const TextStyle(color: StudioTheme.muted),
                       filled: true,
-                      fillColor: Colors.white.withValues(alpha: 0.08),
+                      fillColor: StudioTheme.tint,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                       suffixIcon: IconButton(
-                        icon: Icon(obscureCurrent ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: Colors.white60),
+                        icon: Icon(obscureCurrent ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: StudioTheme.muted),
                         onPressed: () => setModalState(() => obscureCurrent = !obscureCurrent),
                       ),
                     ),
@@ -117,15 +118,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextField(
                     controller: newPassCtrl,
                     obscureText: obscureNew,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: StudioTheme.ink),
                     decoration: InputDecoration(
                       labelText: 'New Password',
-                      labelStyle: const TextStyle(color: Colors.white70),
+                      labelStyle: const TextStyle(color: StudioTheme.muted),
                       filled: true,
-                      fillColor: Colors.white.withValues(alpha: 0.08),
+                      fillColor: StudioTheme.tint,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                       suffixIcon: IconButton(
-                        icon: Icon(obscureNew ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: Colors.white60),
+                        icon: Icon(obscureNew ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: StudioTheme.muted),
                         onPressed: () => setModalState(() => obscureNew = !obscureNew),
                       ),
                     ),
@@ -134,15 +135,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   TextField(
                     controller: confirmPassCtrl,
                     obscureText: obscureConfirm,
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: StudioTheme.ink),
                     decoration: InputDecoration(
                       labelText: 'Confirm New Password',
-                      labelStyle: const TextStyle(color: Colors.white70),
+                      labelStyle: const TextStyle(color: StudioTheme.muted),
                       filled: true,
-                      fillColor: Colors.white.withValues(alpha: 0.08),
+                      fillColor: StudioTheme.tint,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                       suffixIcon: IconButton(
-                        icon: Icon(obscureConfirm ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: Colors.white60),
+                        icon: Icon(obscureConfirm ? Icons.visibility_off_rounded : Icons.visibility_rounded, color: StudioTheme.muted),
                         onPressed: () => setModalState(() => obscureConfirm = !obscureConfirm),
                       ),
                     ),
@@ -181,8 +182,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoworaColors.champagneGold,
-                        foregroundColor: VoworaColors.darkBackground,
+                        backgroundColor: StudioTheme.accent,
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                       ),
                       child: Text(
@@ -212,7 +213,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     showModalBottomSheet(
       context: context,
-      backgroundColor: VoworaColors.darkCardBackground,
+      backgroundColor: StudioTheme.surface,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder: (context) => const _MfaStatusBottomSheet(),
@@ -225,52 +226,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final user = authProvider.userProfile;
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.canvas,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.canvas,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: VoworaColors.textPrimary, size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.ink, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Settings',
           style: GoogleFonts.playfairDisplay(
-            color: VoworaColors.textPrimary,
+            color: StudioTheme.ink,
             fontSize: 20,
             fontWeight: FontWeight.bold,
-          ),
-        ),
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(color: Colors.black.withValues(alpha: 0.35)),
           ),
         ),
       ),
       body: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/wedding_background.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.5),
-                    Colors.black.withValues(alpha: 0.78),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
           SafeArea(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -278,7 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text(
                   'Personalize your experience.',
                   style: GoogleFonts.plusJakartaSans(
-                    color: VoworaColors.textSecondary,
+                    color: StudioTheme.muted,
                     fontSize: 13,
                   ),
                 ),
@@ -309,7 +283,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       subtitle: _selectedLanguage,
                       trailing: Text(
                         _selectedLanguage,
-                        style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: GoogleFonts.plusJakartaSans(color: StudioTheme.accent, fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                       onTap: () => _showLanguageDialog(context),
                     ),
@@ -320,7 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       subtitle: _selectedTheme,
                       trailing: Text(
                         _selectedTheme,
-                        style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 12, fontWeight: FontWeight.bold),
+                        style: GoogleFonts.plusJakartaSans(color: StudioTheme.accent, fontSize: 12, fontWeight: FontWeight.bold),
                       ),
                       onTap: () => _showThemeDialog(context),
                     ),
@@ -402,7 +376,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('Contact support at ${VoworaConstants.supportEmail}', style: GoogleFonts.plusJakartaSans()),
-                            backgroundColor: VoworaColors.champagneGold,
+                            backgroundColor: StudioTheme.accent,
                           ),
                         );
                       },
@@ -429,7 +403,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Text(
       title,
       style: GoogleFonts.plusJakartaSans(
-        color: VoworaColors.champagneGold,
+        color: StudioTheme.accent,
         fontSize: 11,
         fontWeight: FontWeight.bold,
         letterSpacing: 1.5,
@@ -445,14 +419,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(22),
-            color: VoworaColors.darkCardBackground.withValues(alpha: 0.65),
+            color: StudioTheme.surface.withValues(alpha: 0.65),
             border: Border.all(
-              color: VoworaColors.champagneGold.withValues(alpha: 0.3),
+              color: StudioTheme.accent.withValues(alpha: 0.3),
               width: 1.1,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.25),
+                color: StudioTheme.surface,
                 blurRadius: 16,
                 offset: const Offset(0, 6),
               ),
@@ -482,11 +456,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.18),
+                  color: StudioTheme.accent.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.35)),
+                  border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.35)),
                 ),
-                child: Icon(icon, color: VoworaColors.champagneGold, size: 18),
+                child: Icon(icon, color: StudioTheme.accent, size: 18),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -496,7 +470,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Text(
                       title,
                       style: GoogleFonts.playfairDisplay(
-                        color: VoworaColors.textPrimary,
+                        color: StudioTheme.ink,
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
@@ -505,14 +479,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     Text(
                       subtitle,
                       style: GoogleFonts.plusJakartaSans(
-                        color: VoworaColors.textSecondary,
+                        color: StudioTheme.muted,
                         fontSize: 11,
                       ),
                     ),
                   ],
                 ),
               ),
-              trailing ?? const Icon(Icons.chevron_right_rounded, color: VoworaColors.textSecondary, size: 18),
+              trailing ?? const Icon(Icons.chevron_right_rounded, color: StudioTheme.muted, size: 18),
             ],
           ),
         ),
@@ -534,11 +508,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: VoworaColors.champagneGold.withValues(alpha: 0.18),
+              color: StudioTheme.accent.withValues(alpha: 0.18),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.35)),
+              border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.35)),
             ),
-            child: Icon(icon, color: VoworaColors.champagneGold, size: 18),
+            child: Icon(icon, color: StudioTheme.accent, size: 18),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -548,7 +522,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text(
                   title,
                   style: GoogleFonts.playfairDisplay(
-                    color: VoworaColors.textPrimary,
+                    color: StudioTheme.ink,
                     fontSize: 15,
                     fontWeight: FontWeight.bold,
                   ),
@@ -557,7 +531,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 Text(
                   subtitle,
                   style: GoogleFonts.plusJakartaSans(
-                    color: VoworaColors.textSecondary,
+                    color: StudioTheme.muted,
                     fontSize: 11,
                   ),
                 ),
@@ -567,10 +541,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Switch.adaptive(
             value: value,
             onChanged: onChanged,
-            activeThumbColor: VoworaColors.darkBackground,
-            activeTrackColor: VoworaColors.champagneGold,
-            inactiveThumbColor: VoworaColors.textSecondary,
-            inactiveTrackColor: Colors.white24,
+            activeThumbColor: StudioTheme.canvas,
+            activeTrackColor: StudioTheme.accent,
+            inactiveThumbColor: StudioTheme.muted,
+            inactiveTrackColor: StudioTheme.border,
           ),
         ],
       ),
@@ -581,7 +555,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Divider(
       height: 1,
       thickness: 1,
-      color: Colors.white.withValues(alpha: 0.08),
+      color: StudioTheme.tint,
       indent: 58,
     );
   }
@@ -590,18 +564,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: VoworaColors.darkCardBackground,
+        backgroundColor: StudioTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+          side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.4)),
         ),
-        title: Text('Select Language', style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text('Select Language', style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: ['English (US)', 'বাংলা (Bangla)', 'Spanish (Español)', 'French (Français)'].map((lang) {
             return ListTile(
-              title: Text(lang, style: GoogleFonts.plusJakartaSans(color: Colors.white)),
-              trailing: _selectedLanguage == lang ? const Icon(Icons.check, color: VoworaColors.champagneGold) : null,
+              title: Text(lang, style: GoogleFonts.plusJakartaSans(color: StudioTheme.ink)),
+              trailing: _selectedLanguage == lang ? const Icon(Icons.check, color: StudioTheme.accent) : null,
               onTap: () {
                 setState(() => _selectedLanguage = lang);
                 Navigator.pop(context);
@@ -620,18 +594,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: VoworaColors.darkCardBackground,
+        backgroundColor: StudioTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+          side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.4)),
         ),
-        title: Text('Select Appearance', style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold)),
+        title: Text('Select Appearance', style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: ['Dark Luxury', 'Light Elegant', 'System Default'].map((theme) {
             return ListTile(
-              title: Text(theme, style: GoogleFonts.plusJakartaSans(color: Colors.white)),
-              trailing: _selectedTheme == theme ? const Icon(Icons.check, color: VoworaColors.champagneGold) : null,
+              title: Text(theme, style: GoogleFonts.plusJakartaSans(color: StudioTheme.ink)),
+              trailing: _selectedTheme == theme ? const Icon(Icons.check, color: StudioTheme.accent) : null,
               onTap: () {
                 setState(() => _selectedTheme = theme);
                 Navigator.pop(context);
@@ -688,27 +662,27 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialogState) => AlertDialog(
-          backgroundColor: VoworaColors.darkCardBackground,
+          backgroundColor: StudioTheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(22),
             side: BorderSide(color: VoworaColors.error.withValues(alpha: 0.5)),
           ),
-          title: Text('Disable Two-Step Verification', style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold)),
+          title: Text('Disable Two-Step Verification', style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontWeight: FontWeight.bold)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('For security, enter your account password and a current 6-digit authenticator code to disable MFA.', style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12.5, height: 1.4)),
+              Text('For security, enter your account password and a current 6-digit authenticator code to disable MFA.', style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12.5, height: 1.4)),
               const SizedBox(height: 14),
               TextField(
                 controller: passwordCtrl,
                 obscureText: true,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: StudioTheme.ink),
                 decoration: InputDecoration(
                   labelText: 'Current Password',
-                  labelStyle: const TextStyle(color: Colors.white70),
+                  labelStyle: const TextStyle(color: StudioTheme.muted),
                   filled: true,
-                  fillColor: Colors.white.withValues(alpha: 0.08),
+                  fillColor: StudioTheme.tint,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                 ),
               ),
@@ -717,13 +691,13 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
                 controller: codeCtrl,
                 keyboardType: TextInputType.number,
                 maxLength: 6,
-                style: const TextStyle(color: Colors.white, letterSpacing: 4.0),
+                style: const TextStyle(color: StudioTheme.ink, letterSpacing: 4.0),
                 decoration: InputDecoration(
                   labelText: '6-Digit Authenticator Code',
-                  labelStyle: const TextStyle(color: Colors.white70),
+                  labelStyle: const TextStyle(color: StudioTheme.muted),
                   counterText: '',
                   filled: true,
-                  fillColor: Colors.white.withValues(alpha: 0.08),
+                  fillColor: StudioTheme.tint,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
                 ),
               ),
@@ -732,7 +706,7 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text('Cancel', style: GoogleFonts.plusJakartaSans(color: Colors.white60)),
+              child: Text('Cancel', style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted)),
             ),
             ElevatedButton(
               onPressed: isLoading ? null : () async {
@@ -797,32 +771,32 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
             children: [
               Text(
                 'Two-Step Verification (MFA)',
-                style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 20, fontWeight: FontWeight.bold),
               ),
               IconButton(
-                icon: const Icon(Icons.close_rounded, color: Colors.white60),
+                icon: const Icon(Icons.close_rounded, color: StudioTheme.muted),
                 onPressed: () => Navigator.pop(context),
               ),
             ],
           ),
           const SizedBox(height: 16),
           _isLoading
-              ? const Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator(color: VoworaColors.champagneGold)))
+              ? const Center(child: Padding(padding: EdgeInsets.all(30), child: CircularProgressIndicator(color: StudioTheme.accent)))
               : Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: _factors.isNotEmpty ? VoworaColors.champagneGold.withValues(alpha: 0.15) : Colors.white10,
+                        color: _factors.isNotEmpty ? StudioTheme.accent.withValues(alpha: 0.15) : StudioTheme.tint,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: _factors.isNotEmpty ? VoworaColors.champagneGold.withValues(alpha: 0.4) : Colors.white24),
+                        border: Border.all(color: _factors.isNotEmpty ? StudioTheme.accent.withValues(alpha: 0.4) : StudioTheme.border),
                       ),
                       child: Row(
                         children: [
                           Icon(
                             _factors.isNotEmpty ? Icons.verified_user_rounded : Icons.security_outlined,
-                            color: _factors.isNotEmpty ? VoworaColors.champagneGold : Colors.white60,
+                            color: _factors.isNotEmpty ? StudioTheme.accent : StudioTheme.muted,
                             size: 28,
                           ),
                           const SizedBox(width: 14),
@@ -832,12 +806,12 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
                               children: [
                                 Text(
                                   _factors.isNotEmpty ? 'Protected & Active (${_factors.length} Enrolled)' : 'Two-Step Verification Disabled',
-                                  style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),
+                                  style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 16, fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
                                   _factors.isNotEmpty ? 'Google Authenticator / Authy linked' : 'Enable 2FA to secure your account',
-                                  style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 11.5),
+                                  style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11.5),
                                 ),
                               ],
                             ),
@@ -857,8 +831,8 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
                           Navigator.push(context, MaterialPageRoute(builder: (_) => const MfaSetupScreen()));
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: VoworaColors.champagneGold,
-                          foregroundColor: VoworaColors.darkBackground,
+                          backgroundColor: StudioTheme.accent,
+                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                         ),
                         icon: const Icon(Icons.add_moderator_rounded, size: 18),
@@ -889,21 +863,21 @@ class _MfaStatusBottomSheetState extends State<_MfaStatusBottomSheet> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.4),
+                        color: StudioTheme.surface,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: Colors.white24),
+                        border: Border.all(color: StudioTheme.border),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Lost Authenticator Recovery Procedure:',
-                            style: GoogleFonts.playfairDisplay(color: VoworaColors.champagneGold, fontSize: 13, fontWeight: FontWeight.bold),
+                            style: GoogleFonts.playfairDisplay(color: StudioTheme.accent, fontSize: 13, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'If you lose access to your authenticator app, account recovery requires verification via our Support Hotline or Admin Edge Function (which securely unenrolls lost factors using Supabase Admin API). Password-only recovery is disabled to prevent unauthorized MFA bypass.',
-                            style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 11, height: 1.4),
+                            style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11, height: 1.4),
                           ),
                         ],
                       ),

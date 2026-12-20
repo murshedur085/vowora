@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../core/services/supabase_service.dart';
 import '../../providers/auth_provider.dart';
@@ -186,49 +187,25 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.canvas,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.canvas,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: VoworaColors.textPrimary, size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.ink, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Two-Step Verification',
           style: GoogleFonts.playfairDisplay(
-            color: VoworaColors.textPrimary,
+            color: StudioTheme.ink,
             fontSize: 20,
             fontWeight: FontWeight.bold,
-          ),
-        ),
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(color: Colors.black.withValues(alpha: 0.35)),
           ),
         ),
       ),
       body: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset('assets/images/wedding_background.png', fit: BoxFit.cover),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.5),
-                    Colors.black.withValues(alpha: 0.78),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -278,25 +255,25 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
-                  color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                  color: StudioTheme.surface.withValues(alpha: 0.7),
                   border: Border.all(
-                    color: VoworaColors.champagneGold.withValues(alpha: 0.35),
+                    color: StudioTheme.accent.withValues(alpha: 0.35),
                     width: 1.1,
                   ),
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.account_circle_outlined, color: VoworaColors.champagneGold, size: 48),
+                    const Icon(Icons.account_circle_outlined, color: StudioTheme.accent, size: 48),
                     const SizedBox(height: 12),
                     Text(
                       'Exploring in Guest Mode',
-                      style: GoogleFonts.playfairDisplay(color: VoworaColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 18, fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Sign in or create a free account to enable Two-Step Verification (TOTP MFA) and protect your wedding plans across devices.',
-                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 12.5, height: 1.45),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12.5, height: 1.45),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
@@ -306,8 +283,8 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                       child: ElevatedButton.icon(
                         onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: VoworaColors.champagneGold,
-                          foregroundColor: VoworaColors.darkBackground,
+                          backgroundColor: StudioTheme.accent,
+                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                         ),
                         icon: const Icon(Icons.login_rounded, size: 18),
@@ -343,25 +320,25 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                 padding: const EdgeInsets.all(22),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24),
-                  color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                  color: StudioTheme.surface.withValues(alpha: 0.7),
                   border: Border.all(
-                    color: VoworaColors.champagneGold.withValues(alpha: 0.35),
+                    color: StudioTheme.accent.withValues(alpha: 0.35),
                     width: 1.1,
                   ),
                 ),
                 child: Column(
                   children: [
-                    const Icon(Icons.verified_user_rounded, color: VoworaColors.champagneGold, size: 48),
+                    const Icon(Icons.verified_user_rounded, color: StudioTheme.accent, size: 48),
                     const SizedBox(height: 12),
                     Text(
                       'Verified via Google OAuth',
-                      style: GoogleFonts.playfairDisplay(color: VoworaColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 18, fontWeight: FontWeight.bold),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 8),
                     Text(
                       'Because you signed in using Google, password re-entry is skipped. Tap continue to generate your 2FA QR code.',
-                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 12.5, height: 1.45),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12.5, height: 1.45),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 20),
@@ -371,15 +348,15 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                       child: ElevatedButton(
                         onPressed: _isLoading ? null : _startTotpEnrollment,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: VoworaColors.champagneGold,
-                          foregroundColor: VoworaColors.darkBackground,
+                          backgroundColor: StudioTheme.accent,
+                          foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                         ),
                         child: _isLoading
                             ? const SizedBox(
                                 width: 20,
                                 height: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2, color: VoworaColors.darkBackground),
+                                child: CircularProgressIndicator(strokeWidth: 2, color: StudioTheme.canvas),
                               )
                             : Text('Generate 2FA QR Code', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 14)),
                       ),
@@ -412,9 +389,9 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
-                color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                color: StudioTheme.surface.withValues(alpha: 0.7),
                 border: Border.all(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.35),
+                  color: StudioTheme.accent.withValues(alpha: 0.35),
                   width: 1.1,
                 ),
               ),
@@ -424,21 +401,21 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                   TextField(
                     controller: _passwordController,
                     obscureText: _obscurePassword,
-                    style: GoogleFonts.plusJakartaSans(color: Colors.white),
+                    style: GoogleFonts.plusJakartaSans(color: StudioTheme.ink),
                     onChanged: (_) => _clearError(),
                     decoration: InputDecoration(
                       labelText: 'Current Password',
-                      labelStyle: GoogleFonts.plusJakartaSans(color: Colors.white70),
-                      prefixIcon: const Icon(Icons.lock_outline_rounded, color: VoworaColors.champagneGold),
+                      labelStyle: GoogleFonts.plusJakartaSans(color: StudioTheme.muted),
+                      prefixIcon: const Icon(Icons.lock_outline_rounded, color: StudioTheme.accent),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword ? Icons.visibility_off_rounded : Icons.visibility_rounded,
-                          color: Colors.white60,
+                          color: StudioTheme.muted,
                         ),
                         onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                       ),
                       filled: true,
-                      fillColor: Colors.white.withValues(alpha: 0.08),
+                      fillColor: StudioTheme.tint,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                     ),
                   ),
@@ -456,15 +433,15 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _handleReauthentication,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoworaColors.champagneGold,
-                        foregroundColor: VoworaColors.darkBackground,
+                        backgroundColor: StudioTheme.accent,
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                       ),
                       child: _isLoading
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: VoworaColors.darkBackground),
+                              child: CircularProgressIndicator(strokeWidth: 2, color: StudioTheme.canvas),
                             )
                           : Text(
                               'Verify & Continue',
@@ -501,9 +478,9 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
               padding: const EdgeInsets.all(22),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
-                color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                color: StudioTheme.surface.withValues(alpha: 0.7),
                 border: Border.all(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.35),
+                  color: StudioTheme.accent.withValues(alpha: 0.35),
                   width: 1.1,
                 ),
               ),
@@ -513,12 +490,12 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: StudioTheme.ink,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: VoworaColors.champagneGold, width: 2.0),
+                      border: Border.all(color: StudioTheme.accent, width: 2.0),
                       boxShadow: [
                         BoxShadow(
-                          color: VoworaColors.champagneGold.withValues(alpha: 0.3),
+                          color: StudioTheme.accent.withValues(alpha: 0.3),
                           blurRadius: 16,
                           offset: const Offset(0, 4),
                         ),
@@ -536,15 +513,15 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                   if (_secret != null && _secret!.isNotEmpty) ...[
                     Text(
                       'Manual Setup Key:',
-                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 12),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12),
                     ),
                     const SizedBox(height: 6),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.5),
+                        color: StudioTheme.surface,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+                        border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.4)),
                       ),
                       child: Row(
                         children: [
@@ -552,7 +529,7 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                             child: SelectableText(
                               _secret!,
                               style: GoogleFonts.firaCode(
-                                color: VoworaColors.champagneGold,
+                                color: StudioTheme.accent,
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 letterSpacing: 1.2,
@@ -560,14 +537,14 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                             ),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.copy_rounded, color: VoworaColors.champagneGold, size: 18),
+                            icon: const Icon(Icons.copy_rounded, color: StudioTheme.accent, size: 18),
                             tooltip: 'Copy Secret Key',
                             onPressed: () {
                               Clipboard.setData(ClipboardData(text: _secret!));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text('Secret key copied to clipboard', style: GoogleFonts.plusJakartaSans()),
-                                  backgroundColor: VoworaColors.darkCardBackground,
+                                  backgroundColor: StudioTheme.surface,
                                 ),
                               );
                             },
@@ -584,7 +561,7 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                     keyboardType: TextInputType.number,
                     maxLength: 6,
                     style: GoogleFonts.playfairDisplay(
-                      color: VoworaColors.champagneGold,
+                      color: StudioTheme.accent,
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 6.0,
@@ -593,12 +570,12 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                     onChanged: (_) => _clearError(),
                     decoration: InputDecoration(
                       labelText: 'Enter 6-Digit Authenticator Code',
-                      labelStyle: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 13, letterSpacing: 0),
+                      labelStyle: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 13, letterSpacing: 0),
                       hintText: '000000',
-                      hintStyle: GoogleFonts.plusJakartaSans(color: Colors.white24, letterSpacing: 6.0),
+                      hintStyle: GoogleFonts.plusJakartaSans(color: StudioTheme.border, letterSpacing: 6.0),
                       counterText: '',
                       filled: true,
-                      fillColor: Colors.white.withValues(alpha: 0.08),
+                      fillColor: StudioTheme.tint,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                     ),
                   ),
@@ -618,15 +595,15 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _handleVerifyTotpCode,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoworaColors.champagneGold,
-                        foregroundColor: VoworaColors.darkBackground,
+                        backgroundColor: StudioTheme.accent,
+                        foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
                       ),
                       child: _isLoading
                           ? const SizedBox(
                               width: 20,
                               height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2, color: VoworaColors.darkBackground),
+                              child: CircularProgressIndicator(strokeWidth: 2, color: StudioTheme.canvas),
                             )
                           : Text(
                               'Verify & Complete Setup',
@@ -688,7 +665,7 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
 
     // Fallback loading indicator if data is loading
     return const Center(
-      child: CircularProgressIndicator(color: VoworaColors.darkBackground),
+      child: CircularProgressIndicator(color: StudioTheme.canvas),
     );
   }
 
@@ -702,17 +679,17 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+            color: StudioTheme.accent.withValues(alpha: 0.2),
             shape: BoxShape.circle,
-            border: Border.all(color: VoworaColors.champagneGold, width: 2.0),
+            border: Border.all(color: StudioTheme.accent, width: 2.0),
           ),
-          child: const Icon(Icons.verified_user_rounded, color: VoworaColors.champagneGold, size: 54),
+          child: const Icon(Icons.verified_user_rounded, color: StudioTheme.accent, size: 54),
         ),
         const SizedBox(height: 20),
         Text(
           'Two-Step Verification Active ✨',
           style: GoogleFonts.playfairDisplay(
-            color: VoworaColors.textPrimary,
+            color: StudioTheme.ink,
             fontSize: 24,
             fontWeight: FontWeight.bold,
           ),
@@ -722,7 +699,7 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
         Text(
           'Your account is now securely protected with Two-Step Verification (TOTP MFA).',
           style: GoogleFonts.plusJakartaSans(
-            color: VoworaColors.textSecondary,
+            color: StudioTheme.muted,
             fontSize: 13,
             height: 1.45,
           ),
@@ -735,8 +712,8 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
           child: ElevatedButton(
             onPressed: () => Navigator.pop(context),
             style: ElevatedButton.styleFrom(
-              backgroundColor: VoworaColors.champagneGold,
-              foregroundColor: VoworaColors.darkBackground,
+              backgroundColor: StudioTheme.accent,
+              foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
             ),
             child: Text(
@@ -761,14 +738,14 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
           width: 32,
           height: 32,
           decoration: const BoxDecoration(
-            color: VoworaColors.champagneGold,
+            color: StudioTheme.accent,
             shape: BoxShape.circle,
           ),
           child: Center(
             child: Text(
               stepNumber,
               style: GoogleFonts.plusJakartaSans(
-                color: VoworaColors.darkBackground,
+                color: StudioTheme.canvas,
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
               ),
@@ -783,7 +760,7 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
               Text(
                 title,
                 style: GoogleFonts.playfairDisplay(
-                  color: VoworaColors.textPrimary,
+                  color: StudioTheme.ink,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -792,7 +769,7 @@ class _MfaSetupScreenState extends State<MfaSetupScreen> {
               Text(
                 subtitle,
                 style: GoogleFonts.plusJakartaSans(
-                  color: VoworaColors.textSecondary,
+                  color: StudioTheme.muted,
                   fontSize: 12.5,
                   height: 1.4,
                 ),

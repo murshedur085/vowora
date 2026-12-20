@@ -12,19 +12,23 @@ import 'screens/intro_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   // Safely initialize Supabase auth and postgres services
   await SupabaseService.initialize();
 
   runApp(const VoworaApp());
 }
 
-
 class VoworaApp extends StatelessWidget {
   const VoworaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    const introRoute = '/intro';
+    final routes = <String, WidgetBuilder>{
+      ...AppRoutes.routes,
+      introRoute: (context) => const IntroScreen(),
+    };
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
@@ -37,11 +41,19 @@ class VoworaApp extends StatelessWidget {
         title: 'VOWORA - Smart Wedding Planner',
         debugShowCheckedModeBanner: false,
         theme: VoworaTheme.lightTheme,
-        // show an enimated intro so this is used
-        initialRoute: '/intro',
-        routes: <String, WidgetBuilder>{
-          ...AppRoutes.routes,
-          '/intro': (context) => const IntroScreen(),
+        initialRoute: introRoute,
+        routes: routes,
+        onGenerateInitialRoutes: (initialRoute) {
+          // Keep the root Splash route from starting behind the animated Intro.
+          final name = routes.containsKey(initialRoute)
+              ? initialRoute
+              : introRoute;
+          return [
+            MaterialPageRoute<void>(
+              settings: RouteSettings(name: name),
+              builder: routes[name]!,
+            ),
+          ];
         },
       ),
     );

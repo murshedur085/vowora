@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
@@ -48,7 +48,7 @@ class _CateringStepViewState extends State<CateringStepView> {
           Text(
             'Step 5: Catering & Feast 🍽️',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -57,7 +57,7 @@ class _CateringStepViewState extends State<CateringStepView> {
           Text(
             'Select menu packages & guest count for instant cost calculation.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -67,9 +67,9 @@ class _CateringStepViewState extends State<CateringStepView> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
+              color: StudioTheme.weddingTint,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+              border: Border.all(color: StudioTheme.weddingBorder),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +80,7 @@ class _CateringStepViewState extends State<CateringStepView> {
                     Text(
                       'NUMBER OF GUESTS',
                       style: GoogleFonts.plusJakartaSans(
-                        color: VoworaColors.champagneGold,
+                        color: StudioTheme.weddingAccent,
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                       ),
@@ -88,7 +88,7 @@ class _CateringStepViewState extends State<CateringStepView> {
                     Text(
                       '$_guestCount Guests',
                       style: GoogleFonts.playfairDisplay(
-                        color: Colors.white,
+                        color: StudioTheme.weddingInk,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -100,8 +100,8 @@ class _CateringStepViewState extends State<CateringStepView> {
                   min: 50,
                   max: 1000,
                   divisions: 19,
-                  activeColor: VoworaColors.champagneGold,
-                  inactiveColor: Colors.white24,
+                  activeColor: StudioTheme.weddingAccent,
+                  inactiveColor: StudioTheme.weddingBorder,
                   onChanged: (val) {
                     setState(() {
                       _guestCount = val.toInt();
@@ -117,7 +117,7 @@ class _CateringStepViewState extends State<CateringStepView> {
           Text(
             'SELECT CATERING PACKAGE',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 11,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.5,
@@ -141,10 +141,10 @@ class _CateringStepViewState extends State<CateringStepView> {
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.08),
+                    color: StudioTheme.weddingTint,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
-                      color: isSel ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.18),
+                      color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                       width: isSel ? 2.0 : 1.0,
                     ),
                   ),
@@ -158,7 +158,7 @@ class _CateringStepViewState extends State<CateringStepView> {
                             child: Text(
                               pkg.packageName,
                               style: GoogleFonts.playfairDisplay(
-                                color: Colors.white,
+                                color: StudioTheme.weddingInk,
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -169,7 +169,7 @@ class _CateringStepViewState extends State<CateringStepView> {
                           Text(
                             '৳${pkg.perPersonPrice.toStringAsFixed(0)} / Plate',
                             style: GoogleFonts.playfairDisplay(
-                              color: VoworaColors.champagneGold,
+                              color: StudioTheme.weddingAccent,
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -177,7 +177,7 @@ class _CateringStepViewState extends State<CateringStepView> {
                         ],
                       ),
                       const SizedBox(height: 10),
-                      Divider(color: Colors.white.withValues(alpha: 0.12)),
+                      Divider(color: StudioTheme.weddingBorder),
                       const SizedBox(height: 6),
 
                       // Menu Items Summary
@@ -196,7 +196,7 @@ class _CateringStepViewState extends State<CateringStepView> {
           Text(
             'SPECIAL FOOD REQUIREMENTS',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 11,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.5,
@@ -205,14 +205,14 @@ class _CateringStepViewState extends State<CateringStepView> {
           const SizedBox(height: 8),
           TextField(
             controller: _specialReqCtrl,
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: StudioTheme.weddingInk),
             decoration: InputDecoration(
               hintText: 'e.g. Halal food, diabetic dessert options, allergies...',
               filled: true,
-              fillColor: Colors.white.withValues(alpha: 0.08),
+              fillColor: StudioTheme.weddingTint,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(18),
-                borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                borderSide: BorderSide(color: StudioTheme.weddingBorder),
               ),
             ),
           ),
@@ -222,9 +222,9 @@ class _CateringStepViewState extends State<CateringStepView> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: VoworaColors.champagneGold.withValues(alpha: 0.15),
+              color: StudioTheme.weddingAccent.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+              border: Border.all(color: StudioTheme.weddingAccent.withValues(alpha: 0.4)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -234,18 +234,18 @@ class _CateringStepViewState extends State<CateringStepView> {
                   children: [
                     Text(
                       '৳${_selectedPackage.perPersonPrice.toStringAsFixed(0)} × $_guestCount Guests',
-                      style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 11),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 11),
                     ),
                     Text(
                       'Total Catering Cost',
-                      style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+                      style: GoogleFonts.playfairDisplay(color: StudioTheme.weddingInk, fontWeight: FontWeight.bold, fontSize: 14),
                     ),
                   ],
                 ),
                 Text(
                   '৳${totalCost.toStringAsFixed(0)}',
                   style: GoogleFonts.playfairDisplay(
-                    color: VoworaColors.champagneGold,
+                    color: StudioTheme.weddingAccent,
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
@@ -264,9 +264,9 @@ class _CateringStepViewState extends State<CateringStepView> {
                 provider.setStep(6); // Continue to Guest Management
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Guests',
@@ -285,11 +285,11 @@ class _CateringStepViewState extends State<CateringStepView> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('$title: ', style: GoogleFonts.plusJakartaSans(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.bold)),
+          Text('$title: ', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 11, fontWeight: FontWeight.bold)),
           Expanded(
             child: Text(
               items.join(', '),
-              style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 11),
+              style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontSize: 11),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

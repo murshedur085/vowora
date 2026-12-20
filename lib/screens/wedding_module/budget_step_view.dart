@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
@@ -42,7 +43,7 @@ class _BudgetStepViewState extends State<BudgetStepView> {
           Text(
             'Step 10: Budget Management 💰',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -51,7 +52,7 @@ class _BudgetStepViewState extends State<BudgetStepView> {
           Text(
             'Monitor overall budget vs real-time estimated costs.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -74,7 +75,7 @@ class _BudgetStepViewState extends State<BudgetStepView> {
                     child: Text(
                       'Your wedding expenses are exceeding your planned budget.',
                       style: GoogleFonts.plusJakartaSans(
-                        color: Colors.white,
+                        color: StudioTheme.weddingInk,
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
@@ -90,9 +91,9 @@ class _BudgetStepViewState extends State<BudgetStepView> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
+              color: StudioTheme.weddingTint,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+              border: Border.all(color: StudioTheme.weddingBorder),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +101,7 @@ class _BudgetStepViewState extends State<BudgetStepView> {
                 Text(
                   'SET TOTAL PLANNED BUDGET (৳)',
                   style: GoogleFonts.plusJakartaSans(
-                    color: VoworaColors.champagneGold,
+                    color: StudioTheme.weddingAccent,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                   ),
@@ -113,7 +114,7 @@ class _BudgetStepViewState extends State<BudgetStepView> {
                         controller: _budgetCtrl,
                         keyboardType: TextInputType.number,
                         style: GoogleFonts.playfairDisplay(
-                          color: Colors.white,
+                          color: StudioTheme.weddingInk,
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
                         ),
@@ -136,8 +137,8 @@ class _BudgetStepViewState extends State<BudgetStepView> {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoworaColors.champagneGold,
-                        foregroundColor: Colors.black,
+                        backgroundColor: StudioTheme.weddingAccent,
+                        foregroundColor: Colors.white,
                       ),
                       child: const Text('Update'),
                     ),
@@ -151,17 +152,17 @@ class _BudgetStepViewState extends State<BudgetStepView> {
           // Budget Financial Metrics Summary
           Row(
             children: [
-              _buildBudgetTile('Planned', '৳${(booking.totalPlannedBudget / 1000).toStringAsFixed(0)}k', Colors.white),
+              _buildBudgetTile('Planned', '৳${(booking.totalPlannedBudget / 1000).toStringAsFixed(0)}k', StudioTheme.weddingInk),
               const SizedBox(width: 8),
-              _buildBudgetTile('Estimated', '৳${(booking.totalEstimatedCost / 1000).toStringAsFixed(0)}k', VoworaColors.champagneGold),
+              _buildBudgetTile('Estimated', '৳${(booking.totalEstimatedCost / 1000).toStringAsFixed(0)}k', StudioTheme.weddingAccent),
               const SizedBox(width: 8),
-              _buildBudgetTile('Paid', '৳${(booking.totalPaidAmount / 1000).toStringAsFixed(0)}k', const Color(0xFF6FCFB0)),
+              _buildBudgetTile('Paid', '৳${(booking.totalPaidAmount / 1000).toStringAsFixed(0)}k', const Color(0xFF367257)),
             ],
           ),
           const SizedBox(height: 20),
 
           // Category Expense Breakdown Cards
-          Text('Expense Breakdown', style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+          Text('Expense Breakdown', style: GoogleFonts.playfairDisplay(color: StudioTheme.weddingInk, fontSize: 16, fontWeight: FontWeight.bold)),
           const SizedBox(height: 10),
 
           _buildExpenseRow('Venue', booking.venueCost),
@@ -181,9 +182,9 @@ class _BudgetStepViewState extends State<BudgetStepView> {
                 provider.setStep(11); // Continue to Invitation
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Invitation',
@@ -207,7 +208,7 @@ class _BudgetStepViewState extends State<BudgetStepView> {
         ),
         child: Column(
           children: [
-            Text(val, style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+            Text(val, style: GoogleFonts.playfairDisplay(color: StudioTheme.weddingInk, fontSize: 16, fontWeight: FontWeight.bold)),
             Text(label, style: GoogleFonts.plusJakartaSans(color: color, fontSize: 10, fontWeight: FontWeight.bold)),
           ],
         ),
@@ -220,14 +221,14 @@ class _BudgetStepViewState extends State<BudgetStepView> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: StudioTheme.weddingTint,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(category, style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12)),
-          Text('৳${amount.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: VoworaColors.champagneGold, fontWeight: FontWeight.bold, fontSize: 13)),
+          Text(category, style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12)),
+          Text('৳${amount.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: StudioTheme.weddingAccent, fontWeight: FontWeight.bold, fontSize: 13)),
         ],
       ),
     );

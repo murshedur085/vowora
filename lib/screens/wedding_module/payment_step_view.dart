@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../widgets/vowora_payment_gateway_sheet.dart';
+import '../../widgets/wedding_payment_method_picker.dart';
 
 class PaymentStepView extends StatelessWidget {
   const PaymentStepView({super.key});
@@ -23,7 +24,7 @@ class PaymentStepView extends StatelessWidget {
           Text(
             'Step 12: Payment & Receipts 💳',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -32,7 +33,7 @@ class PaymentStepView extends StatelessWidget {
           Text(
             'Record advance payments & view official booking invoices.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -42,57 +43,94 @@ class PaymentStepView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
+              color: StudioTheme.weddingTint,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: StudioTheme.weddingAccent.withValues(alpha: 0.3),
+              ),
             ),
             child: Column(
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Total Estimated Cost:', style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12)),
-                    Text('৳${booking.totalEstimatedCost.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text(
+                      'Total Estimated Cost:',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: StudioTheme.weddingMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                    Text(
+                      '৳${booking.totalEstimatedCost.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: StudioTheme.weddingInk,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                   ],
                 ),
                 const SizedBox(height: 6),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Total Paid So Far:', style: GoogleFonts.plusJakartaSans(color: const Color(0xFF6FCFB0), fontSize: 12, fontWeight: FontWeight.bold)),
-                    Text('৳${booking.totalPaidAmount.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: const Color(0xFF6FCFB0), fontWeight: FontWeight.bold, fontSize: 16)),
+                    Text(
+                      'Total Paid So Far:',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: const Color(0xFF367257),
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '৳${booking.totalPaidAmount.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: const Color(0xFF367257),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                   ],
                 ),
-                Divider(color: Colors.white.withValues(alpha: 0.15)),
+                Divider(color: StudioTheme.weddingBorder),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Remaining Balance:', style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 13, fontWeight: FontWeight.bold)),
-                    Text('৳${booking.remainingBalance.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: VoworaColors.champagneGold, fontWeight: FontWeight.bold, fontSize: 18)),
+                    Text(
+                      'Remaining Balance:',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: StudioTheme.weddingAccent,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '৳${booking.remainingBalance.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: StudioTheme.weddingAccent,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
                   ],
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
+          WeddingPaymentMethodPicker(
+            onSelected: (category) => _showAddPaymentModal(
+              context,
+              provider,
+              initialCategory: category,
+            ),
+          ),
+          const SizedBox(height: 18),
 
-          // Add Payment Button & History
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('Payment History', style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
-              ElevatedButton.icon(
-                onPressed: () => _showAddPaymentModal(context, provider),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: VoworaColors.champagneGold,
-                  foregroundColor: Colors.black,
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                ),
-                icon: const Icon(Icons.add_rounded, size: 16),
-                label: const Text('Record Pay'),
-              ),
-            ],
+          Text(
+            'Payment History',
+            style: StudioTheme.heading(StudioTheme.weddingInk, size: 16),
           ),
           const SizedBox(height: 12),
 
@@ -106,21 +144,44 @@ class PaymentStepView extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.06),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+                  border: Border.all(color: StudioTheme.weddingBorder),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(pay.serviceName, style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
-                        Text('${DateFormat('MMM dd, yyyy').format(pay.date)} • ${pay.paymentMethod}', style: GoogleFonts.plusJakartaSans(color: Colors.white54, fontSize: 10.5)),
-                      ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            pay.serviceName,
+                            style: GoogleFonts.plusJakartaSans(
+                              color: StudioTheme.weddingInk,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                            ),
+                          ),
+                          Text(
+                            '${DateFormat('MMM dd, yyyy').format(pay.date)} • ${pay.paymentMethod}',
+                            style: GoogleFonts.plusJakartaSans(
+                              color: StudioTheme.weddingMuted,
+                              fontSize: 10.5,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    Text('৳${pay.amount.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: const Color(0xFF6FCFB0), fontWeight: FontWeight.bold, fontSize: 15)),
+                    const SizedBox(width: 8),
+                    Text(
+                      '৳${pay.amount.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: const Color(0xFF367257),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
+                    ),
                   ],
                 ),
               );
@@ -136,13 +197,18 @@ class PaymentStepView extends StatelessWidget {
                 provider.setStep(13); // Continue to Summary
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
+                ),
               ),
               child: Text(
                 'Continue to Summary',
-                style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -151,13 +217,21 @@ class PaymentStepView extends StatelessWidget {
     );
   }
 
-  void _showAddPaymentModal(BuildContext context, WeddingWizardProvider provider) {
+  void _showAddPaymentModal(
+    BuildContext context,
+    WeddingWizardProvider provider, {
+    WeddingPaymentCategory initialCategory =
+        WeddingPaymentCategory.mobileBanking,
+  }) {
     final booking = provider.booking;
     VoworaPaymentGatewaySheet.show(
       context,
-      payableAmount: booking.remainingBalance > 0 ? booking.remainingBalance : booking.totalEstimatedCost,
+      payableAmount: booking.remainingBalance > 0
+          ? booking.remainingBalance
+          : booking.totalEstimatedCost,
       serviceTitle: 'Wedding Package & Services Settlement',
       weddingId: booking.weddingId,
+      initialCategory: initialCategory,
       onPaymentCompleted: (record) {
         provider.addPaymentRecord(record);
       },

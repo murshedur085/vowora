@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../core/theme/studio_theme.dart';
 import '../core/theme/vowora_theme.dart';
 
 class VoworaPrimaryButton extends StatelessWidget {
@@ -20,27 +21,33 @@ class VoworaPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final foreground = isLight ? StudioTheme.surface : const Color(0xFF1E1610);
     return SizedBox(
       width: double.infinity,
       height: 54,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: VoworaColors.champagneGold,
-          foregroundColor: const Color(0xFF1E1610),
-          disabledBackgroundColor: VoworaColors.champagneGold.withValues(alpha: 0.5),
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(28),
-          ),
-        ),
+        style: isLight
+            ? StudioTheme.primary(StudioTheme.accent)
+            : ElevatedButton.styleFrom(
+                backgroundColor: VoworaColors.champagneGold,
+                foregroundColor: const Color(0xFF1E1610),
+                disabledBackgroundColor: VoworaColors.champagneGold.withValues(
+                  alpha: 0.5,
+                ),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(28),
+                ),
+              ),
         child: isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF1E1610)),
+                  color: isLight ? StudioTheme.accent : foreground,
                 ),
               )
             : Row(
@@ -50,13 +57,16 @@ class VoworaPrimaryButton extends StatelessWidget {
                     Icon(icon, size: 20),
                     const SizedBox(width: 8),
                   ],
-                  Text(
-                    text,
-                    style: GoogleFonts.plusJakartaSans(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 0.3,
-                      color: const Color(0xFF1E1610),
+                  Flexible(
+                    child: Text(
+                      text,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.3,
+                        color: foreground,
+                      ),
                     ),
                   ),
                   if (showArrow) ...[
@@ -90,6 +100,9 @@ class VoworaOutlinedButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final radius = Theme.of(context).brightness == Brightness.light
+        ? StudioTheme.controlRadius
+        : 26.0;
     return SizedBox(
       width: double.infinity,
       height: 52,
@@ -99,7 +112,7 @@ class VoworaOutlinedButton extends StatelessWidget {
           foregroundColor: textColor,
           side: BorderSide(color: borderColor, width: 1.0),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(26),
+            borderRadius: BorderRadius.circular(radius),
           ),
         ),
         child: Row(
@@ -109,12 +122,15 @@ class VoworaOutlinedButton extends StatelessWidget {
               Icon(icon, size: 20, color: textColor),
               const SizedBox(width: 10),
             ],
-            Text(
-              text,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 15,
-                fontWeight: FontWeight.w500,
-                color: textColor,
+            Flexible(
+              child: Text(
+                text,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: textColor,
+                ),
               ),
             ),
             if (showArrow) ...[
@@ -142,30 +158,41 @@ class VoworaSocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final foreground = isLight ? StudioTheme.ink : Colors.white;
     return SizedBox(
       width: double.infinity,
       height: 52,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          foregroundColor: Colors.white,
-          side: const BorderSide(color: Color(0x44FFFFFF), width: 1.0),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(26),
+          foregroundColor: foreground,
+          side: BorderSide(
+            color: isLight ? StudioTheme.border : const Color(0x44FFFFFF),
           ),
-          backgroundColor: Colors.white.withValues(alpha: 0.04),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(
+              isLight ? StudioTheme.controlRadius : 26,
+            ),
+          ),
+          backgroundColor: isLight
+              ? StudioTheme.surface
+              : Colors.white.withValues(alpha: 0.04),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             iconWidget,
             const SizedBox(width: 12),
-            Text(
-              text,
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 15,
-                fontWeight: FontWeight.w500,
-                color: Colors.white.withValues(alpha: 0.9),
+            Flexible(
+              child: Text(
+                text,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                  color: foreground,
+                ),
               ),
             ),
           ],

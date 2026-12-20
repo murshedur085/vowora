@@ -392,9 +392,11 @@ class BirthdayProvider extends ChangeNotifier {
   Future<void> toggleTask(String taskId) async {
     final idx = _tasks.indexWhere((t) => t.id == taskId);
     if (idx != -1) {
-      _tasks[idx].isCompleted = !_tasks[idx].isCompleted;
-      await BirthdayService.updateTask(_tasks[idx]);
+      final task = _tasks[idx];
+      task.isCompleted = !task.isCompleted;
+      final pendingSave = BirthdayService.updateTask(task);
       notifyListeners();
+      await pendingSave;
     }
   }
 
@@ -430,6 +432,18 @@ class BirthdayProvider extends ChangeNotifier {
     final idx = _gifts.indexWhere((g) => g.id == gift.id);
     if (idx != -1) _gifts[idx] = gift;
     notifyListeners();
+  }
+
+  Future<void> setGiftPurchased(String giftId, bool purchased) async {
+    final index = _gifts.indexWhere((gift) => gift.id == giftId);
+    if (index == -1) return;
+    final gift = _gifts[index];
+    if (gift.isPurchased == purchased) return;
+
+    gift.isPurchased = purchased;
+    final pendingSave = BirthdayService.updateGift(gift);
+    notifyListeners();
+    await pendingSave;
   }
 
   Future<void> deleteGift(String giftId) async {

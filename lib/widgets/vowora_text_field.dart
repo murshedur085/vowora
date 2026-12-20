@@ -37,6 +37,18 @@ class _VoworaTextFieldState extends State<VoworaTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isLight = theme.brightness == Brightness.light;
+    final scheme = theme.colorScheme;
+    final textColor = isLight ? scheme.onSurface : Colors.white;
+    final mutedColor = isLight
+        ? scheme.onSurfaceVariant
+        : VoworaColors.textLightMuted;
+    final accent = isLight ? scheme.primary : VoworaColors.champagneGold;
+    final borderColor = isLight
+        ? scheme.outline
+        : Colors.white.withValues(alpha: 0.2);
+    final radius = BorderRadius.circular(isLight ? 16 : 24);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -47,7 +59,7 @@ class _VoworaTextFieldState extends State<VoworaTextField> {
               fontSize: 12,
               fontWeight: FontWeight.w600,
               letterSpacing: 1.0,
-              color: VoworaColors.textLightMuted,
+              color: mutedColor,
             ),
           ),
           const SizedBox(height: 8),
@@ -58,23 +70,22 @@ class _VoworaTextFieldState extends State<VoworaTextField> {
           keyboardType: widget.keyboardType,
           readOnly: widget.readOnly,
           onTap: widget.onTap,
-          style: GoogleFonts.plusJakartaSans(
-            color: Colors.white,
-            fontSize: 15,
-          ),
-          cursorColor: VoworaColors.champagneGold,
+          style: GoogleFonts.plusJakartaSans(color: textColor, fontSize: 15),
+          cursorColor: accent,
           onChanged: widget.onChanged,
           validator: widget.validator,
           decoration: InputDecoration(
             hintText: widget.hintText,
             hintStyle: GoogleFonts.plusJakartaSans(
-              color: Colors.white.withValues(alpha: 0.4),
+              color: isLight ? mutedColor : Colors.white.withValues(alpha: 0.4),
               fontSize: 14,
             ),
             prefixIcon: widget.prefixIcon != null
                 ? Icon(
                     widget.prefixIcon,
-                    color: Colors.white.withValues(alpha: 0.6),
+                    color: isLight
+                        ? accent
+                        : Colors.white.withValues(alpha: 0.6),
                     size: 20,
                   )
                 : null,
@@ -84,7 +95,9 @@ class _VoworaTextFieldState extends State<VoworaTextField> {
                       _obscureText
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
-                      color: Colors.white.withValues(alpha: 0.6),
+                      color: isLight
+                          ? mutedColor
+                          : Colors.white.withValues(alpha: 0.6),
                       size: 20,
                     ),
                     onPressed: () {
@@ -95,33 +108,45 @@ class _VoworaTextFieldState extends State<VoworaTextField> {
                   )
                 : null,
             filled: true,
-            fillColor: Colors.white.withValues(alpha: 0.08),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+            fillColor: isLight
+                ? scheme.surface
+                : Colors.white.withValues(alpha: 0.08),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 18,
+              vertical: 16,
+            ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(24),
-              borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+              borderRadius: radius,
+              borderSide: BorderSide(color: borderColor),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(24),
-              borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+              borderRadius: radius,
+              borderSide: BorderSide(color: borderColor),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(24),
-              borderSide: const BorderSide(color: VoworaColors.champagneGold, width: 1.5),
+              borderRadius: radius,
+              borderSide: BorderSide(color: accent, width: 1.5),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(24),
-              borderSide: const BorderSide(color: VoworaColors.error, width: 1.5),
+              borderRadius: radius,
+              borderSide: const BorderSide(
+                color: VoworaColors.error,
+                width: 1.5,
+              ),
             ),
             focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(24),
-              borderSide: const BorderSide(color: VoworaColors.error, width: 1.5),
+              borderRadius: radius,
+              borderSide: const BorderSide(
+                color: VoworaColors.error,
+                width: 1.5,
+              ),
             ),
             errorStyle: GoogleFonts.plusJakartaSans(
-              color: const Color(0xFFFF8A80),
+              color: isLight ? scheme.error : const Color(0xFFFF8A80),
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),
+            errorMaxLines: isLight ? 3 : null,
           ),
         ),
       ],

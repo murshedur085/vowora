@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
@@ -23,7 +23,7 @@ class ChecklistStepView extends StatelessWidget {
           Text(
             'Step 9: Planning Checklist 📋',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -32,7 +32,7 @@ class ChecklistStepView extends StatelessWidget {
           Text(
             'Track all pre-wedding milestones & deadlines.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -42,9 +42,11 @@ class ChecklistStepView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
+              color: StudioTheme.weddingTint,
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: StudioTheme.weddingAccent.withValues(alpha: 0.3),
+              ),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,7 +57,7 @@ class ChecklistStepView extends StatelessWidget {
                     Text(
                       'Wedding Planning Progress',
                       style: GoogleFonts.plusJakartaSans(
-                        color: Colors.white,
+                        color: StudioTheme.weddingInk,
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
                       ),
@@ -63,7 +65,7 @@ class ChecklistStepView extends StatelessWidget {
                     Text(
                       '${(progress * 100).toInt()}%',
                       style: GoogleFonts.playfairDisplay(
-                        color: VoworaColors.champagneGold,
+                        color: StudioTheme.weddingAccent,
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
                       ),
@@ -76,8 +78,10 @@ class ChecklistStepView extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 8,
-                    backgroundColor: Colors.white12,
-                    valueColor: const AlwaysStoppedAnimation<Color>(VoworaColors.champagneGold),
+                    backgroundColor: StudioTheme.weddingTint,
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      StudioTheme.weddingAccent,
+                    ),
                   ),
                 ),
               ],
@@ -95,53 +99,38 @@ class ChecklistStepView extends StatelessWidget {
               final task = tasks[index];
               final isDone = task.status == TaskStatus.completed;
 
-              return Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                decoration: BoxDecoration(
-                  color: isDone
-                      ? Colors.white.withValues(alpha: 0.04)
-                      : Colors.white.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: isDone
-                        ? Colors.white12
-                        : VoworaColors.champagneGold.withValues(alpha: 0.3),
+              return Material(
+                color: isDone
+                    ? StudioTheme.weddingTint
+                    : StudioTheme.weddingSurface,
+                shape: RoundedRectangleBorder(
+                  side: const BorderSide(color: StudioTheme.weddingBorder),
+                  borderRadius: BorderRadius.circular(
+                    StudioTheme.controlRadius,
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Checkbox(
-                      value: isDone,
-                      activeColor: VoworaColors.champagneGold,
-                      checkColor: Colors.black,
-                      onChanged: (val) {
-                        provider.toggleTaskStatus(task.id);
-                      },
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            task.title,
-                            style: GoogleFonts.plusJakartaSans(
-                              color: isDone ? Colors.white54 : Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
-                              decoration: isDone ? TextDecoration.lineThrough : null,
-                            ),
-                          ),
-                          Text(
-                            'Due: ${DateFormat('MMM dd, yyyy').format(task.dueDate)} • Priority: ${task.priority.name.toUpperCase()}',
-                            style: GoogleFonts.plusJakartaSans(
-                              color: Colors.white38,
-                              fontSize: 10.5,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
+                clipBehavior: Clip.antiAlias,
+                child: CheckboxListTile(
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: isDone,
+                  activeColor: StudioTheme.weddingAccent,
+                  checkColor: Colors.white,
+                  side: const BorderSide(color: StudioTheme.weddingMuted),
+                  onChanged: (_) => provider.toggleTaskStatus(task.id),
+                  title: Text(
+                    task.title,
+                    style: StudioTheme.body(StudioTheme.weddingInk, size: 13)
+                        .copyWith(
+                          fontWeight: FontWeight.w700,
+                          decoration: isDone
+                              ? TextDecoration.lineThrough
+                              : null,
+                        ),
+                  ),
+                  subtitle: Text(
+                    'Due: ${DateFormat('MMM dd, yyyy').format(task.dueDate)} • Priority: ${task.priority.name.toUpperCase()}',
+                    style: StudioTheme.body(StudioTheme.weddingMuted, size: 11),
+                  ),
                 ),
               );
             },
@@ -156,13 +145,18 @@ class ChecklistStepView extends StatelessWidget {
                 provider.setStep(10); // Continue to Budget
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
+                ),
               ),
               child: Text(
                 'Continue to Budget',
-                style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),

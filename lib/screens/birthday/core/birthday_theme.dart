@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/theme/studio_theme.dart';
 
 /// Birthday-specific visual theme. Used ONLY inside the Birthday module.
 /// Implements the premium Blush Floral Luxury aesthetic.
@@ -102,7 +103,7 @@ class BirthdayTheme {
   }) {
     return BoxDecoration(
       gradient: blushFloralGradient,
-      borderRadius: borderRadius ?? BorderRadius.circular(20),
+      borderRadius: borderRadius ?? BorderRadius.circular(StudioTheme.cardRadius),
       border: border ??
           Border.all(
             color: const Color(0xFFEAD5CB).withValues(alpha: 0.8),
@@ -208,14 +209,9 @@ class BirthdayTheme {
     ),
   );
 
-  static ButtonStyle get primaryButton => ElevatedButton.styleFrom(
-    backgroundColor: const Color(0xFFB0895A),
-    foregroundColor: softWhite,
-    elevation: 0,
-    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 24),
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-    textStyle: buttonText,
-  );
+  static ButtonStyle get primaryButton => StudioTheme.primary(
+    StudioTheme.birthdayAccent,
+  ).copyWith(textStyle: WidgetStatePropertyAll(buttonText));
 
   static ButtonStyle get secondaryButton => OutlinedButton.styleFrom(
     foregroundColor: const Color(0xFF8B5E34),

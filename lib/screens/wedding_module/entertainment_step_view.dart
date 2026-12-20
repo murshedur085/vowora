@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../widgets/vowora_cached_image.dart';
 
@@ -22,7 +22,7 @@ class EntertainmentStepView extends StatelessWidget {
           Text(
             'Step 8: Entertainment & Music 🎶',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -31,7 +31,7 @@ class EntertainmentStepView extends StatelessWidget {
           Text(
             'Live bands, DJ consoles, acoustic singers & pyro show.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -49,10 +49,10 @@ class EntertainmentStepView extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(
-                    color: isSel ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.18),
+                    color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                     width: isSel ? 2.0 : 1.0,
                   ),
                 ),
@@ -73,7 +73,7 @@ class EntertainmentStepView extends StatelessWidget {
                           Text(
                             opt.name,
                             style: GoogleFonts.playfairDisplay(
-                              color: Colors.white,
+                              color: StudioTheme.weddingInk,
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -81,7 +81,7 @@ class EntertainmentStepView extends StatelessWidget {
                           Text(
                             '⏱️ ${opt.duration} • ৳${(opt.price / 1000).toStringAsFixed(0)}k',
                             style: GoogleFonts.plusJakartaSans(
-                              color: VoworaColors.champagneGold,
+                              color: StudioTheme.weddingAccent,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                             ),
@@ -89,7 +89,7 @@ class EntertainmentStepView extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             opt.description,
-                            style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 10.5),
+                            style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 10.5),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -99,8 +99,8 @@ class EntertainmentStepView extends StatelessWidget {
                               provider.toggleEntertainmentOption(opt);
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: isSel ? VoworaColors.champagneGold : Colors.white12,
-                              foregroundColor: isSel ? Colors.black : Colors.white,
+                              backgroundColor: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingTint,
+                              foregroundColor: isSel ? Colors.black : StudioTheme.weddingInk,
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),
@@ -127,9 +127,9 @@ class EntertainmentStepView extends StatelessWidget {
                 provider.setStep(9); // Continue to Checklist
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Checklist',

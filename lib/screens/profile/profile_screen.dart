@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/vowora_constants.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../models/wedding_ecosystem_models.dart';
 import '../../providers/auth_provider.dart';
@@ -13,6 +14,7 @@ import '../../providers/wedding_provider.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../routes/app_routes.dart';
 import '../../widgets/support_card.dart';
+import '../../widgets/studio_components.dart';
 import '../../widgets/vowora_cached_image.dart';
 import '../conference/conference_events_section.dart';
 
@@ -62,7 +64,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Avatar selected locally: ${e.toString()}'),
-            backgroundColor: VoworaColors.champagneGold,
+            backgroundColor: StudioTheme.accent,
           ),
         );
       }
@@ -78,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: VoworaColors.darkCardBackground,
+      backgroundColor: StudioTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -100,13 +102,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Text(
                     'Edit Profile Details 👤',
                     style: GoogleFonts.playfairDisplay(
-                      color: VoworaColors.textPrimary,
+                      color: StudioTheme.ink,
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, color: VoworaColors.textSecondary),
+                    icon: const Icon(Icons.close_rounded, color: StudioTheme.muted),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -114,12 +116,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               const SizedBox(height: 16),
               TextField(
                 controller: nameCtrl,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: StudioTheme.ink),
                 decoration: InputDecoration(
                   labelText: 'Full Name',
-                  labelStyle: const TextStyle(color: Colors.white70),
+                  labelStyle: const TextStyle(color: StudioTheme.muted),
                   filled: true,
-                  fillColor: Colors.white.withValues(alpha: 0.08),
+                  fillColor: StudioTheme.tint,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               ),
@@ -127,24 +129,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
               TextField(
                 controller: phoneCtrl,
                 keyboardType: TextInputType.phone,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: StudioTheme.ink),
                 decoration: InputDecoration(
                   labelText: 'Phone Number',
-                  labelStyle: const TextStyle(color: Colors.white70),
+                  labelStyle: const TextStyle(color: StudioTheme.muted),
                   filled: true,
-                  fillColor: Colors.white.withValues(alpha: 0.08),
+                  fillColor: StudioTheme.tint,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: locationCtrl,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: StudioTheme.ink),
                 decoration: InputDecoration(
                   labelText: 'Location / City',
-                  labelStyle: const TextStyle(color: Colors.white70),
+                  labelStyle: const TextStyle(color: StudioTheme.muted),
                   filled: true,
-                  fillColor: Colors.white.withValues(alpha: 0.08),
+                  fillColor: StudioTheme.tint,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                 ),
               ),
@@ -170,8 +172,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VoworaColors.champagneGold,
-                    foregroundColor: VoworaColors.darkBackground,
+                    backgroundColor: StudioTheme.accent,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25)),
                   ),
                   child: Text(
@@ -191,19 +193,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: VoworaColors.darkCardBackground,
+        backgroundColor: StudioTheme.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+          side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.4)),
         ),
         title: Row(
           children: [
-            const Icon(Icons.logout_rounded, color: VoworaColors.champagneGold),
+            const Icon(Icons.logout_rounded, color: StudioTheme.accent),
             const SizedBox(width: 8),
             Text(
               'Sign Out?',
               style: GoogleFonts.playfairDisplay(
-                color: Colors.white,
+                color: StudioTheme.ink,
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
               ),
@@ -212,12 +214,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         ),
         content: Text(
           'Are you sure you want to sign out of Vowora?',
-          style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 14),
+          style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Cancel', style: GoogleFonts.plusJakartaSans(color: Colors.white60)),
+            child: Text('Cancel', style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -257,18 +259,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final savedInspirationsCount = weddingProvider.inspirationItems.where((i) => i.isFavorite).length;
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.canvas,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.canvas,
         elevation: 0,
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(color: Colors.black.withValues(alpha: 0.35)),
-          ),
-        ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: VoworaColors.textPrimary, size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.ink, size: 18),
           onPressed: () {
             if (Navigator.canPop(context)) {
               Navigator.pop(context);
@@ -278,16 +274,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
           },
         ),
         title: Text(
-          'My Profile 👤',
-          style: GoogleFonts.playfairDisplay(
-            color: VoworaColors.textPrimary,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          'My Profile',
+          style: StudioTheme.heading(StudioTheme.ink, size: 22),
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings_outlined, color: VoworaColors.champagneGold, size: 22),
+            icon: const Icon(Icons.settings_outlined, color: StudioTheme.accent, size: 22),
             tooltip: 'Settings',
             onPressed: () => Navigator.pushNamed(context, AppRoutes.settings),
           ),
@@ -296,24 +288,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       body: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset('assets/images/wedding_background.png', fit: BoxFit.cover),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.5),
-                    Colors.black.withValues(alpha: 0.78),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -330,17 +304,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(26),
-                          color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                          color: StudioTheme.surface.withValues(alpha: 0.7),
                           border: Border.all(
-                            color: VoworaColors.champagneGold.withValues(alpha: 0.4),
+                            color: StudioTheme.accent.withValues(alpha: 0.4),
                             width: 1.2,
                           ),
                           gradient: LinearGradient(
                             begin: Alignment.topLeft,
                             end: Alignment.bottomRight,
                             colors: [
-                              VoworaColors.champagneGold.withValues(alpha: 0.18),
-                              Colors.black.withValues(alpha: 0.5),
+                              StudioTheme.accent.withValues(alpha: 0.18),
+                              StudioTheme.surface,
                             ],
                           ),
                         ),
@@ -355,10 +329,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     height: 92,
                                     decoration: BoxDecoration(
                                       shape: BoxShape.circle,
-                                      border: Border.all(color: VoworaColors.champagneGold, width: 2.5),
+                                      border: Border.all(color: StudioTheme.accent, width: 2.5),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: VoworaColors.champagneGold.withValues(alpha: 0.3),
+                                          color: StudioTheme.accent.withValues(alpha: 0.3),
                                           blurRadius: 12,
                                           offset: const Offset(0, 4),
                                         ),
@@ -366,7 +340,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ),
                                     child: ClipOval(
                                       child: isGuest
-                                          ? const Icon(Icons.person_rounded, size: 52, color: VoworaColors.champagneGold)
+                                          ? const Icon(Icons.person_rounded, size: 52, color: StudioTheme.accent)
                                           : _buildAvatarImage(user?.avatarUrl),
                                     ),
                                   ),
@@ -377,10 +351,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       child: Container(
                                         padding: const EdgeInsets.all(6),
                                         decoration: const BoxDecoration(
-                                          color: VoworaColors.champagneGold,
+                                          color: StudioTheme.accent,
                                           shape: BoxShape.circle,
                                         ),
-                                        child: const Icon(Icons.camera_alt_rounded, color: VoworaColors.darkBackground, size: 16),
+                                        child: const Icon(Icons.camera_alt_rounded, color: StudioTheme.canvas, size: 16),
                                       ),
                                     ),
                                 ],
@@ -392,7 +366,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   ? 'Guest User'
                                   : (user?.fullName.isNotEmpty == true ? user!.fullName : 'Wedding Planner'),
                               style: GoogleFonts.playfairDisplay(
-                                color: VoworaColors.textPrimary,
+                                color: StudioTheme.ink,
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -401,14 +375,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                               decoration: BoxDecoration(
-                                color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                                color: StudioTheme.accent.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.5)),
+                                border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.5)),
                               ),
                               child: Text(
                                 isGuest ? '✨ Guest Exploration Mode' : '👑 ${_getRoleName(activeRole)}',
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: VoworaColors.champagneGold,
+                                  color: StudioTheme.accent,
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -418,7 +392,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             Text(
                               isGuest ? 'Sign in to sync your wedding plans & bookings' : (user?.email ?? 'planner@vowora.app'),
                               style: GoogleFonts.plusJakartaSans(
-                                color: VoworaColors.textSecondary,
+                                color: StudioTheme.muted,
                                 fontSize: 12,
                               ),
                             ),
@@ -428,7 +402,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 child: Text(
                                   '📍 ${user?.location ?? 'Dhaka'} • 📞 ${user?.phone ?? ''}',
                                   style: GoogleFonts.plusJakartaSans(
-                                    color: VoworaColors.champagneGold,
+                                    color: StudioTheme.accent,
                                     fontSize: 11,
                                   ),
                                 ),
@@ -438,8 +412,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ElevatedButton.icon(
                                 onPressed: () => Navigator.pushNamed(context, AppRoutes.login),
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: VoworaColors.champagneGold,
-                                  foregroundColor: VoworaColors.darkBackground,
+                                  backgroundColor: StudioTheme.accent,
+                                  foregroundColor: Colors.white,
                                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                                 ),
@@ -450,8 +424,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               OutlinedButton.icon(
                                 onPressed: () => _showEditProfileModal(context, Provider.of<AuthProvider>(context, listen: false)),
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: VoworaColors.champagneGold,
-                                  side: const BorderSide(color: VoworaColors.champagneGold, width: 1.2),
+                                  foregroundColor: StudioTheme.accent,
+                                  side: const BorderSide(color: StudioTheme.accent, width: 1.2),
                                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                                 ),
@@ -471,7 +445,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: _buildStatCard('Events Created', '$eventsCreatedCount', Icons.event_available_rounded, VoworaColors.champagneGold),
+                        child: _buildStatCard('Events Created', '$eventsCreatedCount', Icons.event_available_rounded, StudioTheme.accent),
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -496,9 +470,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(18),
                           decoration: BoxDecoration(
-                            color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                            color: StudioTheme.surface.withValues(alpha: 0.7),
                             borderRadius: BorderRadius.circular(22),
-                            border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.35)),
+                            border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.35)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -509,19 +483,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   Expanded(
                                     child: Text(
                                       '${booking.brideName} & ${booking.groomName}',
-                                      style: GoogleFonts.playfairDisplay(color: VoworaColors.textPrimary, fontSize: 17, fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 17, fontWeight: FontWeight.bold),
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                   Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                     decoration: BoxDecoration(
-                                      color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                                      color: StudioTheme.accent.withValues(alpha: 0.2),
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
                                       booking.weddingId,
-                                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 10, fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.accent, fontSize: 10, fontWeight: FontWeight.bold),
                                     ),
                                   ),
                                 ],
@@ -529,7 +503,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               const SizedBox(height: 6),
                               Text(
                                 '📍 ${booking.selectedVenue?.name ?? 'Venue Selected'} • 📅 ${booking.daysUntilWedding} Days Remaining',
-                                style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 11.5),
+                                style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11.5),
                               ),
                               const SizedBox(height: 14),
                               Row(
@@ -538,8 +512,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     child: ElevatedButton.icon(
                                       onPressed: () => Navigator.pushNamed(context, AppRoutes.weddingDashboard),
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: VoworaColors.champagneGold,
-                                        foregroundColor: VoworaColors.darkBackground,
+                                        backgroundColor: StudioTheme.accent,
+                                        foregroundColor: Colors.white,
                                         padding: const EdgeInsets.symmetric(vertical: 10),
                                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                       ),
@@ -551,8 +525,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   OutlinedButton.icon(
                                     onPressed: () => Navigator.pushNamed(context, AppRoutes.joinWedding),
                                     style: OutlinedButton.styleFrom(
-                                      foregroundColor: VoworaColors.textPrimary,
-                                      side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.5), width: 1.2),
+                                      foregroundColor: StudioTheme.ink,
+                                      side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.5), width: 1.2),
                                       padding: const EdgeInsets.symmetric(vertical: 10),
                                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                                     ),
@@ -574,16 +548,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(18),
                           decoration: BoxDecoration(
-                            color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                            color: StudioTheme.surface.withValues(alpha: 0.7),
                             borderRadius: BorderRadius.circular(22),
-                            border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+                            border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.3)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('No Active Event Created Yet 💍', style: GoogleFonts.playfairDisplay(color: VoworaColors.textPrimary, fontSize: 16, fontWeight: FontWeight.bold)),
+                              Text('No Active Event Created Yet 💍', style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 16, fontWeight: FontWeight.bold)),
                               const SizedBox(height: 4),
-                              Text('Start planning your dream celebration in 9 easy steps.', style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 11.5)),
+                              Text('Start planning your dream celebration in 9 easy steps.', style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11.5)),
                               const SizedBox(height: 14),
                               SizedBox(
                                 width: double.infinity,
@@ -593,8 +567,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     Navigator.pushNamed(context, AppRoutes.weddingManager);
                                   },
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: VoworaColors.champagneGold,
-                                    foregroundColor: VoworaColors.darkBackground,
+                                    backgroundColor: StudioTheme.accent,
+                                    foregroundColor: Colors.white,
                                     padding: const EdgeInsets.symmetric(vertical: 12),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                                   ),
@@ -662,11 +636,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     onTap: () {
                       showModalBottomSheet(
                         context: context,
-                        backgroundColor: VoworaColors.darkCardBackground,
+                        backgroundColor: StudioTheme.surface,
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
                         builder: (context) => const Padding(
                           padding: EdgeInsets.all(24),
-                          child: SupportCard(isDark: true),
+                          child: SupportCard(isDark: false),
                         ),
                       );
                     },
@@ -688,7 +662,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   Center(
                     child: Text(
                       '${VoworaConstants.appName}  ·  v1.0.0 (Luxury Edition)',
-                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 11, letterSpacing: 0.5),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11, letterSpacing: 0.5),
                     ),
                   ),
                   const SizedBox(height: 40),
@@ -716,19 +690,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
         return Image.file(File(avatarUrl), fit: BoxFit.cover);
       }
     }
-    return const Icon(Icons.person_rounded, size: 52, color: VoworaColors.champagneGold);
+    return const Icon(Icons.person_rounded, size: 52, color: StudioTheme.accent);
   }
 
   Widget _sectionHeader(String text) {
-    return Text(
-      text,
-      style: GoogleFonts.plusJakartaSans(
-        fontSize: 10.5,
-        fontWeight: FontWeight.bold,
-        color: VoworaColors.champagneGold,
-        letterSpacing: 1.5,
-      ),
-    );
+    return Text(text, style: StudioTheme.heading(StudioTheme.ink, size: 20));
   }
 
   Widget _buildStatCard(String label, String value, IconData icon, Color accentColor) {
@@ -739,7 +705,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 10),
           decoration: BoxDecoration(
-            color: VoworaColors.darkCardBackground.withValues(alpha: 0.65),
+            color: StudioTheme.surface.withValues(alpha: 0.65),
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: accentColor.withValues(alpha: 0.35), width: 1.1),
           ),
@@ -750,7 +716,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Text(
                 value,
                 style: GoogleFonts.playfairDisplay(
-                  color: VoworaColors.textPrimary,
+                  color: StudioTheme.ink,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -759,7 +725,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               Text(
                 label,
                 style: GoogleFonts.plusJakartaSans(
-                  color: VoworaColors.textSecondary,
+                  color: StudioTheme.muted,
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -781,7 +747,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     required VoidCallback onTap,
     bool isDestructive = false,
   }) {
-    final color = isDestructive ? VoworaColors.error : VoworaColors.textPrimary;
+    final color = isDestructive ? VoworaColors.error : StudioTheme.ink;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -791,10 +757,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
           child: Container(
             decoration: BoxDecoration(
-              color: VoworaColors.darkCardBackground.withValues(alpha: 0.65),
+              color: StudioTheme.surface.withValues(alpha: 0.65),
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
-                color: isDestructive ? VoworaColors.error.withValues(alpha: 0.4) : VoworaColors.champagneGold.withValues(alpha: 0.25),
+                color: isDestructive ? VoworaColors.error.withValues(alpha: 0.4) : StudioTheme.accent.withValues(alpha: 0.25),
                 width: 1.1,
               ),
             ),
@@ -802,17 +768,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               color: Colors.transparent,
               child: ListTile(
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                leading: Container(
-                  padding: const EdgeInsets.all(9),
-                  decoration: BoxDecoration(
-                    color: isDestructive ? VoworaColors.error.withValues(alpha: 0.2) : VoworaColors.champagneGold.withValues(alpha: 0.18),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    icon,
-                    size: 20,
-                    color: isDestructive ? VoworaColors.error : VoworaColors.champagneGold,
-                  ),
+                leading: StudioIcon(
+                  icon: icon,
+                  color: isDestructive ? VoworaColors.error : StudioTheme.accent,
+                  background: isDestructive
+                      ? VoworaColors.error.withValues(alpha: 0.10)
+                      : StudioTheme.tint,
                 ),
                 title: Text(
                   title,
@@ -826,13 +787,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   subtitle,
                   style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
-                    color: VoworaColors.textSecondary,
+                    color: StudioTheme.muted,
                   ),
                 ),
                 trailing: const Icon(
                   Icons.chevron_right_rounded,
                   size: 20,
-                  color: VoworaColors.textSecondary,
+                  color: StudioTheme.muted,
                 ),
                 onTap: onTap,
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/studio_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -199,58 +200,30 @@ class _ChecklistScreenState extends State<ChecklistScreen> {
                       separatorBuilder: (context, index) => const SizedBox(height: 10),
                       itemBuilder: (context, index) {
                         final task = tasks[index];
-                        return Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Row(
-                            children: [
-                              Checkbox(
-                                value: task.isCompleted,
-                                activeColor: VoworaColors.champagneGold,
-                                checkColor: const Color(0xFF141210),
-                                onChanged: (val) {
-                                  weddingProvider.toggleTaskCompletion(task.id);
-                                },
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      task.title,
-                                      style: GoogleFonts.plusJakartaSans(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14,
-                                        decoration: task.isCompleted
-                                            ? TextDecoration.lineThrough
-                                            : TextDecoration.none,
-                                        color: task.isCompleted
-                                            ? Colors.grey
-                                            : VoworaColors.textPrimary,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      '${task.category} • Due: ${DateFormat('MMM dd').format(task.dueDate)}',
-                                      style: GoogleFonts.plusJakartaSans(
-                                        fontSize: 11,
-                                        color: VoworaColors.textSecondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              IconButton(
-                                icon: const Icon(Icons.delete_outline_rounded, size: 18, color: Colors.grey),
-                                onPressed: () {
-                                  weddingProvider.deleteTask(task.id);
-                                },
-                              ),
-                            ],
+                        return Material(
+                          color: StudioTheme.weddingSurface,
+                          borderRadius: BorderRadius.circular(16),
+                          clipBehavior: Clip.antiAlias,
+                          child: CheckboxListTile(
+                            controlAffinity: ListTileControlAffinity.leading,
+                            value: task.isCompleted,
+                            activeColor: StudioTheme.weddingAccent,
+                            checkColor: Colors.white,
+                            side: const BorderSide(color: StudioTheme.weddingMuted),
+                            onChanged: (_) => weddingProvider.toggleTaskCompletion(task.id),
+                            title: Text(task.title, style: StudioTheme.body(StudioTheme.weddingInk).copyWith(
+                              fontWeight: FontWeight.w600,
+                              decoration: task.isCompleted ? TextDecoration.lineThrough : null,
+                            )),
+                            subtitle: Text(
+                              '${task.category} • Due: ${DateFormat('MMM dd').format(task.dueDate)}',
+                              style: StudioTheme.body(StudioTheme.weddingMuted, size: 11),
+                            ),
+                            secondary: IconButton(
+                              tooltip: 'Delete task',
+                              onPressed: () => weddingProvider.deleteTask(task.id),
+                              icon: const Icon(Icons.delete_outline_rounded, size: 18, color: StudioTheme.weddingMuted),
+                            ),
                           ),
                         );
                       },

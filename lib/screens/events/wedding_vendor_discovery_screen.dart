@@ -1154,90 +1154,30 @@ class _VendorPackagesViewState extends State<_VendorPackagesView> {
                     const SizedBox(height: 10),
                     itemBuilder: (context, index) {
                       final item = _selectedPackage.items[index];
-                      return Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: item.isSelected
-                              ? Colors.white.withValues(alpha: 0.08)
-                              : Colors.white.withValues(alpha: 0.03),
+                      return Material(
+                        color: Colors.white.withValues(alpha: item.isSelected ? 0.08 : 0.03),
+                        shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
-                          border: Border.all(
-                            color: item.isSelected
-                                ? VoworaColors.champagneGold.withValues(alpha: 0.4)
-                                : Colors.white.withValues(alpha: 0.1),
-                          ),
+                          side: BorderSide(color: item.isSelected ? VoworaColors.champagneGold.withValues(alpha: 0.4) : Colors.white.withValues(alpha: 0.12)),
                         ),
-                        child: Row(
-                          children: [
-                            Checkbox(
-                              value: item.isSelected,
-                              activeColor: VoworaColors.champagneGold,
-                              checkColor: Colors.black,
-                              onChanged: (val) {
-                                setState(() {
-                                  item.isSelected = val ?? false;
-                                });
-                              },
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          item.name,
-                                          style: GoogleFonts.plusJakartaSans(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 13,
-                                          ),
-                                        ),
-                                      ),
-                                      if (item.isDefaultIncluded) ...[
-                                        const SizedBox(width: 6),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 6, vertical: 2),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white12,
-                                            borderRadius:
-                                            BorderRadius.circular(6),
-                                          ),
-                                          child: Text(
-                                            'Included',
-                                            style: GoogleFonts.plusJakartaSans(
-                                              color: Colors.white70,
-                                              fontSize: 9,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ],
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    item.description,
-                                    style: GoogleFonts.plusJakartaSans(
-                                      color: Colors.white54,
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Text(
-                              item.isDefaultIncluded && item.isSelected
-                                  ? 'Included'
-                                  : '+৳${item.defaultPrice.toStringAsFixed(0)}',
-                              style: GoogleFonts.playfairDisplay(
-                                color: VoworaColors.champagneGold,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 12,
-                              ),
-                            ),
-                          ],
+                        clipBehavior: Clip.antiAlias,
+                        child: CheckboxListTile(
+                          contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          controlAffinity: ListTileControlAffinity.leading,
+                          value: item.isSelected,
+                          activeColor: VoworaColors.champagneGold,
+                          checkColor: Colors.black,
+                          side: const BorderSide(color: Colors.white70),
+                          onChanged: (value) => setState(() => item.isSelected = value ?? false),
+                          title: Text(item.name, style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700)),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(item.description, style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 11)),
+                              const SizedBox(height: 3),
+                              Text(item.isDefaultIncluded && item.isSelected ? 'Included' : '+৳${item.defaultPrice.toStringAsFixed(0)}', style: GoogleFonts.playfairDisplay(color: VoworaColors.champagneGold, fontSize: 12, fontWeight: FontWeight.bold)),
+                            ],
+                          ),
                         ),
                       );
                     },

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../widgets/vowora_cached_image.dart';
 
@@ -42,7 +42,7 @@ class _DecorationStepViewState extends State<DecorationStepView> {
           Text(
             'Step 4: Decoration Themes 🌸',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -51,7 +51,7 @@ class _DecorationStepViewState extends State<DecorationStepView> {
           Text(
             'Select stage, archway & lighting themes for your wedding.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -73,16 +73,16 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
-                        color: isSel ? VoworaColors.champagneGold : Colors.black.withValues(alpha: 0.4),
+                        color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingSurface,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: isSel ? VoworaColors.champagneGold : Colors.white24,
+                          color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                         ),
                       ),
                       child: Text(
                         cat,
                         style: GoogleFonts.plusJakartaSans(
-                          color: isSel ? const Color(0xFF141210) : Colors.white,
+                          color: isSel ? Colors.white : StudioTheme.weddingInk,
                           fontWeight: isSel ? FontWeight.bold : FontWeight.w500,
                           fontSize: 12,
                         ),
@@ -108,10 +108,10 @@ class _DecorationStepViewState extends State<DecorationStepView> {
               return Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: isAdded ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.18),
+                    color: isAdded ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                     width: isAdded ? 2.0 : 1.0,
                   ),
                 ),
@@ -132,7 +132,7 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                           Text(
                             decor.name,
                             style: GoogleFonts.playfairDisplay(
-                              color: Colors.white,
+                              color: StudioTheme.weddingInk,
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -140,7 +140,7 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                           Text(
                             'Theme: ${decor.themeName}',
                             style: GoogleFonts.plusJakartaSans(
-                              color: VoworaColors.champagneGold,
+                              color: StudioTheme.weddingAccent,
                               fontSize: 11,
                             ),
                           ),
@@ -148,7 +148,7 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                           Text(
                             decor.description,
                             style: GoogleFonts.plusJakartaSans(
-                              color: Colors.white70,
+                              color: StudioTheme.weddingMuted,
                               fontSize: 10.5,
                             ),
                             maxLines: 2,
@@ -161,7 +161,7 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                               Text(
                                 '৳${(decor.price / 1000).toStringAsFixed(0)}k',
                                 style: GoogleFonts.playfairDisplay(
-                                  color: VoworaColors.champagneGold,
+                                  color: StudioTheme.weddingAccent,
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -171,8 +171,8 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                                   provider.toggleDecoration(decor);
                                 },
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: isAdded ? VoworaColors.champagneGold : Colors.white12,
-                                  foregroundColor: isAdded ? Colors.black : Colors.white,
+                                  backgroundColor: isAdded ? StudioTheme.weddingAccent : StudioTheme.weddingTint,
+                                  foregroundColor: isAdded ? Colors.black : StudioTheme.weddingInk,
                                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                                 ),
@@ -200,9 +200,9 @@ class _DecorationStepViewState extends State<DecorationStepView> {
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: VoworaColors.champagneGold.withValues(alpha: 0.15),
+              color: StudioTheme.weddingAccent.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+              border: Border.all(color: StudioTheme.weddingAccent.withValues(alpha: 0.3)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -211,10 +211,10 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Selected Themes: ${selectedDecorations.length}',
-                        style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
+                        style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontWeight: FontWeight.bold, fontSize: 13)),
                     Text(
                       'Total Decor Cost: ৳${provider.booking.decorationCost.toStringAsFixed(0)}',
-                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 12),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingAccent, fontSize: 12),
                     ),
                   ],
                 ),
@@ -231,9 +231,9 @@ class _DecorationStepViewState extends State<DecorationStepView> {
                 provider.setStep(5); // Continue to Catering
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Catering',

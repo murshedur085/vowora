@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/theme/studio_theme.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/onboarding/onboarding_screen.dart';
 import '../screens/auth/login_screen.dart';
@@ -113,7 +114,7 @@ class AppRoutes {
       forgotPassword: (context) => const ForgotPasswordScreen(),
       resetPassword: (context) => const ResetPasswordScreen(),
       weddingSetup: (context) => const WeddingSetupScreen(),
-      home: (context) => const HomeDashboardScreen(),
+      home: (context) => const StudioPageTheme(child: HomeDashboardScreen()),
       budget: (context) => const BudgetScreen(),
       guests: (context) => const GuestsScreen(),
       vendors: (context) => const VendorsScreen(),
@@ -126,8 +127,8 @@ class AppRoutes {
           const BirthdayBookingCalendarScreen(),
       birthdayCheckout: (context) => const BirthdayCheckoutScreen(),
       birthdayBookingHistory: (context) => const BirthdayBookingHistoryScreen(),
-      weddingManager: (context) => const WeddingWizardHostScreen(),
-      weddingDashboard: (context) => const MainWeddingDashboardView(),
+      weddingManager: (context) => const StudioPageTheme(wedding: true, child: WeddingWizardHostScreen()),
+      weddingDashboard: (context) => const StudioPageTheme(wedding: true, child: MainWeddingDashboardView()),
       joinWedding: (context) => const JoinWeddingScreen(),
       guestWeddingPage: (context) => const GuestWeddingPageScreen(),
       serviceProviderMarketplace: (context) =>
@@ -141,12 +142,12 @@ class AppRoutes {
       checklist: (context) => const ChecklistScreen(),
       timeline: (context) => const TimelineScreen(),
       seating: (context) => const SeatingPlannerScreen(),
-      inspiration: (context) => const InspirationScreen(),
-      myEvents: (context) => const MyEventsScreen(),
-      profile: (context) => const ProfileScreen(),
-      settings: (context) => const SettingsScreen(),
-      personalInformation: (context) => const PersonalInformationScreen(),
-      mfaSetup: (context) => const MfaSetupScreen(),
+      inspiration: (context) => const StudioPageTheme(child: InspirationScreen()),
+      myEvents: (context) => const StudioPageTheme(child: MyEventsScreen()),
+      profile: (context) => const StudioPageTheme(child: ProfileScreen()),
+      settings: (context) => const StudioPageTheme(child: SettingsScreen()),
+      personalInformation: (context) => const StudioPageTheme(child: PersonalInformationScreen()),
+      mfaSetup: (context) => const StudioPageTheme(child: MfaSetupScreen()),
       mfaChallenge: (context) => const MfaChallengeScreen(),
       termsPrivacy: (context) => const TermsPrivacyScreen(),
       cLandingPage: (context) => const ConferenceLandingPage(),

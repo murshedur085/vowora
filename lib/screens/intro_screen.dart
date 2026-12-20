@@ -2,7 +2,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
-import '../routes/app_routes.dart'; // আপনার রুট ফাইলের সঠিক পাথ দিন
+import '../routes/app_routes.dart';
+import '../widgets/vowora_access_layout.dart';
 
 class IntroScreen extends StatefulWidget {
   const IntroScreen({super.key});
@@ -11,7 +12,8 @@ class IntroScreen extends StatefulWidget {
   State<IntroScreen> createState() => _IntroScreenState();
 }
 
-class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStateMixin {
+class _IntroScreenState extends State<IntroScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   Timer? _navigationTimer;
@@ -65,39 +67,6 @@ class _IntroScreenState extends State<IntroScreen> with SingleTickerProviderStat
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // ১. ব্যাকগ্রাউন্ড ইমেজ
-          Image.asset(
-            'assets/images/wedding_hero.jpg', // আপনার ইমেজের পাথ ঠিক আছে কিনা নিশ্চিত করুন
-            fit: BoxFit.cover,
-          ),
-
-          // ২. ইমেজের ওপর হালকা কালো শেড (টেক্সট ফুটে ওঠার জন্য)
-          Container(
-            color: Colors.black.withValues(alpha: 0.4),
-          ),
-
-          // ৩. মাঝখানে 'vowora' টেক্সট সাথে এনিমেশন
-          Center(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: const Text(
-                'vowora',
-                style: TextStyle(
-                  fontSize: 55,
-                  fontWeight: FontWeight.w300, // অ্যাপলের মতো পাতলা ফন্ট
-                  color: Colors.white,
-                  letterSpacing: 10.0, // অক্ষরগুলোর মাঝে দূরত্ব
-                  // fontFamily: 'Serif', // আপনি চাইলে কাস্টম ফন্ট ব্যবহার করতে পারেন
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
+    return VoworaStartupLayout(animation: _fadeAnimation);
   }
 }

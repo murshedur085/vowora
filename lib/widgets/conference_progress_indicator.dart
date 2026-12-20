@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/theme/studio_theme.dart';
 
 class ConferenceProgressIndicator extends StatelessWidget {
   const ConferenceProgressIndicator({
@@ -24,7 +25,7 @@ class ConferenceProgressIndicator extends StatelessWidget {
         Text(
           'Step ${currentIndex + 1} of ${labels.length}',
           style: const TextStyle(
-            color: Colors.black,
+            color: StudioTheme.muted,
             fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
@@ -61,11 +62,13 @@ class ConferenceProgressIndicator extends StatelessWidget {
     final isSkipped = skippedCategories.contains(category);
     final isCurrent = currentIndex == index;
     final color = isCurrent
-        ? const Color(0xFFE9DED5)
+        ? StudioTheme.conferenceTint
         : isBooked
         ? const Color(0xFFE7F1E9)
-        : const Color(0xFFFFFFFF);
-    const foreground = Colors.black;
+        : StudioTheme.surface;
+    final foreground = isCurrent
+        ? StudioTheme.conferenceAccent
+        : StudioTheme.ink;
 
     return Tooltip(
       message: label,
@@ -79,8 +82,8 @@ class ConferenceProgressIndicator extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isCurrent
-                  ? const Color(0xFFE9DED5)
-                  : const Color(0xFFE9DED5),
+                  ? StudioTheme.conferenceAccent
+                  : StudioTheme.conferenceBorder,
             ),
           ),
           child: Column(

@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/wedding_ecosystem_provider.dart';
@@ -13,7 +13,6 @@ import '../../widgets/guest_gate_dialog.dart';
 import '../../widgets/vowora_cached_image.dart';
 import 'widgets/event_countdown_card.dart';
 import 'widgets/event_modules_grid.dart';
-import 'widgets/inspiration_callout_banner.dart';
 import 'widgets/quick_actions_section.dart';
 
 class HomeDashboardScreen extends StatefulWidget {
@@ -31,11 +30,11 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       VoworaImagePreloader.preloadImages(context, const [
-        'https://images.unsplash.com/photo-1519741497674-611481863552',
-        'https://images.unsplash.com/photo-1530103862676-de8c9debad1d',
+        'assets/images/wedding_hero.jpg',
+        'assets/images/birthday/birthday_hero.jpg',
         'https://images.unsplash.com/photo-1511795409834-ef04bbd61622',
         'https://images.unsplash.com/photo-1492684223066-81342ee5ff30',
-        'assets/conference/c_logo.png',
+        'assets/conference/c_wall.png',
         'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3',
       ]);
     });
@@ -78,7 +77,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: VoworaColors.darkCardBackground,
+      backgroundColor: StudioTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -99,12 +98,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.notifications_active_rounded, color: VoworaColors.champagneGold, size: 22),
+                      const Icon(Icons.notifications_active_rounded, color: StudioTheme.accent, size: 22),
                       const SizedBox(width: 8),
                       Text(
                         'Notifications Center 🔔',
                         style: GoogleFonts.playfairDisplay(
-                          color: VoworaColors.textPrimary,
+                          color: StudioTheme.ink,
                           fontSize: 20,
                           fontWeight: FontWeight.bold,
                         ),
@@ -112,7 +111,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                     ],
                   ),
                   IconButton(
-                    icon: const Icon(Icons.close_rounded, color: VoworaColors.textSecondary),
+                    icon: const Icon(Icons.close_rounded, color: StudioTheme.muted),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -128,10 +127,10 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                     return Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.07),
+                        color: StudioTheme.tint,
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: VoworaColors.champagneGold.withValues(alpha: 0.25),
+                          color: StudioTheme.accent.withValues(alpha: 0.25),
                           width: 1.0,
                         ),
                       ),
@@ -141,10 +140,10 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                              color: StudioTheme.accent.withValues(alpha: 0.2),
                               shape: BoxShape.circle,
                             ),
-                            child: Icon(item.icon, color: VoworaColors.champagneGold, size: 18),
+                            child: Icon(item.icon, color: StudioTheme.accent, size: 18),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
@@ -154,7 +153,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                                 Text(
                                   item.title,
                                   style: GoogleFonts.playfairDisplay(
-                                    color: Colors.white,
+                                    color: StudioTheme.ink,
                                     fontSize: 14.5,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -163,7 +162,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                                 Text(
                                   item.message,
                                   style: GoogleFonts.plusJakartaSans(
-                                    color: Colors.white70,
+                                    color: StudioTheme.muted,
                                     fontSize: 11.5,
                                     height: 1.35,
                                   ),
@@ -184,8 +183,8 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                 child: ElevatedButton(
                   onPressed: () => Navigator.pop(context),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VoworaColors.champagneGold,
-                    foregroundColor: VoworaColors.darkBackground,
+                    backgroundColor: StudioTheme.accent,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
                   ),
                   child: Text(
@@ -222,21 +221,11 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
     final greeting = _getDynamicGreeting();
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
-      extendBodyBehindAppBar: true,
-      extendBody: true,
+      backgroundColor: StudioTheme.canvas,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.canvas,
         elevation: 0,
         centerTitle: false,
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(
-              color: Colors.black.withValues(alpha: 0.35),
-            ),
-          ),
-        ),
         title: Row(
           children: [
             // Profile Avatar with Gold Border
@@ -246,11 +235,11 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                 padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: VoworaColors.champagneGold, width: 1.5),
+                  border: Border.all(color: StudioTheme.accent, width: 1.5),
                 ),
                 child: CircleAvatar(
                   radius: 18,
-                  backgroundColor: VoworaColors.darkCardBackground,
+                  backgroundColor: StudioTheme.surface,
                   backgroundImage: authProvider.userProfile?.avatarUrl != null &&
                           authProvider.userProfile!.avatarUrl!.isNotEmpty
                       ? NetworkImage(authProvider.userProfile!.avatarUrl!) as ImageProvider
@@ -260,7 +249,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                       ? Text(
                           userName.isNotEmpty ? userName[0].toUpperCase() : 'P',
                           style: GoogleFonts.playfairDisplay(
-                            color: VoworaColors.champagneGold,
+                            color: StudioTheme.accent,
                             fontWeight: FontWeight.bold,
                             fontSize: 14,
                           ),
@@ -277,7 +266,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   Text(
                     '$greeting, $userName ♡',
                     style: GoogleFonts.playfairDisplay(
-                      color: VoworaColors.textPrimary,
+                      color: StudioTheme.ink,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -287,7 +276,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   Text(
                     "Let's curate your extraordinary celebration.",
                     style: GoogleFonts.plusJakartaSans(
-                      color: VoworaColors.textSecondary,
+                      color: StudioTheme.muted,
                       fontSize: 10.5,
                     ),
                     maxLines: 1,
@@ -303,12 +292,12 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
             Container(
               margin: const EdgeInsets.only(right: 8),
               child: ActionChip(
-                backgroundColor: VoworaColors.champagneGold.withValues(alpha: 0.2),
-                side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.45)),
+                backgroundColor: StudioTheme.accent.withValues(alpha: 0.2),
+                side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.45)),
                 label: Text(
                   'Guest Mode',
                   style: GoogleFonts.plusJakartaSans(
-                    color: VoworaColors.champagneGold,
+                    color: StudioTheme.accent,
                     fontWeight: FontWeight.bold,
                     fontSize: 10.5,
                   ),
@@ -325,7 +314,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           Stack(
             children: [
               IconButton(
-                icon: const Icon(Icons.notifications_outlined, color: VoworaColors.textPrimary, size: 22),
+                icon: const Icon(Icons.notifications_outlined, color: StudioTheme.ink, size: 22),
                 onPressed: () => _showNotificationsCenterModal(context),
               ),
               Positioned(
@@ -335,7 +324,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   width: 8,
                   height: 8,
                   decoration: const BoxDecoration(
-                    color: VoworaColors.champagneGold,
+                    color: StudioTheme.accent,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -346,31 +335,6 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
       ),
       body: Stack(
         children: [
-          // Luxury Background Image
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/wedding_background.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-
-          // Sophisticated Dark Gradient Overlay
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.5),
-                    Colors.black.withValues(alpha: 0.75),
-                    Colors.black.withValues(alpha: 0.92),
-                  ],
-                  stops: const [0.0, 0.4, 1.0],
-                ),
-              ),
-            ),
-          ),
 
           // Scrollable Content
           SafeArea(
@@ -380,7 +344,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
                   padding: EdgeInsets.symmetric(
                     horizontal: constraints.maxWidth > 600 ? 32 : 20,
                     vertical: 16,
-                  ).copyWith(bottom: 110 + MediaQuery.of(context).padding.bottom),
+                  ).copyWith(bottom: 28),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -395,11 +359,6 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
 
                       // D. Event Categories — Main Feature
                       RepaintBoundary(child: EventModulesGrid(constraints: constraints)),
-                      const SizedBox(height: 28),
-
-                      // E. Explore Event Inspirations
-                      const RepaintBoundary(child: InspirationCalloutBanner()),
-                      const SizedBox(height: 100), // Bottom padding for floating nav bar
                     ],
                   ),
                 );
@@ -419,15 +378,15 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
               height: 68,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.65),
+                color: StudioTheme.surface,
                 borderRadius: BorderRadius.circular(28),
                 border: Border.all(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.35),
+                  color: StudioTheme.accent.withValues(alpha: 0.35),
                   width: 1.2,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.4),
+                    color: StudioTheme.ink.withValues(alpha: 0.10),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),
@@ -470,10 +429,10 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
         curve: Curves.easeInOut,
         padding: EdgeInsets.symmetric(horizontal: isSelected ? 16 : 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? VoworaColors.champagneGold.withValues(alpha: 0.25) : Colors.transparent,
+          color: isSelected ? StudioTheme.accent.withValues(alpha: 0.25) : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: isSelected ? VoworaColors.champagneGold.withValues(alpha: 0.5) : Colors.transparent,
+            color: isSelected ? StudioTheme.accent.withValues(alpha: 0.5) : Colors.transparent,
             width: 1.0,
           ),
         ),
@@ -482,7 +441,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? VoworaColors.champagneGold : VoworaColors.textSecondary,
+              color: isSelected ? StudioTheme.accent : StudioTheme.muted,
               size: 22,
             ),
             if (isSelected) ...[
@@ -490,7 +449,7 @@ class _HomeDashboardScreenState extends State<HomeDashboardScreen> {
               Text(
                 label,
                 style: GoogleFonts.plusJakartaSans(
-                  color: VoworaColors.champagneGold,
+                  color: StudioTheme.accent,
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),

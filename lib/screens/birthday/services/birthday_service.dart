@@ -141,11 +141,13 @@ class BirthdayService {
   }
 
   static Future<void> updateTask(BirthdayTask task) async {
-    final tasks = await loadTasks();
-    final idx = tasks.indexWhere((t) => t.id == task.id);
+    final encoded = task.encode();
+    final prefs = await SharedPreferences.getInstance();
+    final tasks = prefs.getStringList(_tasksKey) ?? [];
+    final idx = tasks.indexWhere((entry) => BirthdayTask.decode(entry).id == task.id);
     if (idx != -1) {
-      tasks[idx] = task;
-      await saveTasks(tasks);
+      tasks[idx] = encoded;
+      await prefs.setStringList(_tasksKey, tasks);
     }
   }
 
@@ -217,11 +219,13 @@ class BirthdayService {
   }
 
   static Future<void> updateGift(BirthdayGift gift) async {
-    final gifts = await loadGifts();
-    final idx = gifts.indexWhere((g) => g.id == gift.id);
+    final encoded = gift.encode();
+    final prefs = await SharedPreferences.getInstance();
+    final gifts = prefs.getStringList(_giftsKey) ?? [];
+    final idx = gifts.indexWhere((entry) => BirthdayGift.decode(entry).id == gift.id);
     if (idx != -1) {
-      gifts[idx] = gift;
-      await saveGifts(gifts);
+      gifts[idx] = encoded;
+      await prefs.setStringList(_giftsKey, gifts);
     }
   }
 

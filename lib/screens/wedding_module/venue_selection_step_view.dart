@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../widgets/vowora_cached_image.dart';
@@ -42,7 +42,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
           Text(
             'Step 2: Venue Selection 🏰',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -51,7 +51,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
           Text(
             'Choose a luxury venue for your celebration.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -59,16 +59,16 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
 
           // Search & Filter Bar
           TextField(
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: StudioTheme.weddingInk),
             onChanged: (val) => setState(() => _searchQuery = val),
             decoration: InputDecoration(
               hintText: 'Search by venue name or location...',
-              prefixIcon: const Icon(Icons.search_rounded, color: VoworaColors.champagneGold),
+              prefixIcon: const Icon(Icons.search_rounded, color: StudioTheme.weddingAccent),
               filled: true,
-              fillColor: Colors.white.withValues(alpha: 0.08),
+              fillColor: StudioTheme.weddingTint,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20),
-                borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                borderSide: BorderSide(color: StudioTheme.weddingBorder),
               ),
             ),
           ),
@@ -85,16 +85,16 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                     decoration: BoxDecoration(
-                      color: isSel ? VoworaColors.champagneGold : Colors.black.withValues(alpha: 0.4),
+                      color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingSurface,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
-                        color: isSel ? VoworaColors.champagneGold : Colors.white24,
+                        color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                       ),
                     ),
                     child: Text(
                       type,
                       style: GoogleFonts.plusJakartaSans(
-                        color: isSel ? const Color(0xFF141210) : Colors.white,
+                        color: isSel ? Colors.white : StudioTheme.weddingInk,
                         fontWeight: isSel ? FontWeight.bold : FontWeight.w500,
                         fontSize: 12,
                       ),
@@ -118,10 +118,10 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
 
               return Container(
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(
-                    color: isSelected ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.18),
+                    color: isSelected ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                     width: isSelected ? 2.0 : 1.0,
                   ),
                 ),
@@ -146,7 +146,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
-                                color: Colors.black.withValues(alpha: 0.7),
+                                color: StudioTheme.weddingSurface,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Row(
@@ -156,7 +156,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                                   Text(
                                     '${venue.rating}',
                                     style: GoogleFonts.plusJakartaSans(
-                                      color: Colors.white,
+                                      color: StudioTheme.weddingInk,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 11,
                                     ),
@@ -180,7 +180,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                               Text(
                                 venue.name,
                                 style: GoogleFonts.playfairDisplay(
-                                  color: Colors.white,
+                                  color: StudioTheme.weddingInk,
                                   fontSize: 17,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -188,7 +188,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                               Text(
                                 '৳${(venue.price / 1000).toStringAsFixed(0)}k',
                                 style: GoogleFonts.playfairDisplay(
-                                  color: VoworaColors.champagneGold,
+                                  color: StudioTheme.weddingAccent,
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -199,7 +199,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                           Text(
                             '📍 ${venue.location} • Up to ${venue.capacity} Guests',
                             style: GoogleFonts.plusJakartaSans(
-                              color: Colors.white70,
+                              color: StudioTheme.weddingMuted,
                               fontSize: 11,
                             ),
                           ),
@@ -213,13 +213,13 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                               return Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.08),
+                                  color: StudioTheme.weddingTint,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(
                                   f,
                                   style: GoogleFonts.plusJakartaSans(
-                                    color: Colors.white60,
+                                    color: StudioTheme.weddingMuted,
                                     fontSize: 10,
                                   ),
                                 ),
@@ -234,8 +234,8 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                               OutlinedButton(
                                 onPressed: () => _showVenueDetailsModal(context, venue),
                                 style: OutlinedButton.styleFrom(
-                                  foregroundColor: Colors.white,
-                                  side: BorderSide(color: Colors.white.withValues(alpha: 0.3)),
+                                  foregroundColor: StudioTheme.weddingInk,
+                                  side: BorderSide(color: StudioTheme.weddingBorder),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                                 ),
                                 child: const Text('View Details'),
@@ -248,9 +248,9 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                                   },
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: isSelected
-                                        ? VoworaColors.champagneGold
-                                        : Colors.white.withValues(alpha: 0.15),
-                                    foregroundColor: isSelected ? Colors.black : Colors.white,
+                                        ? StudioTheme.weddingAccent
+                                        : StudioTheme.weddingBorder,
+                                    foregroundColor: isSelected ? Colors.black : StudioTheme.weddingInk,
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                                   ),
                                   child: Text(
@@ -282,9 +282,9 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
                       provider.setStep(3); // Continue to Package
                     },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Package',
@@ -300,7 +300,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
   void _showVenueDetailsModal(BuildContext context, VenueModel venue) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181513),
+      backgroundColor: StudioTheme.weddingSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -314,7 +314,7 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
               Text(
                 venue.name,
                 style: GoogleFonts.playfairDisplay(
-                  color: Colors.white,
+                  color: StudioTheme.weddingInk,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
@@ -322,17 +322,17 @@ class _VenueSelectionStepViewState extends State<VenueSelectionStepView> {
               const SizedBox(height: 6),
               Text(
                 '📍 ${venue.location}',
-                style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 12),
+                style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingAccent, fontSize: 12),
               ),
               const SizedBox(height: 12),
               Text(
                 venue.description,
-                style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 13),
+                style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 13),
               ),
               const SizedBox(height: 16),
               Text(
                 'Facilities included: ${venue.facilities.join(', ')}',
-                style: GoogleFonts.plusJakartaSans(color: Colors.white60, fontSize: 12),
+                style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12),
               ),
             ],
           ),

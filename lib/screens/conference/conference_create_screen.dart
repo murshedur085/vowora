@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/studio_theme.dart';
 
 import '../../models/conference/conference_event.dart';
 import '../../services/conference_repository.dart';
@@ -157,12 +158,12 @@ class _ConferenceCreateScreenState extends State<ConferenceCreateScreen> {
       child: Scaffold(
         backgroundColor: const Color(0xFFF8F1EA),
         appBar: AppBar(
-          backgroundColor: const Color(0xFFF8F1EA),
+          backgroundColor: StudioTheme.conferenceCanvas,
           foregroundColor: textColor,
           elevation: 0,
           title: Text(
             _isEditing ? 'Edit Conference' : 'Create Conference',
-            style: const TextStyle(color: textColor),
+            style: StudioTheme.heading(textColor, size: 22),
           ),
         ),
         body: SafeArea(
@@ -175,10 +176,7 @@ class _ConferenceCreateScreenState extends State<ConferenceCreateScreen> {
                   _isEditing
                       ? 'Update conference details'
                       : 'Start with the details',
-                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    color: textColor,
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: StudioTheme.heading(textColor),
                 ),
                 const SizedBox(height: 8),
                 const Text(

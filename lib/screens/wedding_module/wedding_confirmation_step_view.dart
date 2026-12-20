@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../routes/app_routes.dart';
 
@@ -23,13 +23,13 @@ class WeddingConfirmationStepView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+              color: StudioTheme.weddingAccent.withValues(alpha: 0.2),
               shape: BoxShape.circle,
-              border: Border.all(color: VoworaColors.champagneGold, width: 2.0),
+              border: Border.all(color: StudioTheme.weddingAccent, width: 2.0),
             ),
             child: const Icon(
               Icons.celebration_rounded,
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               size: 54,
             ),
           ),
@@ -39,7 +39,7 @@ class WeddingConfirmationStepView extends StatelessWidget {
             '🎉 Wedding Successfully Planned!',
             textAlign: TextAlign.center,
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 24,
               fontWeight: FontWeight.bold,
             ),
@@ -49,7 +49,7 @@ class WeddingConfirmationStepView extends StatelessWidget {
             'Your wedding booking has been confirmed with official ID.',
             textAlign: TextAlign.center,
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 13,
             ),
           ),
@@ -59,16 +59,16 @@ class WeddingConfirmationStepView extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: VoworaColors.champagneGold, width: 1.5),
+              color: StudioTheme.weddingTint,
+              borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
+              border: Border.all(color: StudioTheme.weddingAccent, width: 1.5),
             ),
             child: Column(
               children: [
                 Text(
                   'WEDDING ID',
                   style: GoogleFonts.plusJakartaSans(
-                    color: Colors.white54,
+                    color: StudioTheme.weddingMuted,
                     fontSize: 10,
                     letterSpacing: 2.0,
                     fontWeight: FontWeight.bold,
@@ -77,13 +77,13 @@ class WeddingConfirmationStepView extends StatelessWidget {
                 Text(
                   booking.weddingId,
                   style: GoogleFonts.playfairDisplay(
-                    color: VoworaColors.champagneGold,
+                    color: StudioTheme.weddingAccent,
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 14),
-                Divider(color: Colors.white.withValues(alpha: 0.15)),
+                Divider(color: StudioTheme.weddingBorder),
                 const SizedBox(height: 12),
 
                 _buildTicketRow('Couple', '${booking.brideName} & ${booking.groomName}'),
@@ -111,9 +111,9 @@ class WeddingConfirmationStepView extends StatelessWidget {
                 );
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Go to Wedding Dashboard',
@@ -131,8 +131,8 @@ class WeddingConfirmationStepView extends StatelessWidget {
                     provider.setStep(13); // View Details Summary
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: Colors.white38),
+                    foregroundColor: StudioTheme.weddingInk,
+                    side: const BorderSide(color: StudioTheme.weddingMuted),
                   ),
                   icon: const Icon(Icons.receipt_long_rounded, size: 16),
                   label: const Text('View Details'),
@@ -147,10 +147,10 @@ class WeddingConfirmationStepView extends StatelessWidget {
                     );
                   },
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: VoworaColors.champagneGold),
+                    foregroundColor: StudioTheme.weddingInk,
+                    side: const BorderSide(color: StudioTheme.weddingAccent),
                   ),
-                  icon: const Icon(Icons.share_rounded, size: 16, color: VoworaColors.champagneGold),
+                  icon: const Icon(Icons.share_rounded, size: 16, color: StudioTheme.weddingAccent),
                   label: const Text('Share Wedding'),
                 ),
               ),
@@ -167,8 +167,8 @@ class WeddingConfirmationStepView extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: GoogleFonts.plusJakartaSans(color: Colors.white60, fontSize: 12)),
-          Text(val, style: GoogleFonts.plusJakartaSans(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+          Text(label, style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12)),
+          Text(val, style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontWeight: FontWeight.bold, fontSize: 12)),
         ],
       ),
     );

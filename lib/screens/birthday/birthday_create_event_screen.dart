@@ -772,6 +772,7 @@ class _BirthdayCreateEventScreenState extends State<BirthdayCreateEventScreen> {
             // Birthday Type Dropdown
             DropdownButtonFormField<String>(
               initialValue: _birthdayType,
+              isExpanded: true,
               style: BirthdayTheme.body,
               dropdownColor: BirthdayTheme.softWhite,
               icon: const Icon(Icons.keyboard_arrow_down_rounded, color: BirthdayTheme.mutedGold),
@@ -782,7 +783,7 @@ class _BirthdayCreateEventScreenState extends State<BirthdayCreateEventScreen> {
               items: _birthdayTypes.map((type) {
                 return DropdownMenuItem<String>(
                   value: type,
-                  child: Text(type),
+                  child: Text(type, maxLines: 1, overflow: TextOverflow.ellipsis),
                 );
               }).toList(),
               onChanged: (val) {
@@ -794,6 +795,7 @@ class _BirthdayCreateEventScreenState extends State<BirthdayCreateEventScreen> {
             // Preferred Theme Dropdown
             DropdownButtonFormField<String>(
               initialValue: _preferredTheme,
+              isExpanded: true,
               style: BirthdayTheme.body,
               dropdownColor: BirthdayTheme.softWhite,
               icon: const Icon(Icons.keyboard_arrow_down_rounded, color: BirthdayTheme.mutedGold),
@@ -804,7 +806,7 @@ class _BirthdayCreateEventScreenState extends State<BirthdayCreateEventScreen> {
               items: _themes.map((t) {
                 return DropdownMenuItem<String>(
                   value: t,
-                  child: Text(t),
+                  child: Text(t, maxLines: 1, overflow: TextOverflow.ellipsis),
                 );
               }).toList(),
               onChanged: (val) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
@@ -48,7 +49,7 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
           Text(
             'Step 6: Guest Management 👥',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -57,7 +58,7 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
           Text(
             'Manage invitations & RSVP statuses.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -66,11 +67,11 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
           // Guest Overview Metrics Row
           Row(
             children: [
-              _buildMetricTile('Total', '${guests.length}', Colors.white),
+              _buildMetricTile('Total', '${guests.length}', StudioTheme.weddingInk),
               const SizedBox(width: 8),
-              _buildMetricTile('Confirmed', '$confirmedCount', const Color(0xFF6FCFB0)),
+              _buildMetricTile('Confirmed', '$confirmedCount', const Color(0xFF367257)),
               const SizedBox(width: 8),
-              _buildMetricTile('Pending', '$pendingCount', VoworaColors.champagneGold),
+              _buildMetricTile('Pending', '$pendingCount', StudioTheme.weddingAccent),
               const SizedBox(width: 8),
               _buildMetricTile('Declined', '$declinedCount', VoworaColors.error),
             ],
@@ -82,16 +83,16 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
             children: [
               Expanded(
                 child: TextField(
-                  style: const TextStyle(color: Colors.white),
+                  style: const TextStyle(color: StudioTheme.weddingInk),
                   onChanged: (v) => setState(() => _searchQuery = v),
                   decoration: InputDecoration(
                     hintText: 'Search guests...',
-                    prefixIcon: const Icon(Icons.search_rounded, color: VoworaColors.champagneGold),
+                    prefixIcon: const Icon(Icons.search_rounded, color: StudioTheme.weddingAccent),
                     filled: true,
-                    fillColor: Colors.white.withValues(alpha: 0.08),
+                    fillColor: StudioTheme.weddingTint,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
-                      borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                      borderSide: BorderSide(color: StudioTheme.weddingBorder),
                     ),
                   ),
                 ),
@@ -100,8 +101,8 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
               ElevatedButton.icon(
                 onPressed: () => _showAddGuestModal(context, provider),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: VoworaColors.champagneGold,
-                  foregroundColor: const Color(0xFF141210),
+                  backgroundColor: StudioTheme.weddingAccent,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
@@ -120,25 +121,25 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
             separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemBuilder: (context, index) {
               final guest = filteredGuests[index];
-              Color statusColor = VoworaColors.champagneGold;
-              if (guest.rsvpStatus == RSVPStatus.confirmed) statusColor = const Color(0xFF6FCFB0);
+              Color statusColor = StudioTheme.weddingAccent;
+              if (guest.rsvpStatus == RSVPStatus.confirmed) statusColor = const Color(0xFF367257);
               if (guest.rsvpStatus == RSVPStatus.declined) statusColor = VoworaColors.error;
 
               return Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                  border: Border.all(color: StudioTheme.weddingBorder),
                 ),
                 child: Row(
                   children: [
                     CircleAvatar(
-                      backgroundColor: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                      backgroundColor: StudioTheme.weddingAccent.withValues(alpha: 0.2),
                       child: Text(
                         guest.name.isNotEmpty ? guest.name[0].toUpperCase() : 'G',
                         style: GoogleFonts.playfairDisplay(
-                          color: VoworaColors.champagneGold,
+                          color: StudioTheme.weddingAccent,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -154,7 +155,7 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
                               Text(
                                 guest.name,
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: Colors.white,
+                                  color: StudioTheme.weddingInk,
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14,
                                 ),
@@ -178,13 +179,13 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
                           ),
                           Text(
                             '${guest.groupFamily} • ${guest.numberOfGuests} Guests • ${guest.phone}',
-                            style: GoogleFonts.plusJakartaSans(color: Colors.white60, fontSize: 11),
+                            style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 11),
                           ),
                         ],
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.delete_outline_rounded, color: Colors.white38, size: 18),
+                      icon: const Icon(Icons.delete_outline_rounded, color: StudioTheme.weddingMuted, size: 18),
                       onPressed: () => provider.deleteGuest(guest.id),
                     ),
                   ],
@@ -202,9 +203,9 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
                 provider.setStep(7); // Continue to Photography
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Photography',
@@ -228,7 +229,7 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
         ),
         child: Column(
           children: [
-            Text(value, style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+            Text(value, style: GoogleFonts.playfairDisplay(color: StudioTheme.weddingInk, fontWeight: FontWeight.bold, fontSize: 16)),
             Text(label, style: GoogleFonts.plusJakartaSans(color: color, fontSize: 10, fontWeight: FontWeight.bold)),
           ],
         ),
@@ -244,7 +245,7 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF181513),
+      backgroundColor: StudioTheme.weddingSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -260,19 +261,19 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Add New Guest', style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+              Text('Add New Guest', style: GoogleFonts.playfairDisplay(color: StudioTheme.weddingInk, fontSize: 20, fontWeight: FontWeight.bold)),
               const SizedBox(height: 12),
               TextField(
                 controller: nameCtrl,
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(labelText: 'Guest Name', labelStyle: TextStyle(color: Colors.white70)),
+                style: const TextStyle(color: StudioTheme.weddingInk),
+                decoration: const InputDecoration(labelText: 'Guest Name', labelStyle: TextStyle(color: StudioTheme.weddingMuted)),
               ),
               const SizedBox(height: 10),
               TextField(
                 controller: phoneCtrl,
                 keyboardType: TextInputType.phone,
-                style: const TextStyle(color: Colors.white),
-                decoration: const InputDecoration(labelText: 'Phone Number', labelStyle: TextStyle(color: Colors.white70)),
+                style: const TextStyle(color: StudioTheme.weddingInk),
+                decoration: const InputDecoration(labelText: 'Phone Number', labelStyle: TextStyle(color: StudioTheme.weddingMuted)),
               ),
               const SizedBox(height: 16),
               SizedBox(
@@ -294,8 +295,8 @@ class _GuestManagementStepViewState extends State<GuestManagementStepView> {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VoworaColors.champagneGold,
-                    foregroundColor: const Color(0xFF141210),
+                    backgroundColor: StudioTheme.weddingAccent,
+                    foregroundColor: Colors.white,
                   ),
                   child: Text('Add Guest', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
                 ),

@@ -1,8 +1,8 @@
-import 'dart:ui' show ImageFilter;
-
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../../core/theme/studio_theme.dart';
+import '../../widgets/studio_components.dart';
 import 'core/birthday_theme.dart';
 import '../../providers/birthday_provider.dart';
 import '../../models/birthday/birthday_event.dart';
@@ -90,7 +90,7 @@ class _BirthdayHomeScreenState extends State<BirthdayHomeScreen> {
           tooltip: 'Back',
           onPressed: () => Navigator.pop(context),
         ),
-        title: Text('Birthday Studio', style: BirthdayTheme.heading2),
+        title: Text('Birthday Studio', style: StudioTheme.heading(BirthdayTheme.deepCocoa, size: 22)),
         actions: [
           IconButton(
             icon: const Icon(
@@ -182,235 +182,37 @@ class _BirthdayHomeScreenState extends State<BirthdayHomeScreen> {
     );
   }
 
-  // ===========================================================================
-  // SECTION B: HEADER
-  // ===========================================================================
   Widget _buildHeaderSection() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        'Birthday Studio',
-                        style: BirthdayTheme.heading1,
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    Container(
-                      padding: const EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        color: BirthdayTheme.champagneBeige.withValues(
-                          alpha: 0.38,
-                        ),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: BirthdayTheme.mutedGold.withValues(
-                            alpha: 0.22,
-                          ),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: BirthdayTheme.roseBeige.withValues(
-                              alpha: 0.18,
-                            ),
-                            blurRadius: 14,
-                            offset: const Offset(0, 5),
-                          ),
-                        ],
-                      ),
-                      child: const Icon(
-                        Icons.cake_rounded,
-                        color: BirthdayTheme.mutedGold,
-                        size: 22,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  'Make their day unforgettable.',
-                  style: BirthdayTheme.subtitle,
-                ),
-              ],
-            ),
-          ),
-        ],
+    return const Padding(
+      padding: EdgeInsets.symmetric(horizontal: StudioTheme.gutter),
+      child: StudioHeading(
+        title: 'Birthday Studio',
+        subtitle: 'Make their day unforgettable.',
+        icon: Icons.cake_rounded,
+        accent: StudioTheme.birthdayAccent,
+        tint: BirthdayTheme.blushRose,
+        ink: BirthdayTheme.darkWarmBrown,
+        muted: BirthdayTheme.warmBrownMuted,
       ),
     );
   }
 
-  // ===========================================================================
-  // SECTION C: HERO BANNER
-  // ===========================================================================
   Widget _buildHeroBanner(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24),
-        child: Container(
-          height: 230,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: BirthdayTheme.champagneBeige,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: BirthdayTheme.deepCocoa.withValues(alpha: 0.12),
-                blurRadius: 24,
-                offset: const Offset(0, 9),
-              ),
-            ],
+      padding: const EdgeInsets.symmetric(horizontal: StudioTheme.gutter),
+      child: StudioHero(
+        image: BirthdayTheme.heroImage,
+        shade: const Color(0xFF4E2B35),
+        title: 'Every Celebration Tells a Story',
+        subtitle: 'Plan a birthday filled with beautiful little moments.',
+        action: ElevatedButton.icon(
+          style: StudioTheme.primary(StudioTheme.birthdayAccent),
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const BirthdayCreateEventScreen()),
           ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              // Hero Asset Image with error fallback
-              Image.asset(
-                BirthdayTheme.heroImage,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          BirthdayTheme.champagneBeige,
-                          BirthdayTheme.roseBeige.withValues(alpha: 0.7),
-                        ],
-                      ),
-                    ),
-                    child: Center(
-                      child: Icon(
-                        Icons.celebration_rounded,
-                        color: BirthdayTheme.mutedGold.withValues(alpha: 0.6),
-                        size: 64,
-                      ),
-                    ),
-                  );
-                },
-              ),
-
-              // Rose-tinted shading keeps the image visible while preserving text contrast.
-              Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      BirthdayTheme.roseBeige.withValues(alpha: 0.08),
-                      BirthdayTheme.deepCocoa.withValues(alpha: 0.18),
-                      BirthdayTheme.deepCocoa.withValues(alpha: 0.72),
-                    ],
-                    stops: const [0.0, 0.48, 1.0],
-                  ),
-                ),
-              ),
-
-              // Overlay content
-              Padding(
-                padding: const EdgeInsets.all(14),
-                child: Align(
-                  alignment: Alignment.bottomLeft,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(19),
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 13,
-                        ),
-                        decoration: BoxDecoration(
-                          color: BirthdayTheme.deepCocoa.withValues(
-                            alpha: 0.34,
-                          ),
-                          borderRadius: BorderRadius.circular(19),
-                          border: Border.all(
-                            color: BirthdayTheme.softWhite.withValues(
-                              alpha: 0.28,
-                            ),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.12),
-                              blurRadius: 16,
-                              offset: const Offset(0, 5),
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'Every Celebration Tells a Story',
-                              style: GoogleFonts.playfairDisplay(
-                                fontSize: 22,
-                                fontWeight: FontWeight.bold,
-                                color: BirthdayTheme.softWhite,
-                                height: 1.25,
-                              ),
-                            ),
-                            const SizedBox(height: 5),
-                            Text(
-                              'Plan a birthday filled with beautiful little moments.',
-                              style: GoogleFonts.plusJakartaSans(
-                                fontSize: 13,
-                                color: BirthdayTheme.softWhite.withValues(
-                                  alpha: 0.92,
-                                ),
-                                height: 1.4,
-                              ),
-                            ),
-                            const SizedBox(height: 11),
-                            ElevatedButton(
-                              style: BirthdayTheme.primaryButton,
-                              onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        const BirthdayCreateEventScreen(),
-                                  ),
-                                );
-                              },
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(
-                                    Icons.add_rounded,
-                                    size: 18,
-                                    color: BirthdayTheme.softWhite,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Plan a Birthday',
-                                    style: BirthdayTheme.buttonText.copyWith(
-                                      color: BirthdayTheme.softWhite,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          icon: const Icon(Icons.add_rounded, size: 18),
+          label: const Text('Plan a Birthday'),
         ),
       ),
     );
@@ -468,39 +270,9 @@ class _BirthdayHomeScreenState extends State<BirthdayHomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          children: [
-                            Text(
-                              'Birthday Services',
-                              style: GoogleFonts.playfairDisplay(
-                                fontSize: 17,
-                                fontWeight: FontWeight.bold,
-                                color: const Color(0xFF38231D),
-                              ),
-                            ),
-                            const SizedBox(width: 8),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: BirthdayTheme.mutedGold.withValues(
-                                  alpha: 0.18,
-                                ),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Text(
-                                'PREMIUM',
-                                style: GoogleFonts.plusJakartaSans(
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: BirthdayTheme.deepCocoa,
-                                  letterSpacing: 0.6,
-                                ),
-                              ),
-                            ),
-                          ],
+                        Text(
+                          'Birthday Services',
+                          style: StudioTheme.heading(BirthdayTheme.deepCocoa, size: 18),
                         ),
                         const SizedBox(height: 3),
                         Text(
@@ -623,7 +395,7 @@ class _BirthdayHomeScreenState extends State<BirthdayHomeScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Row(
             children: [
-              Text('Upcoming Celebrations', style: BirthdayTheme.heading3),
+              Expanded(child: Text('Upcoming Celebrations', style: BirthdayTheme.heading3)),
               const SizedBox(width: 8),
               Container(
                 padding: const EdgeInsets.symmetric(
@@ -643,7 +415,7 @@ class _BirthdayHomeScreenState extends State<BirthdayHomeScreen> {
                   ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 6),
               TextButton.icon(
                 onPressed: () {
                   Navigator.push(
@@ -1388,7 +1160,7 @@ class _BirthdayHomeScreenState extends State<BirthdayHomeScreen> {
         children: [
           Row(
             children: [
-              Text('Planning Overview', style: BirthdayTheme.heading3),
+              Flexible(child: Text('Planning Overview', style: BirthdayTheme.heading3)),
               if (activeEvent != null) ...[
                 const SizedBox(width: 8),
                 Flexible(

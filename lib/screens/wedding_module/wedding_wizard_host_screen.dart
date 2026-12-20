@@ -1,8 +1,7 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
 // Step Views
@@ -86,46 +85,34 @@ class WeddingWizardHostScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.weddingCanvas,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.weddingCanvas,
         elevation: 0,
         leading: step > 0 && step != 15
             ? IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.weddingInk),
                 onPressed: () {
                   provider.previousStep();
                 },
               )
             : IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.weddingInk),
                 onPressed: () => Navigator.pop(context),
               ),
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-            child: Container(
-              color: Colors.black.withValues(alpha: 0.3),
-            ),
-          ),
-        ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Wedding Manager 💍',
-              style: GoogleFonts.playfairDisplay(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              'Wedding Manager',
+              style: StudioTheme.heading(StudioTheme.weddingInk, size: 22),
             ),
             if (step > 0 && step < 14)
               Text(
                 'Step $step of 13 • ${_getStepTitle(step)}',
                 style: GoogleFonts.plusJakartaSans(
-                  color: VoworaColors.champagneGold,
+                  color: StudioTheme.weddingAccent,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),
@@ -133,38 +120,7 @@ class WeddingWizardHostScreen extends StatelessWidget {
           ],
         ),
       ),
-      body: Stack(
-        children: [
-          // Fullscreen luxury background image
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/wedding_background.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-
-          // Gradient Overlay
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.45),
-                    Colors.black.withValues(alpha: 0.75),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
-
-          SafeArea(
-            child: currentBody,
-          ),
-        ],
-      ),
+      body: SafeArea(child: currentBody),
     );
   }
 

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../widgets/vowora_text_field.dart';
@@ -70,12 +70,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
       firstDate: DateTime.now(),
       lastDate: DateTime.now().add(const Duration(days: 365 * 5)),
       builder: (context, child) => Theme(
-        data: ThemeData.dark().copyWith(
-          colorScheme: const ColorScheme.dark(
-            primary: VoworaColors.champagneGold,
-            surface: Color(0xFF1E1A17),
-          ),
-        ),
+        data: StudioTheme.light(wedding: true),
         child: child!,
       ),
     );
@@ -118,7 +113,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
             Text(
               'Step 1: Wedding Details 💍',
               style: GoogleFonts.playfairDisplay(
-                color: Colors.white,
+                color: StudioTheme.weddingInk,
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
               ),
@@ -127,7 +122,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
             Text(
               'Tell us about the couple & wedding schedule.',
               style: GoogleFonts.plusJakartaSans(
-                color: VoworaColors.champagneGold,
+                color: StudioTheme.weddingAccent,
                 fontSize: 12,
               ),
             ),
@@ -137,7 +132,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
             Text(
               'COUPLE INFORMATION',
               style: GoogleFonts.plusJakartaSans(
-                color: VoworaColors.champagneGold,
+                color: StudioTheme.weddingAccent,
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -201,7 +196,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
             Text(
               'WEDDING INFORMATION',
               style: GoogleFonts.plusJakartaSans(
-                color: VoworaColors.champagneGold,
+                color: StudioTheme.weddingAccent,
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -255,25 +250,25 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
                         style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: VoworaColors.champagneGold,
+                          color: StudioTheme.weddingAccent,
                         ),
                       ),
                       const SizedBox(height: 8),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.08),
-                          borderRadius: BorderRadius.circular(24),
+                          color: StudioTheme.weddingTint,
+                          borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
                           border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.2)),
+                              color: StudioTheme.weddingBorder),
                         ),
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<WeddingType>(
                             value: _selectedType,
                             isExpanded: true,
-                            dropdownColor: const Color(0xFF1E1A17),
+                            dropdownColor: StudioTheme.weddingSurface,
                             style: GoogleFonts.plusJakartaSans(
-                                color: Colors.white, fontSize: 13),
+                                color: StudioTheme.weddingInk, fontSize: 13),
                             items: WeddingType.values
                                 .map((t) => DropdownMenuItem(
                                       value: t,
@@ -305,7 +300,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
             Text(
               'PHOTOS (FROM PHONE GALLERY)',
               style: GoogleFonts.plusJakartaSans(
-                color: VoworaColors.champagneGold,
+                color: StudioTheme.weddingAccent,
                 fontSize: 11,
                 fontWeight: FontWeight.bold,
                 letterSpacing: 1.5,
@@ -351,10 +346,10 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
               child: ElevatedButton(
                 onPressed: _submitForm,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: VoworaColors.champagneGold,
-                  foregroundColor: const Color(0xFF141210),
+                  backgroundColor: StudioTheme.weddingAccent,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
                   ),
                 ),
                 child: Text(
@@ -386,10 +381,10 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
         child: Container(
           height: 80,
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.08),
+            color: StudioTheme.weddingTint,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: hasImage ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.2),
+              color: hasImage ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
               width: hasImage ? 2.0 : 1.0,
             ),
           ),
@@ -411,7 +406,7 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
                               color: Colors.black54,
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.edit_rounded, color: VoworaColors.champagneGold, size: 16),
+                            child: const Icon(Icons.edit_rounded, color: Colors.white, size: 16),
                           ),
                         ),
                       ),
@@ -420,12 +415,12 @@ class _WeddingDetailsStepViewState extends State<WeddingDetailsStepView> {
                 : Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(icon, color: VoworaColors.champagneGold, size: 22),
+                      Icon(icon, color: StudioTheme.weddingAccent, size: 22),
                       const SizedBox(height: 4),
                       Text(
                         label,
                         style: GoogleFonts.plusJakartaSans(
-                          color: Colors.white70,
+                          color: StudioTheme.weddingMuted,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                         ),

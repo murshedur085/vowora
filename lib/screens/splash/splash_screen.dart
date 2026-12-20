@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/constants/vowora_constants.dart';
 import '../../core/services/storage_service.dart';
-import '../../core/theme/vowora_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../routes/app_routes.dart';
+import '../../widgets/vowora_access_layout.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -14,7 +12,8 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
@@ -70,80 +69,9 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Stack(
-        children: [
-          // Background Wedding Imagery
-          Positioned.fill(
-            child: Image.asset(
-              VoworaConstants.bgWeddingHero,
-              fit: BoxFit.cover,
-            ),
-          ),
-          // Elegant Dark Glass Overlay
-          Positioned.fill(
-            child: Container(
-              color: Colors.black.withValues(alpha: 0.65),
-            ),
-          ),
-          // Logo & Slogan Content
-          Center(
-            child: FadeTransition(
-              opacity: _fadeAnimation,
-              child: ScaleTransition(
-                scale: _scaleAnimation,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Monogram Icon / Flourish
-                    Container(
-                      width: 80,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(color: VoworaColors.champagneGold, width: 1.5),
-                        color: Colors.black.withValues(alpha: 0.2),
-                      ),
-                      child: Center(
-                        child: Text(
-                          'V',
-                          style: GoogleFonts.playfairDisplay(
-                            color: VoworaColors.champagneGold,
-                            fontSize: 42,
-                            fontWeight: FontWeight.bold,
-                            fontStyle: FontStyle.italic,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    Text(
-                      VoworaConstants.appName,
-                      style: GoogleFonts.playfairDisplay(
-                        color: VoworaColors.champagneGold,
-                        fontSize: 38,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 6.0,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      VoworaConstants.appTaglineSingleLine,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.playfairDisplay(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        fontSize: 16,
-                        fontStyle: FontStyle.italic,
-                        letterSpacing: 1.0,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    return VoworaStartupLayout(
+      animation: _fadeAnimation,
+      scale: _scaleAnimation,
     );
   }
 }

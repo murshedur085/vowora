@@ -2,10 +2,12 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../routes/app_routes.dart';
+import '../../widgets/studio_components.dart';
 
 class WeddingEntryStepView extends StatelessWidget {
   const WeddingEntryStepView({super.key});
@@ -22,138 +24,56 @@ class WeddingEntryStepView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Welcome Title
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Wedding Hub 💍',
-                    style: GoogleFonts.playfairDisplay(
-                      color: Colors.white,
-                      fontSize: 26,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Plan your dream celebration effortlessly.',
-                    style: GoogleFonts.plusJakartaSans(
-                      color: VoworaColors.champagneGold,
-                      fontSize: 13,
-                    ),
-                  ),
-                ],
-              ),
-              IconButton(
-                icon: const Icon(Icons.notifications_active_outlined,
-                    color: VoworaColors.champagneGold),
-                onPressed: () => _showNotificationsSheet(context, provider),
-              ),
-            ],
+          StudioHeading(
+            title: 'Wedding Studio',
+            subtitle: 'Plan your wedding from venue to guest list.',
+            icon: Icons.favorite_outline_rounded,
+            accent: StudioTheme.weddingAccent,
+            tint: StudioTheme.weddingTint,
+            ink: StudioTheme.weddingInk,
+            muted: StudioTheme.weddingMuted,
+            action: IconButton(
+              icon: const Icon(Icons.notifications_outlined, color: StudioTheme.weddingAccent),
+              tooltip: 'Notifications',
+              onPressed: () => _showNotificationsSheet(context, provider),
+            ),
           ),
-          const SizedBox(height: 20),
-
+          const SizedBox(height: 24),
           if (!hasActiveWedding) ...[
-            // ===== CLEAN 0-EVENT STATE FOR NEW USER =====
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.4),
-                  width: 1.5,
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'NO ACTIVE EVENT YET',
-                        style: GoogleFonts.plusJakartaSans(
-                          color: VoworaColors.champagneGold,
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
-                          letterSpacing: 1.8,
-                        ),
-                      ),
-                      const Icon(Icons.celebration_outlined, color: VoworaColors.champagneGold, size: 20),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'Start Planning Your Dream Wedding 💍',
-                    style: GoogleFonts.playfairDisplay(
-                      color: Colors.white,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Follow our 9-step smart wizard to select venue, decor, catering menu, photographers & digital invitation card.',
-                    style: GoogleFonts.plusJakartaSans(
-                      color: Colors.white70,
-                      fontSize: 12.5,
-                      height: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-
-                  SizedBox(
-                    width: double.infinity,
-                    height: 52,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        provider.startNewBookingWizard();
-                        provider.setStep(1); // Go to Step 1 of Creation Wizard
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: VoworaColors.champagneGold,
-                        foregroundColor: const Color(0xFF141210),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(26),
-                        ),
-                        elevation: 4,
-                      ),
-                      icon: const Icon(Icons.add_circle_rounded, size: 22),
-                      label: Text(
-                        '+ Create Your Wedding',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
+            StudioHero(
+              image: 'assets/images/wedding_hero.jpg',
+              shade: const Color(0xFF203C31),
+              title: 'Start Planning Your Dream Wedding',
+              subtitle: 'Choose your venue, catering, decor, photography and invitations.',
+              action: ElevatedButton.icon(
+                onPressed: () {
+                  provider.startNewBookingWizard();
+                  provider.setStep(1);
+                },
+                style: StudioTheme.primary(StudioTheme.weddingAccent),
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: const Text('Create Your Wedding'),
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
 
             // Join Event Callout
             Container(
               padding: const EdgeInsets.all(18),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.05),
+                color: StudioTheme.weddingTint,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
+                border: Border.all(color: StudioTheme.weddingBorder),
               ),
               child: Row(
                 children: [
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                      color: StudioTheme.weddingAccent.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(Icons.qr_code_scanner_rounded, color: VoworaColors.champagneGold, size: 22),
+                    child: const Icon(Icons.qr_code_scanner_rounded, color: StudioTheme.weddingAccent, size: 22),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -163,7 +83,7 @@ class WeddingEntryStepView extends StatelessWidget {
                         Text(
                           'Have an Invitation Code? 💌',
                           style: GoogleFonts.playfairDisplay(
-                            color: Colors.white,
+                            color: StudioTheme.weddingInk,
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                           ),
@@ -171,7 +91,7 @@ class WeddingEntryStepView extends StatelessWidget {
                         Text(
                           'Enter Secret Code (e.g. WED-8F42K9) to join an event as guest.',
                           style: GoogleFonts.plusJakartaSans(
-                            color: Colors.white60,
+                            color: StudioTheme.weddingMuted,
                             fontSize: 11,
                           ),
                         ),
@@ -182,8 +102,8 @@ class WeddingEntryStepView extends StatelessWidget {
                   OutlinedButton(
                     onPressed: () => Navigator.pushNamed(context, AppRoutes.joinWedding),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: VoworaColors.champagneGold,
-                      side: const BorderSide(color: VoworaColors.champagneGold),
+                      foregroundColor: StudioTheme.weddingAccent,
+                      side: const BorderSide(color: StudioTheme.weddingAccent),
                     ),
                     child: const Text('Join'),
                   ),
@@ -202,10 +122,10 @@ class WeddingEntryStepView extends StatelessWidget {
                   provider.setStep(1); // Go to Step 1 of Creation Wizard
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: VoworaColors.champagneGold,
-                  foregroundColor: const Color(0xFF141210),
+                  backgroundColor: StudioTheme.weddingAccent,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
                   ),
                 ),
                 icon: const Icon(Icons.add_circle, size: 22),
@@ -222,16 +142,16 @@ class WeddingEntryStepView extends StatelessWidget {
 
             // Live Wedding Countdown
             ClipRRect(
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
                 child: Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.45),
-                    borderRadius: BorderRadius.circular(24),
+                    color: StudioTheme.weddingSurface,
+                    borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
                     border: Border.all(
-                      color: VoworaColors.champagneGold.withValues(alpha: 0.4),
+                      color: StudioTheme.weddingAccent.withValues(alpha: 0.4),
                     ),
                   ),
                   child: Column(
@@ -243,7 +163,7 @@ class WeddingEntryStepView extends StatelessWidget {
                           Text(
                             'WEDDING COUNTDOWN',
                             style: GoogleFonts.plusJakartaSans(
-                              color: VoworaColors.champagneGold,
+                              color: StudioTheme.weddingAccent,
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 1.5,
@@ -253,13 +173,13 @@ class WeddingEntryStepView extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                              color: StudioTheme.weddingAccent.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
                               booking.weddingId,
                               style: GoogleFonts.plusJakartaSans(
-                                color: VoworaColors.champagneGold,
+                                color: StudioTheme.weddingAccent,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -273,7 +193,7 @@ class WeddingEntryStepView extends StatelessWidget {
                           Text(
                             '$days',
                             style: GoogleFonts.playfairDisplay(
-                              color: Colors.white,
+                              color: StudioTheme.weddingInk,
                               fontSize: 48,
                               fontWeight: FontWeight.bold,
                             ),
@@ -285,7 +205,7 @@ class WeddingEntryStepView extends StatelessWidget {
                               Text(
                                 'Days Until The Vows',
                                 style: GoogleFonts.playfairDisplay(
-                                  color: VoworaColors.champagneGold,
+                                  color: StudioTheme.weddingAccent,
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -293,7 +213,7 @@ class WeddingEntryStepView extends StatelessWidget {
                               Text(
                                 '${booking.brideName} & ${booking.groomName}',
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: Colors.white70,
+                                  color: StudioTheme.weddingMuted,
                                   fontSize: 12,
                                 ),
                               ),
@@ -317,7 +237,7 @@ class WeddingEntryStepView extends StatelessWidget {
                   Text(
                     'My Wedding Overview',
                     style: GoogleFonts.playfairDisplay(
-                      color: Colors.white,
+                      color: StudioTheme.weddingInk,
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
@@ -325,7 +245,7 @@ class WeddingEntryStepView extends StatelessWidget {
                   Text(
                     'Open Dashboard →',
                     style: GoogleFonts.plusJakartaSans(
-                      color: VoworaColors.champagneGold,
+                      color: StudioTheme.weddingAccent,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                     ),
@@ -349,7 +269,7 @@ class WeddingEntryStepView extends StatelessWidget {
                   value: '${(booking.planningProgressPercentage * 100).toInt()}%',
                   subtitle: 'Steps Completed',
                   icon: Icons.donut_large_rounded,
-                  color: VoworaColors.champagneGold,
+                  color: StudioTheme.weddingAccent,
                   onTap: () => Navigator.pushNamed(context, AppRoutes.weddingDashboard),
                 ),
                 _buildOverviewCard(
@@ -358,7 +278,7 @@ class WeddingEntryStepView extends StatelessWidget {
                   value: '৳${(booking.totalEstimatedCost / 1000).toStringAsFixed(0)}k',
                   subtitle: 'Of ৳${(booking.totalPlannedBudget / 1000).toStringAsFixed(0)}k Budget',
                   icon: Icons.account_balance_wallet_outlined,
-                  color: booking.isOverBudget ? VoworaColors.error : const Color(0xFF6FCFB0),
+                  color: booking.isOverBudget ? VoworaColors.error : const Color(0xFF367257),
                   onTap: () => Navigator.pushNamed(context, AppRoutes.weddingDashboard),
                 ),
                 _buildOverviewCard(
@@ -376,7 +296,7 @@ class WeddingEntryStepView extends StatelessWidget {
                   value: '${booking.tasksList.where((t) => t.status != TaskStatus.completed).length}',
                   subtitle: 'Pending Items',
                   icon: Icons.checklist_rtl_rounded,
-                  color: const Color(0xFF9B8FE0),
+                  color: const Color(0xFF69568E),
                   onTap: () => Navigator.pushNamed(context, AppRoutes.weddingDashboard),
                 ),
               ],
@@ -389,8 +309,8 @@ class WeddingEntryStepView extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: () => Navigator.pushNamed(context, AppRoutes.weddingDashboard),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: VoworaColors.champagneGold,
-                  foregroundColor: const Color(0xFF141210),
+                  backgroundColor: StudioTheme.weddingAccent,
+                  foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(20),
                   ),
@@ -426,7 +346,7 @@ class WeddingEntryStepView extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.08),
+          color: StudioTheme.weddingTint,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: color.withValues(alpha: 0.35),
@@ -441,7 +361,7 @@ class WeddingEntryStepView extends StatelessWidget {
               children: [
                 Icon(icon, color: color, size: 22),
                 Icon(Icons.arrow_forward_ios_rounded,
-                    color: Colors.white38, size: 12),
+                    color: StudioTheme.weddingMuted, size: 12),
               ],
             ),
             Column(
@@ -450,7 +370,7 @@ class WeddingEntryStepView extends StatelessWidget {
                 Text(
                   value,
                   style: GoogleFonts.playfairDisplay(
-                    color: Colors.white,
+                    color: StudioTheme.weddingInk,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -466,7 +386,7 @@ class WeddingEntryStepView extends StatelessWidget {
                 Text(
                   subtitle,
                   style: GoogleFonts.plusJakartaSans(
-                    color: Colors.white54,
+                    color: StudioTheme.weddingMuted,
                     fontSize: 9.5,
                   ),
                   overflow: TextOverflow.ellipsis,
@@ -482,7 +402,7 @@ class WeddingEntryStepView extends StatelessWidget {
   void _showNotificationsSheet(BuildContext context, WeddingWizardProvider provider) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF181513),
+      backgroundColor: StudioTheme.weddingSurface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -496,7 +416,7 @@ class WeddingEntryStepView extends StatelessWidget {
               Text(
                 'Wedding Alerts & Reminders',
                 style: GoogleFonts.playfairDisplay(
-                  color: Colors.white,
+                  color: StudioTheme.weddingInk,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -506,15 +426,15 @@ class WeddingEntryStepView extends StatelessWidget {
                 shrinkWrap: true,
                 itemCount: provider.notifications.length,
                 separatorBuilder: (context, index) =>
-                    Divider(color: Colors.white.withValues(alpha: 0.1)),
+                    Divider(color: StudioTheme.weddingTint),
                 itemBuilder: (context, index) {
                   final notif = provider.notifications[index];
                   return ListTile(
-                    leading: Icon(notif.icon, color: VoworaColors.champagneGold),
+                    leading: Icon(notif.icon, color: StudioTheme.weddingAccent),
                     title: Text(
                       notif.title,
                       style: GoogleFonts.plusJakartaSans(
-                        color: Colors.white,
+                        color: StudioTheme.weddingInk,
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
                       ),
@@ -522,7 +442,7 @@ class WeddingEntryStepView extends StatelessWidget {
                     subtitle: Text(
                       notif.message,
                       style: GoogleFonts.plusJakartaSans(
-                        color: Colors.white70,
+                        color: StudioTheme.weddingMuted,
                         fontSize: 11,
                       ),
                     ),

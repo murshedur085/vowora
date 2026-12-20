@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../data/conference/conference_seed_data.dart';
 import '../../widgets/conference_provider_image.dart';
+import '../../widgets/studio_components.dart';
 import 'c_others/booking_bottom_sheet.dart'; // Correct path based on your folder structure
 
 class ConferenceFoodPage extends StatelessWidget {
@@ -10,25 +12,40 @@ class ConferenceFoodPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F1EA),
+      backgroundColor: StudioTheme.conferenceCanvas,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F1EA),
+        backgroundColor: StudioTheme.conferenceCanvas,
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xFF3E2C26)),
         title: Text(
           'Restaurant & Food',
-          style: GoogleFonts.playfairDisplay(
-            color: const Color(0xFF3E2C26),
-            fontWeight: FontWeight.bold,
-          ),
+          style: StudioTheme.heading(StudioTheme.ink, size: 22),
         ),
-        centerTitle: true,
+        centerTitle: false,
       ),
       body: ListView.builder(
-        padding: const EdgeInsets.all(24.0),
-        itemCount: ConferenceSeedData.foods.length,
+        padding: const EdgeInsets.fromLTRB(
+          StudioTheme.gutter,
+          12,
+          StudioTheme.gutter,
+          24,
+        ),
+        itemCount: ConferenceSeedData.foods.length + 1,
         itemBuilder: (context, index) {
-          final food = ConferenceSeedData.foods[index];
+          if (index == 0) {
+            return const Padding(
+              padding: EdgeInsets.only(bottom: 20),
+              child: StudioHeading(
+                title: 'Conference Catering',
+                subtitle:
+                    'Browse restaurant menus and packages for your guests.',
+                icon: Icons.restaurant_rounded,
+                accent: StudioTheme.conferenceAccent,
+                tint: StudioTheme.conferenceTint,
+              ),
+            );
+          }
+          final food = ConferenceSeedData.foods[index - 1];
           return Padding(
             padding: const EdgeInsets.only(bottom: 24.0),
             child: Material(
@@ -43,9 +60,8 @@ class ConferenceFoodPage extends StatelessWidget {
                   ),
                 ),
                 child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFF0E6DD)),
+                  decoration: StudioTheme.card(
+                    outline: StudioTheme.conferenceBorder,
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,11 +99,13 @@ class ConferenceFoodPage extends StatelessWidget {
                                   color: Color(0xFF8A7A75),
                                 ),
                                 const SizedBox(width: 4),
-                                Text(
-                                  food['location'],
-                                  style: GoogleFonts.plusJakartaSans(
-                                    color: const Color(0xFF8A7A75),
-                                    fontSize: 13,
+                                Expanded(
+                                  child: Text(
+                                    food['location'],
+                                    style: StudioTheme.body(
+                                      StudioTheme.muted,
+                                      size: 13,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -121,9 +139,9 @@ class FoodDetailsScreen extends StatelessWidget {
         : '0';
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F1EA),
+      backgroundColor: StudioTheme.conferenceCanvas,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF8F1EA),
+        backgroundColor: StudioTheme.conferenceCanvas,
         elevation: 0,
         iconTheme: const IconThemeData(color: Color(0xFF3E2C26)),
       ),
@@ -186,8 +204,12 @@ class FoodDetailsScreen extends StatelessWidget {
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 16),
                       shape: RoundedRectangleBorder(
-                        side: const BorderSide(color: Color(0xFFF0E6DD)),
-                        borderRadius: BorderRadius.circular(12),
+                        side: const BorderSide(
+                          color: StudioTheme.conferenceBorder,
+                        ),
+                        borderRadius: BorderRadius.circular(
+                          StudioTheme.cardRadius,
+                        ),
                       ),
                       child: ExpansionTile(
                         title: Text(
@@ -229,12 +251,7 @@ class FoodDetailsScreen extends StatelessWidget {
                         food['name'],
                         "Starting from $basePrice",
                       ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF3E2C26),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
-                        ),
-                      ),
+                      style: StudioTheme.primary(StudioTheme.conferenceAccent),
                       child: Text(
                         'Book Now',
                         style: GoogleFonts.plusJakartaSans(

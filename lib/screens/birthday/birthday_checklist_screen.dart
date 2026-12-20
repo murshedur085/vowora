@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/studio_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
@@ -567,11 +568,11 @@ class _BirthdayChecklistScreenState extends State<BirthdayChecklistScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   // Checkbox
-                  Transform.scale(
-                    scale: 1.1,
-                    child: Checkbox(
+                  Checkbox(
+                      semanticLabel: 'Complete ${task.title}',
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
                       value: task.isCompleted,
-                      activeColor: BirthdayTheme.mutedGold,
+                      activeColor: StudioTheme.birthdayAccent,
                       checkColor: BirthdayTheme.softWhite,
                       side: BorderSide(
                         color: BirthdayTheme.deepCocoa.withValues(alpha: 0.3),
@@ -583,7 +584,6 @@ class _BirthdayChecklistScreenState extends State<BirthdayChecklistScreen> {
                       onChanged: (_) {
                         provider.toggleTask(task.id);
                       },
-                    ),
                   ),
                   const SizedBox(width: 8),
 

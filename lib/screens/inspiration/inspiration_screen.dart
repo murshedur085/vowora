@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_provider.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/vowora_cached_image.dart';
@@ -58,25 +58,19 @@ class _InspirationScreenState extends State<InspirationScreen> {
     final featuredItem = allItems.isNotEmpty ? allItems.first : null;
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.canvas,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.canvas,
         elevation: 0,
         centerTitle: false,
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(color: Colors.black.withValues(alpha: 0.35)),
-          ),
-        ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_rounded, color: VoworaColors.textPrimary, size: 18),
+          icon: const Icon(Icons.arrow_back_ios_rounded, color: StudioTheme.ink, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Explore Inspirations',
           style: GoogleFonts.playfairDisplay(
-            color: VoworaColors.textPrimary,
+            color: StudioTheme.ink,
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
@@ -85,7 +79,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
           IconButton(
             icon: Icon(
               _showFavoritesOnly ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-              color: _showFavoritesOnly ? Colors.redAccent : VoworaColors.textPrimary,
+              color: _showFavoritesOnly ? Colors.redAccent : StudioTheme.ink,
               size: 22,
             ),
             onPressed: () {
@@ -99,28 +93,6 @@ class _InspirationScreenState extends State<InspirationScreen> {
       ),
       body: Stack(
         children: [
-          // Background Atmosphere
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/wedding_background.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.5),
-                    Colors.black.withValues(alpha: 0.78),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
 
           SafeArea(
             child: CustomScrollView(
@@ -133,7 +105,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                       Text(
                         'Discover extraordinary ideas for unforgettable celebrations.',
                         style: GoogleFonts.plusJakartaSans(
-                          color: VoworaColors.textSecondary,
+                          color: StudioTheme.muted,
                           fontSize: 13,
                         ),
                       ),
@@ -146,23 +118,23 @@ class _InspirationScreenState extends State<InspirationScreen> {
                           filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
                           child: Container(
                             decoration: BoxDecoration(
-                              color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                              color: StudioTheme.surface.withValues(alpha: 0.7),
                               borderRadius: BorderRadius.circular(20),
                               border: Border.all(
-                                color: VoworaColors.champagneGold.withValues(alpha: 0.3),
+                                color: StudioTheme.accent.withValues(alpha: 0.3),
                               ),
                             ),
                             child: TextField(
                               controller: _searchController,
-                              style: GoogleFonts.plusJakartaSans(color: VoworaColors.textPrimary),
+                              style: GoogleFonts.plusJakartaSans(color: StudioTheme.ink),
                               onChanged: (val) => setState(() => _searchQuery = val),
                               decoration: InputDecoration(
                                 hintText: 'Search themes, decor, lighting...',
-                                hintStyle: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary),
-                                prefixIcon: const Icon(Icons.search_rounded, color: VoworaColors.champagneGold),
+                                hintStyle: GoogleFonts.plusJakartaSans(color: StudioTheme.muted),
+                                prefixIcon: const Icon(Icons.search_rounded, color: StudioTheme.accent),
                                 suffixIcon: _searchQuery.isNotEmpty
                                     ? IconButton(
-                                        icon: const Icon(Icons.clear_rounded, color: VoworaColors.textSecondary),
+                                        icon: const Icon(Icons.clear_rounded, color: StudioTheme.muted),
                                         onPressed: () {
                                           _searchController.clear();
                                           setState(() => _searchQuery = '');
@@ -195,20 +167,20 @@ class _InspirationScreenState extends State<InspirationScreen> {
                                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
                                   decoration: BoxDecoration(
                                     color: isSelected
-                                        ? VoworaColors.champagneGold
-                                        : VoworaColors.darkCardBackground.withValues(alpha: 0.75),
+                                        ? StudioTheme.accent
+                                        : StudioTheme.surface.withValues(alpha: 0.75),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
                                       color: isSelected
-                                          ? VoworaColors.champagneGold
-                                          : VoworaColors.champagneGold.withValues(alpha: 0.25),
+                                          ? StudioTheme.accent
+                                          : StudioTheme.accent.withValues(alpha: 0.25),
                                       width: 1.2,
                                     ),
                                   ),
                                   child: Text(
                                     cat,
                                     style: GoogleFonts.plusJakartaSans(
-                                      color: isSelected ? VoworaColors.darkBackground : VoworaColors.textPrimary,
+                                      color: isSelected ? StudioTheme.canvas : StudioTheme.ink,
                                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                                       fontSize: 12.5,
                                     ),
@@ -226,7 +198,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                         Text(
                           'Featured Masterpiece',
                           style: GoogleFonts.playfairDisplay(
-                            color: VoworaColors.textPrimary,
+                            color: StudioTheme.ink,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -277,13 +249,13 @@ class _InspirationScreenState extends State<InspirationScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                     decoration: BoxDecoration(
-                                      color: VoworaColors.champagneGold,
+                                      color: StudioTheme.accent,
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Text(
                                       'FEATURED',
                                       style: GoogleFonts.plusJakartaSans(
-                                        color: VoworaColors.darkBackground,
+                                        color: StudioTheme.canvas,
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -300,7 +272,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                                       Text(
                                         featuredItem.title,
                                         style: GoogleFonts.playfairDisplay(
-                                          color: VoworaColors.textPrimary,
+                                          color: StudioTheme.ink,
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -309,7 +281,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                                       Text(
                                         'Tap to explore full concept details and themes ♡',
                                         style: GoogleFonts.plusJakartaSans(
-                                          color: VoworaColors.textSecondary,
+                                          color: StudioTheme.muted,
                                           fontSize: 11.5,
                                         ),
                                       ),
@@ -330,7 +302,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                           Text(
                             _showFavoritesOnly ? 'Saved Collections' : 'Inspiration Gallery',
                             style: GoogleFonts.playfairDisplay(
-                              color: VoworaColors.textPrimary,
+                              color: StudioTheme.ink,
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                             ),
@@ -338,7 +310,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                           Text(
                             '${filteredItems.length} items',
                             style: GoogleFonts.plusJakartaSans(
-                              color: VoworaColors.champagneGold,
+                              color: StudioTheme.accent,
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                             ),
@@ -445,13 +417,13 @@ class _InspirationScreenState extends State<InspirationScreen> {
                                             Container(
                                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                               decoration: BoxDecoration(
-                                                color: VoworaColors.champagneGold.withValues(alpha: 0.85),
+                                                color: StudioTheme.accent.withValues(alpha: 0.85),
                                                 borderRadius: BorderRadius.circular(8),
                                               ),
                                               child: Text(
                                                 item.category.toUpperCase(),
                                                 style: GoogleFonts.plusJakartaSans(
-                                                  color: VoworaColors.darkBackground,
+                                                  color: StudioTheme.canvas,
                                                   fontSize: 9,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -461,7 +433,7 @@ class _InspirationScreenState extends State<InspirationScreen> {
                                             Text(
                                               item.title,
                                               style: GoogleFonts.playfairDisplay(
-                                                color: VoworaColors.textPrimary,
+                                                color: Colors.white,
                                                 fontSize: 13.5,
                                                 fontWeight: FontWeight.bold,
                                               ),

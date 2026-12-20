@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/studio_theme.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'core/birthday_theme.dart';
@@ -507,11 +508,11 @@ class _BirthdayGiftsScreenState extends State<BirthdayGiftsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Purchased Checkbox toggle
-                      Transform.scale(
-                        scale: 1.15,
-                        child: Checkbox(
+                      Checkbox(
+                          semanticLabel: 'Purchased ${gift.name}',
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
                           value: gift.isPurchased,
-                          activeColor: BirthdayTheme.successGreen,
+                          activeColor: StudioTheme.birthdayAccent,
                           checkColor: BirthdayTheme.softWhite,
                           side: BorderSide(
                             color: BirthdayTheme.deepCocoa.withValues(alpha: 0.3),
@@ -521,10 +522,8 @@ class _BirthdayGiftsScreenState extends State<BirthdayGiftsScreen> {
                             borderRadius: BorderRadius.circular(5),
                           ),
                           onChanged: (val) {
-                            gift.isPurchased = val ?? false;
-                            provider.updateGift(gift);
+                            provider.setGiftPurchased(gift.id, val ?? false);
                           },
-                        ),
                       ),
                       const SizedBox(width: 8),
 

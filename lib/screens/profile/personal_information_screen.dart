@@ -1,9 +1,9 @@
 import 'dart:io';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../providers/auth_provider.dart';
 import '../../widgets/vowora_button.dart';
@@ -104,7 +104,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
         return Image.file(File(avatarUrl), fit: BoxFit.cover);
       }
     }
-    return const Icon(Icons.person_rounded, size: 52, color: VoworaColors.champagneGold);
+    return const Icon(Icons.person_rounded, size: 52, color: StudioTheme.accent);
   }
 
   @override
@@ -114,56 +114,26 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
     final bottomInsets = MediaQuery.of(context).padding.bottom;
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.canvas,
       resizeToAvoidBottomInset: true,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: StudioTheme.canvas,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: VoworaColors.textPrimary, size: 18),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.ink, size: 18),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           'Personal Information 👤',
           style: GoogleFonts.playfairDisplay(
-            color: VoworaColors.textPrimary,
+            color: StudioTheme.ink,
             fontSize: 20,
             fontWeight: FontWeight.bold,
-          ),
-        ),
-        flexibleSpace: ClipRect(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-            child: Container(color: Colors.black.withValues(alpha: 0.35)),
           ),
         ),
       ),
       body: Stack(
         children: [
-          // Background Image
-          Positioned.fill(
-            child: Image.asset(
-              'assets/images/wedding_background.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-
-          // Dark Gradient Overlay
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.45),
-                    Colors.black.withValues(alpha: 0.78),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
 
           // Main Form Content
           SafeArea(
@@ -187,10 +157,10 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                                   height: 100,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    border: Border.all(color: VoworaColors.champagneGold, width: 2.5),
+                                    border: Border.all(color: StudioTheme.accent, width: 2.5),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: VoworaColors.champagneGold.withValues(alpha: 0.3),
+                                        color: StudioTheme.accent.withValues(alpha: 0.3),
                                         blurRadius: 18,
                                         offset: const Offset(0, 6),
                                       ),
@@ -206,12 +176,12 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                                   child: Container(
                                     padding: const EdgeInsets.all(7),
                                     decoration: const BoxDecoration(
-                                      color: VoworaColors.champagneGold,
+                                      color: StudioTheme.accent,
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(
                                       Icons.camera_alt_rounded,
-                                      color: VoworaColors.darkBackground,
+                                      color: StudioTheme.canvas,
                                       size: 16,
                                     ),
                                   ),
@@ -223,7 +193,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                           Text(
                             user?.fullName.isNotEmpty == true ? user!.fullName : 'Wedding Planner',
                             style: GoogleFonts.playfairDisplay(
-                              color: Colors.white,
+                              color: StudioTheme.ink,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -232,14 +202,14 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                             decoration: BoxDecoration(
-                              color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                              color: StudioTheme.accent.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+                              border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.4)),
                             ),
                             child: Text(
                               authProvider.isGuest ? '✨ Guest User' : '👑 Account Owner',
                               style: GoogleFonts.plusJakartaSans(
-                                color: VoworaColors.champagneGold,
+                                color: StudioTheme.accent,
                                 fontSize: 11,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -254,7 +224,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                     Text(
                       'ACCOUNT DETAILS',
                       style: GoogleFonts.plusJakartaSans(
-                        color: VoworaColors.champagneGold,
+                        color: StudioTheme.accent,
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 1.5,
@@ -266,19 +236,19 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.08),
+                        color: StudioTheme.tint,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+                        border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.3)),
                       ),
                       child: Row(
                         children: [
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
-                              color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                              color: StudioTheme.accent.withValues(alpha: 0.2),
                               shape: BoxShape.circle,
                             ),
-                            child: const Icon(Icons.email_outlined, color: VoworaColors.champagneGold, size: 18),
+                            child: const Icon(Icons.email_outlined, color: StudioTheme.accent, size: 18),
                           ),
                           const SizedBox(width: 14),
                           Expanded(
@@ -289,7 +259,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                                   children: [
                                     Text(
                                       'Account Email',
-                                      style: GoogleFonts.plusJakartaSans(color: Colors.white60, fontSize: 11),
+                                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11),
                                     ),
                                     const SizedBox(width: 6),
                                     Container(
@@ -313,7 +283,7 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                                 Text(
                                   user?.email ?? 'planner@vowora.app',
                                   style: GoogleFonts.plusJakartaSans(
-                                    color: Colors.white,
+                                    color: StudioTheme.ink,
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -329,30 +299,30 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                     // Full Name Input Field
                     Text(
                       'Full Name',
-                      style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 6),
                     TextFormField(
                       controller: _nameController,
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: StudioTheme.ink),
                       validator: (val) => val == null || val.trim().isEmpty ? 'Full name cannot be empty' : null,
                       decoration: InputDecoration(
                         hintText: 'Enter your full name',
-                        hintStyle: const TextStyle(color: Colors.white38),
-                        prefixIcon: const Icon(Icons.person_outline_rounded, color: VoworaColors.champagneGold),
+                        hintStyle: const TextStyle(color: StudioTheme.muted),
+                        prefixIcon: const Icon(Icons.person_outline_rounded, color: StudioTheme.accent),
                         filled: true,
-                        fillColor: Colors.white.withValues(alpha: 0.08),
+                        fillColor: StudioTheme.tint,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+                          borderSide: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.3)),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+                          borderSide: BorderSide(color: StudioTheme.border),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: const BorderSide(color: VoworaColors.champagneGold, width: 1.5),
+                          borderSide: const BorderSide(color: StudioTheme.accent, width: 1.5),
                         ),
                       ),
                     ),
@@ -361,30 +331,30 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                     // Phone Number Input Field
                     Text(
                       'Phone Number',
-                      style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 6),
                     TextFormField(
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: StudioTheme.ink),
                       decoration: InputDecoration(
                         hintText: '+880 1700-000000',
-                        hintStyle: const TextStyle(color: Colors.white38),
-                        prefixIcon: const Icon(Icons.phone_outlined, color: VoworaColors.champagneGold),
+                        hintStyle: const TextStyle(color: StudioTheme.muted),
+                        prefixIcon: const Icon(Icons.phone_outlined, color: StudioTheme.accent),
                         filled: true,
-                        fillColor: Colors.white.withValues(alpha: 0.08),
+                        fillColor: StudioTheme.tint,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+                          borderSide: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.3)),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+                          borderSide: BorderSide(color: StudioTheme.border),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: const BorderSide(color: VoworaColors.champagneGold, width: 1.5),
+                          borderSide: const BorderSide(color: StudioTheme.accent, width: 1.5),
                         ),
                       ),
                     ),
@@ -393,29 +363,29 @@ class _PersonalInformationScreenState extends State<PersonalInformationScreen> {
                     // Location Input Field
                     Text(
                       'Location / City',
-                      style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.bold),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 6),
                     TextFormField(
                       controller: _locationController,
-                      style: const TextStyle(color: Colors.white),
+                      style: const TextStyle(color: StudioTheme.ink),
                       decoration: InputDecoration(
                         hintText: 'e.g. Dhaka, Bangladesh',
-                        hintStyle: const TextStyle(color: Colors.white38),
-                        prefixIcon: const Icon(Icons.location_city_outlined, color: VoworaColors.champagneGold),
+                        hintStyle: const TextStyle(color: StudioTheme.muted),
+                        prefixIcon: const Icon(Icons.location_city_outlined, color: StudioTheme.accent),
                         filled: true,
-                        fillColor: Colors.white.withValues(alpha: 0.08),
+                        fillColor: StudioTheme.tint,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+                          borderSide: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.3)),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+                          borderSide: BorderSide(color: StudioTheme.border),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
-                          borderSide: const BorderSide(color: VoworaColors.champagneGold, width: 1.5),
+                          borderSide: const BorderSide(color: StudioTheme.accent, width: 1.5),
                         ),
                       ),
                     ),

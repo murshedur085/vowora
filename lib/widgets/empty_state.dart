@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../core/theme/studio_theme.dart';
 import '../core/theme/vowora_theme.dart';
 
 class VoworaEmptyState extends StatelessWidget {
@@ -20,6 +21,9 @@ class VoworaEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final scheme = Theme.of(context).colorScheme;
+    final accent = isLight ? scheme.primary : VoworaColors.champagneGold;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32.0),
@@ -29,21 +33,19 @@ class VoworaEmptyState extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: VoworaColors.dustyRose.withValues(alpha: 0.15),
+                color: (isLight ? accent : VoworaColors.dustyRose).withValues(
+                  alpha: 0.15,
+                ),
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                icon,
-                size: 44,
-                color: VoworaColors.champagneGold,
-              ),
+              child: Icon(icon, size: 44, color: accent),
             ),
             const SizedBox(height: 20),
             Text(
               title,
               textAlign: TextAlign.center,
               style: GoogleFonts.playfairDisplay(
-                color: VoworaColors.textPrimary,
+                color: isLight ? scheme.onSurface : VoworaColors.textPrimary,
                 fontSize: 22,
                 fontWeight: FontWeight.w600,
               ),
@@ -53,7 +55,9 @@ class VoworaEmptyState extends StatelessWidget {
               description,
               textAlign: TextAlign.center,
               style: GoogleFonts.plusJakartaSans(
-                color: VoworaColors.textSecondary,
+                color: isLight
+                    ? scheme.onSurfaceVariant
+                    : VoworaColors.textSecondary,
                 fontSize: 14,
                 height: 1.4,
               ),
@@ -69,14 +73,19 @@ class VoworaEmptyState extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: VoworaColors.champagneGold,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                ),
+                style: isLight
+                    ? StudioTheme.primary(accent)
+                    : ElevatedButton.styleFrom(
+                        backgroundColor: VoworaColors.champagneGold,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 12,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                      ),
               ),
             ],
           ],

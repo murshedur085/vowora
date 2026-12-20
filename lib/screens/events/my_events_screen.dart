@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/birthday_provider.dart';
@@ -39,7 +39,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
   void _showCreateEventModal(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: VoworaColors.darkCardBackground,
+      backgroundColor: StudioTheme.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -53,7 +53,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               Text(
                 'Create New Celebration 🎉',
                 style: GoogleFonts.playfairDisplay(
-                  color: Colors.white,
+                  color: StudioTheme.ink,
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                 ),
@@ -62,14 +62,14 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               Text(
                 'Select the category of celebration you want to plan.',
                 style: GoogleFonts.plusJakartaSans(
-                  color: Colors.white70,
+                  color: StudioTheme.muted,
                   fontSize: 13,
                 ),
               ),
               const SizedBox(height: 20),
               _buildCreateOptionTile(
                 icon: Icons.favorite_rounded,
-                color: VoworaColors.champagneGold,
+                color: StudioTheme.accent,
                 title: 'Wedding Celebration 💍',
                 subtitle: 'Plan venue, catering, decor & guest invitations',
                 onTap: () {
@@ -82,7 +82,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               const SizedBox(height: 10),
               _buildCreateOptionTile(
                 icon: Icons.cake_rounded,
-                color: VoworaColors.dustyRose,
+                color: StudioTheme.birthdayAccent,
                 title: 'Birthday Party 🎂',
                 subtitle: 'Cake studio, theme designer & memory vault',
                 onTap: () {
@@ -93,7 +93,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               const SizedBox(height: 10),
               _buildCreateOptionTile(
                 icon: Icons.business_center_rounded,
-                color: const Color(0xFF9B8FE0),
+                color: StudioTheme.conferenceAccent,
                 title: 'Conference & Corporate Event 💼',
                 subtitle: 'Book convention halls, sound & transportation',
                 onTap: () {
@@ -117,7 +117,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
     required VoidCallback onTap,
   }) {
     return Material(
-      color: Colors.white.withValues(alpha: 0.08),
+      color: StudioTheme.tint,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -142,7 +142,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                     Text(
                       title,
                       style: GoogleFonts.playfairDisplay(
-                        color: Colors.white,
+                        color: StudioTheme.ink,
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                       ),
@@ -151,14 +151,14 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                     Text(
                       subtitle,
                       style: GoogleFonts.plusJakartaSans(
-                        color: Colors.white60,
+                        color: StudioTheme.muted,
                         fontSize: 11,
                       ),
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded, color: Colors.white38, size: 16),
+              const Icon(Icons.arrow_forward_ios_rounded, color: StudioTheme.muted, size: 16),
             ],
           ),
         ),
@@ -178,19 +178,13 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
     final hasBirthday = birthdayProvider.activeEvent != null && birthdayProvider.activeEvent!.personName.isNotEmpty;
 
     return Scaffold(
-      backgroundColor: VoworaColors.darkBackground,
+      backgroundColor: StudioTheme.canvas,
       appBar: widget.showAppBar
           ? AppBar(
-              backgroundColor: Colors.transparent,
+              backgroundColor: StudioTheme.canvas,
               elevation: 0,
-              flexibleSpace: ClipRect(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
-                  child: Container(color: Colors.black.withValues(alpha: 0.35)),
-                ),
-              ),
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: VoworaColors.textPrimary, size: 18),
+                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.ink, size: 18),
                 onPressed: () {
                   if (Navigator.canPop(context)) {
                     Navigator.pop(context);
@@ -202,14 +196,14 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               title: Text(
                 'My Celebrations',
                 style: GoogleFonts.playfairDisplay(
-                  color: VoworaColors.textPrimary,
+                  color: StudioTheme.ink,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               actions: [
                 IconButton(
-                  icon: const Icon(Icons.add_circle_outline_rounded, color: VoworaColors.champagneGold, size: 24),
+                  icon: const Icon(Icons.add_circle_outline_rounded, color: StudioTheme.accent, size: 24),
                   tooltip: 'Create Event',
                   onPressed: () => _showCreateEventModal(context),
                 ),
@@ -219,24 +213,6 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
           : null,
       body: Stack(
         children: [
-          Positioned.fill(
-            child: Image.asset('assets/images/wedding_background.png', fit: BoxFit.cover),
-          ),
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.5),
-                    Colors.black.withValues(alpha: 0.78),
-                    Colors.black.withValues(alpha: 0.95),
-                  ],
-                ),
-              ),
-            ),
-          ),
           SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -246,7 +222,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                   Text(
                     'Manage & track your curated events.',
                     style: GoogleFonts.plusJakartaSans(
-                      color: VoworaColors.textSecondary,
+                      color: StudioTheme.muted,
                       fontSize: 13,
                     ),
                   ),
@@ -322,8 +298,8 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: VoworaColors.champagneGold,
-        foregroundColor: VoworaColors.darkBackground,
+        backgroundColor: StudioTheme.accent,
+        foregroundColor: Colors.white,
         onPressed: () => _showCreateEventModal(context),
         icon: const Icon(Icons.add_rounded),
         label: Text('Create Event', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
@@ -341,20 +317,20 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
             color: isSelected
-                ? VoworaColors.champagneGold
-                : Colors.white.withValues(alpha: 0.1),
+                ? StudioTheme.accent
+                : StudioTheme.tint,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: isSelected
-                  ? VoworaColors.champagneGold
-                  : Colors.white.withValues(alpha: 0.25),
+                  ? StudioTheme.accent
+                  : StudioTheme.border,
               width: 1.2,
             ),
           ),
           child: Text(
             label,
             style: GoogleFonts.plusJakartaSans(
-              color: isSelected ? VoworaColors.darkBackground : Colors.white,
+              color: isSelected ? StudioTheme.canvas : StudioTheme.ink,
               fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
               fontSize: 12.5,
             ),
@@ -372,15 +348,15 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: VoworaColors.darkCardBackground.withValues(alpha: 0.75),
+            color: StudioTheme.surface.withValues(alpha: 0.75),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: VoworaColors.champagneGold.withValues(alpha: 0.4),
+              color: StudioTheme.accent.withValues(alpha: 0.4),
               width: 1.2,
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.3),
+                color: StudioTheme.surface,
                 blurRadius: 16,
                 offset: const Offset(0, 6),
               ),
@@ -396,19 +372,19 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                        color: StudioTheme.accent.withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+                        border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.4)),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.favorite_rounded, color: VoworaColors.champagneGold, size: 12),
+                          const Icon(Icons.favorite_rounded, color: StudioTheme.accent, size: 12),
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
                               'WEDDING',
-                              style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 10, fontWeight: FontWeight.bold),
+                              style: GoogleFonts.plusJakartaSans(color: StudioTheme.accent, fontSize: 10, fontWeight: FontWeight.bold),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -423,7 +399,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('Secret Code "${booking.weddingId}" copied to clipboard!', style: GoogleFonts.plusJakartaSans()),
-                          backgroundColor: VoworaColors.darkCardBackground,
+                          backgroundColor: StudioTheme.surface,
                         ),
                       );
                     },
@@ -432,14 +408,14 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.black45,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: Colors.white24),
+                        border: Border.all(color: StudioTheme.border),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('Code: ${booking.weddingId}', style: GoogleFonts.firaCode(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                          Text('Code: ${booking.weddingId}', style: GoogleFonts.firaCode(color: StudioTheme.ink, fontSize: 11, fontWeight: FontWeight.bold)),
                           const SizedBox(width: 4),
-                          const Icon(Icons.copy_rounded, color: VoworaColors.champagneGold, size: 12),
+                          const Icon(Icons.copy_rounded, color: StudioTheme.accent, size: 12),
                         ],
                       ),
                     ),
@@ -450,7 +426,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               Text(
                 '${booking.brideName} & ${booking.groomName}',
                 style: GoogleFonts.playfairDisplay(
-                  color: Colors.white,
+                  color: StudioTheme.ink,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -458,22 +434,22 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Icon(Icons.calendar_today_rounded, color: VoworaColors.textSecondary, size: 14),
+                  const Icon(Icons.calendar_today_rounded, color: StudioTheme.muted, size: 14),
                   const SizedBox(width: 6),
                   Text(
                     '${booking.weddingDate.day}/${booking.weddingDate.month}/${booking.weddingDate.year} • ${booking.daysUntilWedding} Days Remaining',
-                    style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 12),
+                    style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12),
                   ),
                 ],
               ),
               const SizedBox(height: 4),
               Row(
                 children: [
-                  const Icon(Icons.location_on_outlined, color: VoworaColors.textSecondary, size: 14),
+                  const Icon(Icons.location_on_outlined, color: StudioTheme.muted, size: 14),
                   const SizedBox(width: 6),
                   Text(
                     booking.selectedVenue?.name ?? 'Venue Selected',
-                    style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 12),
+                    style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12),
                   ),
                 ],
               ),
@@ -484,8 +460,8 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                     child: ElevatedButton.icon(
                       onPressed: () => Navigator.pushNamed(context, AppRoutes.weddingDashboard),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoworaColors.champagneGold,
-                        foregroundColor: VoworaColors.darkBackground,
+                        backgroundColor: StudioTheme.accent,
+                        foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
@@ -497,8 +473,8 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                   OutlinedButton.icon(
                     onPressed: () => Navigator.pushNamed(context, AppRoutes.weddingManager),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: BorderSide(color: VoworaColors.champagneGold.withValues(alpha: 0.5), width: 1.2),
+                      foregroundColor: StudioTheme.ink,
+                      side: BorderSide(color: StudioTheme.accent.withValues(alpha: 0.5), width: 1.2),
                       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                     ),
@@ -524,10 +500,10 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: VoworaColors.darkCardBackground.withValues(alpha: 0.75),
+            color: StudioTheme.surface.withValues(alpha: 0.75),
             borderRadius: BorderRadius.circular(24),
             border: Border.all(
-              color: VoworaColors.dustyRose.withValues(alpha: 0.4),
+              color: StudioTheme.birthdayAccent.withValues(alpha: 0.4),
               width: 1.2,
             ),
           ),
@@ -537,16 +513,16 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: VoworaColors.dustyRose.withValues(alpha: 0.2),
+                  color: StudioTheme.birthdayAccent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: VoworaColors.dustyRose.withValues(alpha: 0.4)),
+                  border: Border.all(color: StudioTheme.birthdayAccent.withValues(alpha: 0.4)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.cake_rounded, color: VoworaColors.dustyRose, size: 13),
+                    const Icon(Icons.cake_rounded, color: StudioTheme.birthdayAccent, size: 13),
                     const SizedBox(width: 5),
-                    Text('BIRTHDAY CELEBRATION', style: GoogleFonts.plusJakartaSans(color: VoworaColors.dustyRose, fontSize: 10, fontWeight: FontWeight.bold)),
+                    Text('BIRTHDAY CELEBRATION', style: GoogleFonts.plusJakartaSans(color: StudioTheme.birthdayAccent, fontSize: 10, fontWeight: FontWeight.bold)),
                   ],
                 ),
               ),
@@ -554,7 +530,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               Text(
                 '${event.personName}\'s Birthday Bash 🎂',
                 style: GoogleFonts.playfairDisplay(
-                  color: Colors.white,
+                  color: StudioTheme.ink,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
@@ -562,7 +538,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
               const SizedBox(height: 6),
               Text(
                 'Theme: ${event.theme.isEmpty ? 'Luxury Studio' : event.theme}',
-                style: GoogleFonts.plusJakartaSans(color: VoworaColors.textSecondary, fontSize: 12),
+                style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12),
               ),
               const SizedBox(height: 16),
               SizedBox(
@@ -570,8 +546,8 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                 child: ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, AppRoutes.birthdayStudio),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VoworaColors.dustyRose,
-                    foregroundColor: Colors.white,
+                    backgroundColor: StudioTheme.birthdayAccent,
+                    foregroundColor: StudioTheme.ink,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
@@ -600,7 +576,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('CONFERENCE HALL BOOKINGS', style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 10.5, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+            Text('CONFERENCE HALL BOOKINGS', style: GoogleFonts.plusJakartaSans(color: StudioTheme.accent, fontSize: 10.5, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
             const SizedBox(height: 10),
             ListView.separated(
               shrinkWrap: true,
@@ -612,13 +588,13 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                 return Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+                    color: StudioTheme.surface.withValues(alpha: 0.7),
                     borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFF9B8FE0).withValues(alpha: 0.35)),
+                    border: Border.all(color: StudioTheme.conferenceAccent.withValues(alpha: 0.35)),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.business_center_rounded, color: Color(0xFF9B8FE0), size: 28),
+                      const Icon(Icons.business_center_rounded, color: StudioTheme.conferenceAccent, size: 28),
                       const SizedBox(width: 14),
                       Expanded(
                         child: Column(
@@ -626,10 +602,10 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                           children: [
                             Text(
                               b['hall_name'] ?? b['service_name'] ?? 'Conference Event',
-                              style: GoogleFonts.playfairDisplay(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                              style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontWeight: FontWeight.bold, fontSize: 15),
                             ),
                             const SizedBox(height: 2),
-                            Text('Date: ${b['event_date'] ?? 'Upcoming'} • Status: ${b['status'] ?? 'Confirmed'}', style: GoogleFonts.plusJakartaSans(color: Colors.white60, fontSize: 11)),
+                            Text('Date: ${b['event_date'] ?? 'Upcoming'} • Status: ${b['status'] ?? 'Confirmed'}', style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 11)),
                           ],
                         ),
                       ),
@@ -659,30 +635,30 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(22),
           decoration: BoxDecoration(
-            color: VoworaColors.darkCardBackground.withValues(alpha: 0.7),
+            color: StudioTheme.surface.withValues(alpha: 0.7),
             borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: VoworaColors.champagneGold.withValues(alpha: 0.3)),
+            border: Border.all(color: StudioTheme.accent.withValues(alpha: 0.3)),
           ),
           child: Column(
             children: [
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.15),
+                  color: StudioTheme.accent.withValues(alpha: 0.15),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.event_available_rounded, color: VoworaColors.champagneGold, size: 36),
+                child: const Icon(Icons.event_available_rounded, color: StudioTheme.accent, size: 36),
               ),
               const SizedBox(height: 14),
               Text(
                 title,
-                style: GoogleFonts.playfairDisplay(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                style: GoogleFonts.playfairDisplay(color: StudioTheme.ink, fontSize: 18, fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),
               Text(
                 subtitle,
-                style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12, height: 1.4),
+                style: GoogleFonts.plusJakartaSans(color: StudioTheme.muted, fontSize: 12, height: 1.4),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 18),
@@ -692,8 +668,8 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
                 child: ElevatedButton(
                   onPressed: onTap,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VoworaColors.champagneGold,
-                    foregroundColor: VoworaColors.darkBackground,
+                    backgroundColor: StudioTheme.accent,
+                    foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                   ),
                   child: Text(buttonText, style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 13.5)),

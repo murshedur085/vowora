@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
 class PhotographyStepView extends StatelessWidget {
@@ -21,7 +21,7 @@ class PhotographyStepView extends StatelessWidget {
           Text(
             'Step 7: Photography & Cinema 📷',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -30,7 +30,7 @@ class PhotographyStepView extends StatelessWidget {
           Text(
             'Book lead photographers, cinematic reels & 4K drone shoots.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -49,10 +49,10 @@ class PhotographyStepView extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(
-                    color: isBooked ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.18),
+                    color: isBooked ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                     width: isBooked ? 2.0 : 1.0,
                   ),
                 ),
@@ -66,7 +66,7 @@ class PhotographyStepView extends StatelessWidget {
                           child: Text(
                             service.title,
                             style: GoogleFonts.playfairDisplay(
-                              color: Colors.white,
+                              color: StudioTheme.weddingInk,
                               fontSize: 17,
                               fontWeight: FontWeight.bold,
                             ),
@@ -77,7 +77,7 @@ class PhotographyStepView extends StatelessWidget {
                         Text(
                           '৳${(service.price / 1000).toStringAsFixed(0)}k',
                           style: GoogleFonts.playfairDisplay(
-                            color: VoworaColors.champagneGold,
+                            color: StudioTheme.weddingAccent,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
@@ -87,12 +87,12 @@ class PhotographyStepView extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '⏱️ Duration: ${service.duration}',
-                      style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 11),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingAccent, fontSize: 11),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       service.description,
-                      style: GoogleFonts.plusJakartaSans(color: Colors.white70, fontSize: 12),
+                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12),
                     ),
                     const SizedBox(height: 14),
 
@@ -101,9 +101,9 @@ class PhotographyStepView extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.photo_library_outlined, color: Colors.white54, size: 16),
+                            const Icon(Icons.photo_library_outlined, color: StudioTheme.weddingMuted, size: 16),
                             const SizedBox(width: 4),
-                            Text('Portfolio Samples', style: GoogleFonts.plusJakartaSans(color: Colors.white54, fontSize: 11)),
+                            Text('Portfolio Samples', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 11)),
                           ],
                         ),
                         ElevatedButton(
@@ -111,8 +111,8 @@ class PhotographyStepView extends StatelessWidget {
                             provider.toggleMediaService(service);
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: isBooked ? VoworaColors.champagneGold : Colors.white12,
-                            foregroundColor: isBooked ? Colors.black : Colors.white,
+                            backgroundColor: isBooked ? StudioTheme.weddingAccent : StudioTheme.weddingTint,
+                            foregroundColor: isBooked ? Colors.black : StudioTheme.weddingInk,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                           ),
                           child: Text(
@@ -137,9 +137,9 @@ class PhotographyStepView extends StatelessWidget {
                 provider.setStep(8); // Continue to Entertainment
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Entertainment',

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../models/wedding_booking_model.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
@@ -23,7 +23,7 @@ class InvitationStepView extends StatelessWidget {
           Text(
             'Step 11: Digital Invitation 💌',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -32,7 +32,7 @@ class InvitationStepView extends StatelessWidget {
           Text(
             'Customize your digital royal wedding card & RSVP link.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -42,7 +42,7 @@ class InvitationStepView extends StatelessWidget {
           Text(
             'INVITATION THEME',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 11,
               fontWeight: FontWeight.bold,
             ),
@@ -62,16 +62,16 @@ class InvitationStepView extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
-                        color: isSel ? VoworaColors.champagneGold : Colors.black.withValues(alpha: 0.4),
+                        color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingSurface,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: isSel ? VoworaColors.champagneGold : Colors.white24,
+                          color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                         ),
                       ),
                       child: Text(
                         theme.name.toUpperCase(),
                         style: GoogleFonts.plusJakartaSans(
-                          color: isSel ? const Color(0xFF141210) : Colors.white,
+                          color: isSel ? Colors.white : StudioTheme.weddingInk,
                           fontWeight: isSel ? FontWeight.bold : FontWeight.w500,
                           fontSize: 11,
                         ),
@@ -91,8 +91,8 @@ class InvitationStepView extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: provider.pickBridePhoto,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: VoworaColors.champagneGold,
-                    side: const BorderSide(color: VoworaColors.champagneGold, width: 0.8),
+                    foregroundColor: StudioTheme.weddingAccent,
+                    side: const BorderSide(color: StudioTheme.weddingAccent, width: 0.8),
                     padding: const EdgeInsets.symmetric(vertical: 8),
                   ),
                   icon: const Icon(Icons.female_rounded, size: 16),
@@ -104,8 +104,8 @@ class InvitationStepView extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: provider.pickGroomPhoto,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: VoworaColors.champagneGold,
-                    side: const BorderSide(color: VoworaColors.champagneGold, width: 0.8),
+                    foregroundColor: StudioTheme.weddingAccent,
+                    side: const BorderSide(color: StudioTheme.weddingAccent, width: 0.8),
                     padding: const EdgeInsets.symmetric(vertical: 8),
                   ),
                   icon: const Icon(Icons.male_rounded, size: 16),
@@ -117,8 +117,8 @@ class InvitationStepView extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: provider.pickCoverPhoto,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: VoworaColors.champagneGold,
-                    side: const BorderSide(color: VoworaColors.champagneGold, width: 0.8),
+                    foregroundColor: StudioTheme.weddingAccent,
+                    side: const BorderSide(color: StudioTheme.weddingAccent, width: 0.8),
                     padding: const EdgeInsets.symmetric(vertical: 8),
                   ),
                   icon: const Icon(Icons.add_photo_alternate_rounded, size: 16),
@@ -135,15 +135,15 @@ class InvitationStepView extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
-                  const Color(0xFF231B15),
-                  const Color(0xFF120E0C),
+                  StudioTheme.weddingTint,
+                  StudioTheme.weddingSurface,
                 ],
               ),
-              borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: VoworaColors.champagneGold, width: 2.0),
+              borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
+              border: Border.all(color: StudioTheme.weddingAccent, width: 2.0),
               boxShadow: [
                 BoxShadow(
-                  color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                  color: StudioTheme.weddingAccent.withValues(alpha: 0.2),
                   blurRadius: 20,
                 ),
               ],
@@ -153,7 +153,7 @@ class InvitationStepView extends StatelessWidget {
                 Text(
                   'YOU ARE CORDIALLY INVITED TO CELEBRATE',
                   style: GoogleFonts.plusJakartaSans(
-                    color: VoworaColors.champagneGold,
+                    color: StudioTheme.weddingAccent,
                     fontSize: 10,
                     letterSpacing: 2.0,
                     fontWeight: FontWeight.bold,
@@ -179,24 +179,24 @@ class InvitationStepView extends StatelessWidget {
                   '${booking.brideName}\n&\n${booking.groomName}',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.playfairDisplay(
-                    color: Colors.white,
+                    color: StudioTheme.weddingInk,
                     fontSize: 26,
                     fontWeight: FontWeight.bold,
                     height: 1.2,
                   ),
                 ),
                 const SizedBox(height: 12),
-                Divider(color: VoworaColors.champagneGold.withValues(alpha: 0.4)),
+                Divider(color: StudioTheme.weddingAccent.withValues(alpha: 0.4)),
                 const SizedBox(height: 12),
                 Text(
                   '📅 ${DateFormat('EEEE, MMMM dd, yyyy').format(booking.weddingDate)} • ${booking.weddingTime}',
-                  style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 12),
+                  style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontSize: 12),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   '📍 ${booking.selectedVenue?.name ?? 'Radisson Blu'}, ${booking.selectedVenue?.location ?? 'Dhaka'}',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.plusJakartaSans(color: VoworaColors.champagneGold, fontSize: 11),
+                  style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingAccent, fontSize: 11),
                 ),
                 const SizedBox(height: 20),
 
@@ -211,8 +211,8 @@ class InvitationStepView extends StatelessWidget {
                       );
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: VoworaColors.champagneGold,
-                      foregroundColor: Colors.black,
+                      backgroundColor: StudioTheme.weddingAccent,
+                      foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                     ),
                     child: Text('RSVP NOW', style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, fontSize: 12)),
@@ -234,18 +234,17 @@ class InvitationStepView extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: VoworaColors.champagneGold,
-                    foregroundColor: const Color(0xFF141210),
+                    backgroundColor: StudioTheme.weddingAccent,
+                    foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  icon: const Icon(Icons.share_rounded, size: 18, color: Color(0xFF141210)),
+                  icon: const Icon(Icons.share_rounded, size: 18),
                   label: Text(
                     'Share Card',
                     style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
-                      color: const Color(0xFF141210),
                     ),
                   ),
                 ),
@@ -259,19 +258,19 @@ class InvitationStepView extends StatelessWidget {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.white.withValues(alpha: 0.15),
-                    foregroundColor: Colors.white,
-                    side: const BorderSide(color: VoworaColors.champagneGold, width: 1.2),
+                    backgroundColor: StudioTheme.weddingBorder,
+                    foregroundColor: StudioTheme.weddingInk,
+                    side: const BorderSide(color: StudioTheme.weddingAccent, width: 1.2),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   ),
-                  icon: const Icon(Icons.download_rounded, size: 18, color: VoworaColors.champagneGold),
+                  icon: const Icon(Icons.download_rounded, size: 18, color: StudioTheme.weddingAccent),
                   label: Text(
                     'Download',
                     style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
-                      color: Colors.white,
+                      color: StudioTheme.weddingInk,
                     ),
                   ),
                 ),
@@ -288,9 +287,9 @@ class InvitationStepView extends StatelessWidget {
                 provider.setStep(12); // Continue to Payment
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Payment',
@@ -311,15 +310,15 @@ class InvitationStepView extends StatelessWidget {
       height: 55,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        border: Border.all(color: VoworaColors.champagneGold, width: 2),
-        color: Colors.white12,
+        border: Border.all(color: StudioTheme.weddingAccent, width: 2),
+        color: StudioTheme.weddingTint,
       ),
       child: ClipOval(
         child: hasImg
             ? (pathOrUrl.startsWith('http')
                 ? Image.network(pathOrUrl, fit: BoxFit.cover)
                 : Image.file(File(pathOrUrl), fit: BoxFit.cover))
-            : Icon(placeholderIcon, color: VoworaColors.champagneGold, size: 24),
+            : Icon(placeholderIcon, color: StudioTheme.weddingAccent, size: 24),
       ),
     );
   }

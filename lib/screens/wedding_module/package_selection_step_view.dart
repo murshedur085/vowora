@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/theme/vowora_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 
 class PackageSelectionStepView extends StatelessWidget {
@@ -21,7 +21,7 @@ class PackageSelectionStepView extends StatelessWidget {
           Text(
             'Step 3: Wedding Package 🎁',
             style: GoogleFonts.playfairDisplay(
-              color: Colors.white,
+              color: StudioTheme.weddingInk,
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
@@ -30,7 +30,7 @@ class PackageSelectionStepView extends StatelessWidget {
           Text(
             'Select or customize an end-to-end wedding package.',
             style: GoogleFonts.plusJakartaSans(
-              color: VoworaColors.champagneGold,
+              color: StudioTheme.weddingAccent,
               fontSize: 12,
             ),
           ),
@@ -49,10 +49,10 @@ class PackageSelectionStepView extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.08),
+                  color: StudioTheme.weddingTint,
                   borderRadius: BorderRadius.circular(22),
                   border: Border.all(
-                    color: isSel ? VoworaColors.champagneGold : Colors.white.withValues(alpha: 0.18),
+                    color: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingBorder,
                     width: isSel ? 2.0 : 1.0,
                   ),
                 ),
@@ -69,7 +69,7 @@ class PackageSelectionStepView extends StatelessWidget {
                               Text(
                                 pkg.name,
                                 style: GoogleFonts.playfairDisplay(
-                                  color: Colors.white,
+                                  color: StudioTheme.weddingInk,
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -77,7 +77,7 @@ class PackageSelectionStepView extends StatelessWidget {
                               Text(
                                 pkg.targetAudience,
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: VoworaColors.champagneGold,
+                                  color: StudioTheme.weddingAccent,
                                   fontSize: 11,
                                 ),
                                 maxLines: 2,
@@ -90,13 +90,13 @@ class PackageSelectionStepView extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                           decoration: BoxDecoration(
-                            color: VoworaColors.champagneGold.withValues(alpha: 0.2),
+                            color: StudioTheme.weddingAccent.withValues(alpha: 0.2),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
                             pkg.tier.toUpperCase(),
                             style: GoogleFonts.plusJakartaSans(
-                              color: VoworaColors.champagneGold,
+                              color: StudioTheme.weddingAccent,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                             ),
@@ -105,7 +105,7 @@ class PackageSelectionStepView extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    Divider(color: Colors.white.withValues(alpha: 0.12)),
+                    Divider(color: StudioTheme.weddingBorder),
                     const SizedBox(height: 8),
 
                     // Inclusions List
@@ -125,11 +125,11 @@ class PackageSelectionStepView extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text('Package Price',
-                                style: GoogleFonts.plusJakartaSans(color: Colors.white54, fontSize: 10)),
+                                style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 10)),
                             Text(
                               '৳${(pkg.price / 1000).toStringAsFixed(0)}k',
                               style: GoogleFonts.playfairDisplay(
-                                color: VoworaColors.champagneGold,
+                                color: StudioTheme.weddingAccent,
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -143,8 +143,8 @@ class PackageSelectionStepView extends StatelessWidget {
                                 provider.selectPackage(pkg);
                               },
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: isSel ? VoworaColors.champagneGold : Colors.white12,
-                                foregroundColor: isSel ? Colors.black : Colors.white,
+                                backgroundColor: isSel ? StudioTheme.weddingAccent : StudioTheme.weddingTint,
+                                foregroundColor: isSel ? Colors.black : StudioTheme.weddingInk,
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                               ),
                               child: Text(
@@ -174,9 +174,9 @@ class PackageSelectionStepView extends StatelessWidget {
                       provider.setStep(4); // Continue to Decoration
                     },
               style: ElevatedButton.styleFrom(
-                backgroundColor: VoworaColors.champagneGold,
-                foregroundColor: const Color(0xFF141210),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                backgroundColor: StudioTheme.weddingAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
               ),
               child: Text(
                 'Continue to Decoration',
@@ -195,17 +195,17 @@ class PackageSelectionStepView extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 14, color: VoworaColors.champagneGold),
+          Icon(icon, size: 14, color: StudioTheme.weddingAccent),
           const SizedBox(width: 8),
           Text(
             '$label: ',
             style: GoogleFonts.plusJakartaSans(
-                color: Colors.white70, fontSize: 11, fontWeight: FontWeight.bold),
+                color: StudioTheme.weddingMuted, fontSize: 11, fontWeight: FontWeight.bold),
           ),
           Expanded(
             child: Text(
               value,
-              style: GoogleFonts.plusJakartaSans(color: Colors.white, fontSize: 11),
+              style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontSize: 11),
             ),
           ),
         ],

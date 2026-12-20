@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'core/birthday_theme.dart';
+import '../../core/theme/studio_theme.dart';
 import '../../providers/birthday_provider.dart';
 import '../../models/birthday/birthday_memory.dart';
 import '../../models/birthday/birthday_shared_photo_model.dart';
@@ -37,13 +38,13 @@ class _BirthdayMemoryVaultScreenState extends State<BirthdayMemoryVaultScreen> {
         ),
         title: Text(
           'Memory Vault & Gallery',
-          style: BirthdayTheme.heading3,
+          style: StudioTheme.heading(BirthdayTheme.deepCocoa, size: 22),
         ),
         actions: [
           IconButton(
             icon: Icon(
               _vaultTab == 0 ? Icons.add_photo_alternate_rounded : Icons.post_add_rounded,
-              color: BirthdayTheme.mutedGold,
+              color: StudioTheme.birthdayAccent,
             ),
             tooltip: _vaultTab == 0 ? 'Upload to Gallery' : 'Add Memory',
             onPressed: () {
@@ -67,10 +68,9 @@ class _BirthdayMemoryVaultScreenState extends State<BirthdayMemoryVaultScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Container(
               height: 40,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.6),
-                borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: BirthdayTheme.subtleBorder),
+              decoration: StudioTheme.card(
+                fill: BirthdayTheme.cardBg,
+                outline: BirthdayTheme.subtleBorder,
               ),
               child: Row(
                 children: [
@@ -82,7 +82,7 @@ class _BirthdayMemoryVaultScreenState extends State<BirthdayMemoryVaultScreen> {
                             ? BoxDecoration(
                                 gradient: BirthdayTheme.blushFloralGradient,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: BirthdayTheme.champagneBorder, width: 0.8),
+                                border: Border.all(color: StudioTheme.birthdayAccent.withValues(alpha: 0.35)),
                               )
                             : null,
                         alignment: Alignment.center,
@@ -105,7 +105,7 @@ class _BirthdayMemoryVaultScreenState extends State<BirthdayMemoryVaultScreen> {
                             ? BoxDecoration(
                                 gradient: BirthdayTheme.blushFloralGradient,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: BirthdayTheme.champagneBorder, width: 0.8),
+                                border: Border.all(color: StudioTheme.birthdayAccent.withValues(alpha: 0.35)),
                               )
                             : null,
                         alignment: Alignment.center,
@@ -147,7 +147,7 @@ class _BirthdayMemoryVaultScreenState extends State<BirthdayMemoryVaultScreen> {
         },
       ),
       floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: const Color(0xFFB0895A),
+        backgroundColor: StudioTheme.birthdayAccent,
         foregroundColor: BirthdayTheme.softWhite,
         elevation: 4,
         onPressed: () {
