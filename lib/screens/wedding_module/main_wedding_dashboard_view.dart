@@ -7,12 +7,12 @@ import '../../core/services/supabase_database_service.dart';
 import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../models/wedding_booking_model.dart';
-import '../../models/wedding_ecosystem_models.dart';
-import '../../providers/wedding_ecosystem_provider.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../routes/app_routes.dart';
 import '../../widgets/vowora_payment_gateway_sheet.dart';
 import '../../widgets/wedding_payment_method_picker.dart';
+import '../wedding_ecosystem/wedding_client_request_screen.dart';
+import 'wedding_manager_payment_flow.dart';
 
 class MainWeddingDashboardView extends StatefulWidget {
   const MainWeddingDashboardView({super.key});
@@ -29,6 +29,9 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
   @override
   void initState() {
     super.initState();
+    final provider = context.read<WeddingWizardProvider>();
+    unawaited(provider.loadDirectory().then<void>((_) {}, onError: (Object _) {}));
+    unawaited(provider.loadPackages().then<void>((_) {}, onError: (Object _) {}));
     _liveTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (mounted) setState(() {});
     });
@@ -308,6 +311,18 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
         ),
       ),
       const SizedBox(height: 16),
+      if (booking.requiresDashboardPayment) ...[
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.payments_outlined),
+            title: const Text('Wedding payments'),
+            subtitle: const Text('Check your payment status, advance and balance'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => setState(() => _activeTab = 5),
+          ),
+        ),
+        const SizedBox(height: 12),
+      ],
       Text(
         "At a glance",
         style: StudioTheme.heading(StudioTheme.weddingInk, size: 18),
@@ -319,8 +334,7 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
           title: 'Total Budget',
           mainVal:
               '৳${(booking.totalPlannedBudget / 1000).toStringAsFixed(0)}k',
-          subVal:
-              'Spent: ৳${(booking.totalEstimatedCost / 1000).toStringAsFixed(0)}k • Rem: ৳${(booking.remainingBalance / 1000).toStringAsFixed(0)}k',
+          subVal: 'Estimated cost ৳${(booking.totalEstimatedCost / 1000).toStringAsFixed(0)}k',
           icon: Icons.account_balance_wallet_rounded,
           color: booking.isOverBudget
               ? VoworaColors.error
@@ -347,7 +361,7 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
         _buildMetricCard(
           title: 'Selected Venue',
           mainVal: booking.selectedVenue?.name.split(' ').first ?? 'Venue',
-          subVal: 'Cap: ${booking.selectedVenue?.capacity ?? 500} Guests',
+          subVal: booking.selectedVenue?.location ?? 'No venue selected',
           icon: Icons.location_city_rounded,
           color: StudioTheme.weddingAccent,
         ),
@@ -515,7 +529,7 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
         ),
         _buildTile(
           'Catering & Menu',
-          'Menu: ${booking.selectedCateringPackage?.packageName ?? 'Standard'}',
+          'Menu: ${booking.selectedCateringPackage?.packageName ?? (provider.usesCompletePackage ? 'Included in package' : 'Choose later')}',
           Icons.restaurant,
           () => _showEditCateringModal(context, provider),
         ),
@@ -942,22 +956,161 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
   // --- TAB 4: PAYMENTS & ACTIONS TAB ---
   Widget _buildMoreTab(
       BuildContext context, WeddingWizardProvider provider, WeddingBookingModel booking) {
+    if (booking.requiresDashboardPayment) {
+      return _activeTab == 5
+          ? const WeddingManagerPaymentFlow(inDashboard: true)
+          : const SizedBox.shrink();
+    }
+    final totalCost = booking.totalEstimatedCost;
+    final totalPaid = booking.totalPaidAmount;
+    final remaining = booking.remainingBalance;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Payments & Invoices', style: StudioTheme.heading(StudioTheme.weddingInk, size: 18)),
-          const SizedBox(height: 12),
-
-          WeddingPaymentMethodPicker(
-            onSelected: (category) => _showEditPaymentsModal(
-              context,
-              provider,
-              initialCategory: category,
+          Text(
+            'Payments & Invoices 💳',
+            style: GoogleFonts.playfairDisplay(
+              color: StudioTheme.weddingInk,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
             ),
           ),
+          const SizedBox(height: 4),
+          Text(
+            'Record advance payments, track verification status & view invoices.',
+            style: GoogleFonts.plusJakartaSans(
+              color: StudioTheme.weddingAccent,
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          // Payment Overview Card
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: StudioTheme.weddingTint,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(
+                color: StudioTheme.weddingAccent.withValues(alpha: 0.3),
+              ),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Total Estimated Cost:',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: StudioTheme.weddingMuted,
+                        fontSize: 12,
+                      ),
+                    ),
+                    Text(
+                      '৳${totalCost.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: StudioTheme.weddingInk,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Total Paid So Far:',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: const Color(0xFF367257),
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '৳${totalPaid.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: const Color(0xFF367257),
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
+                  ],
+                ),
+                Divider(color: StudioTheme.weddingBorder),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'Remaining Balance:',
+                      style: GoogleFonts.plusJakartaSans(
+                        color: StudioTheme.weddingAccent,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '৳${remaining.toStringAsFixed(0)}',
+                      style: GoogleFonts.playfairDisplay(
+                        color: StudioTheme.weddingAccent,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+
+          if (booking.packageOrderId case final requestId?) ...[
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => WeddingClientRequestScreen(
+                      requestId: requestId,
+                      repository: provider.repository,
+                    ),
+                  ),
+                ),
+                icon: const Icon(Icons.receipt_long_outlined, size: 18),
+                label: const Text('Track Package Request Details'),
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
+          if (booking.packageOrderId == null) ...[
+            Text(
+              'Record New Payment',
+              style: StudioTheme.heading(StudioTheme.weddingInk, size: 16),
+            ),
+            const SizedBox(height: 8),
+            WeddingPaymentMethodPicker(
+              onSelected: (category) => _showEditPaymentsModal(
+                context,
+                provider,
+                initialCategory: category,
+              ),
+            ),
+          ],
+          const SizedBox(height: 24),
+
+          Text(
+            'Payment History & Receipts',
+            style: StudioTheme.heading(StudioTheme.weddingInk, size: 16),
+          ),
           const SizedBox(height: 12),
+
           // Realtime Stream of Payment Records from Supabase
           StreamBuilder<List<Map<String, dynamic>>>(
             stream: SupabaseDatabaseService.streamPayments(booking.weddingId),
@@ -977,27 +1130,54 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
                       id: json['id'] ?? '',
                       weddingId: json['wedding_id'] ?? booking.weddingId,
                       date: DateTime.tryParse(json['created_at'] ?? '') ?? DateTime.now(),
-                      serviceName: json['service_name'] ?? 'Payment',
+                      serviceName: json['service_name'] ?? 'Wedding Payment',
                       amount: (json['amount'] as num?)?.toDouble() ?? 0.0,
                       paymentMethod: json['payment_method'] ?? 'bKash',
                       transactionId: json['transaction_id'] ?? '',
                       senderPhone: json['sender_phone'] ?? '',
                       paymentType: json['payment_type'] ?? '50% Advance',
                       invoiceNo: json['invoice_no'] ?? 'INV-2026-8492',
-                      status: json['status'] ?? 'Verified ✓',
+                      status: json['status'] ?? 'Pending Verification',
                     );
                   }).toList();
                 }
               }
 
               if (displayPayments.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Text(
-                      'No payment records yet. Choose a payment method to record one.',
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12),
+                return Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: StudioTheme.weddingTint,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: StudioTheme.weddingBorder),
+                  ),
+                  child: Center(
+                    child: Column(
+                      children: [
+                        const Icon(
+                          Icons.payment_rounded,
+                          color: StudioTheme.weddingAccent,
+                          size: 36,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'No payment records yet',
+                          style: GoogleFonts.playfairDisplay(
+                            color: StudioTheme.weddingInk,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Choose a payment method above to submit 50% advance or full payment.',
+                          textAlign: TextAlign.center,
+                          style: GoogleFonts.plusJakartaSans(
+                            color: StudioTheme.weddingMuted,
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 );
@@ -1010,21 +1190,23 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
                 separatorBuilder: (context, index) => const SizedBox(height: 10),
                 itemBuilder: (context, index) {
                   final pay = displayPayments[index];
+                  final isVerified = pay.status.contains('Verified') || pay.status.contains('Approved');
+                  final isRejected = pay.status.contains('Rejected');
+
                   return InkWell(
-                    onTap: () {
-                      final ecosystemProvider = Provider.of<WeddingEcosystemProvider>(context, listen: false);
-                      if (ecosystemProvider.activeRole == UserRole.admin || ecosystemProvider.activeRole == UserRole.serviceProvider) {
-                        _showVerifyPaymentDialog(context, pay);
-                      } else {
-                        _showInvoiceReceiptModal(context, pay);
-                      }
-                    },
+                    onTap: () => _showInvoiceReceiptModal(context, pay),
                     child: Container(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
                         color: StudioTheme.weddingTint,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: StudioTheme.weddingBorder),
+                        border: Border.all(
+                          color: isVerified
+                              ? const Color(0xFF367257).withValues(alpha: 0.4)
+                              : (isRejected
+                                  ? VoworaColors.error.withValues(alpha: 0.4)
+                                  : StudioTheme.weddingAccent.withValues(alpha: 0.4)),
+                        ),
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1058,16 +1240,16 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
                           Row(
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: StudioTheme.weddingAccent.withValues(alpha: 0.2),
+                                  color: StudioTheme.weddingAccent.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
-                                  pay.paymentMethod,
+                                  '${pay.paymentMethod} • ${pay.paymentType}',
                                   style: GoogleFonts.plusJakartaSans(
                                     color: StudioTheme.weddingAccent,
-                                    fontSize: 10,
+                                    fontSize: 10.5,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
@@ -1080,18 +1262,44 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
                                     style: GoogleFonts.plusJakartaSans(
                                       color: StudioTheme.weddingMuted,
                                       fontSize: 10.5,
-                                      fontWeight: FontWeight.w600,
                                     ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                              const SizedBox(width: 6),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
                               Text(
-                                pay.status,
+                                DateFormat('MMM dd, yyyy • hh:mm a').format(pay.date),
                                 style: GoogleFonts.plusJakartaSans(
-                                  color: const Color(0xFF367257),
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.bold,
+                                  color: StudioTheme.weddingMuted,
+                                  fontSize: 10,
+                                ),
+                              ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: isVerified
+                                      ? const Color(0xFF367257).withValues(alpha: 0.15)
+                                      : (isRejected
+                                          ? VoworaColors.error.withValues(alpha: 0.15)
+                                          : const Color(0xFFF57F17).withValues(alpha: 0.15)),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Text(
+                                  pay.status,
+                                  style: GoogleFonts.plusJakartaSans(
+                                    color: isVerified
+                                        ? const Color(0xFF367257)
+                                        : (isRejected
+                                            ? VoworaColors.error
+                                            : const Color(0xFFE65100)),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ],
@@ -1435,7 +1643,7 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
                   onPressed: () {
                     final cnt = int.tryParse(guestCtrl.text.trim()) ?? booking.expectedGuestCount;
                     provider.selectCateringPackage(
-                      booking.selectedCateringPackage ?? provider.cateringPackages.first,
+                      booking.selectedCateringPackage,
                       cnt,
                       booking.specialFoodRequirements,
                     );
@@ -2123,127 +2331,12 @@ class _MainWeddingDashboardViewState extends State<MainWeddingDashboardView> {
     final booking = provider.booking;
     VoworaPaymentGatewaySheet.show(
       context,
-      payableAmount: booking.remainingBalance > 0 ? booking.remainingBalance : booking.totalEstimatedCost,
+      payableAmount: booking.remainingBalance,
       serviceTitle: 'Wedding Package',
       weddingId: booking.weddingId,
       initialCategory: initialCategory,
       onPaymentCompleted: (record) {
         provider.addPaymentRecord(record);
-      },
-    );
-  }
-
-  void _showVerifyPaymentDialog(BuildContext context, PaymentRecordModel pay) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: StudioTheme.weddingSurface,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) {
-        return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom + 20,
-            top: 20,
-            left: 20,
-            right: 20,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Admin Payment Verification 🔐',
-                    style: GoogleFonts.playfairDisplay(
-                      color: StudioTheme.weddingInk,
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close, color: StudioTheme.weddingMuted),
-                    onPressed: () => Navigator.pop(context),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-
-              Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: StudioTheme.weddingTint,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: StudioTheme.weddingAccent.withValues(alpha: 0.3)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text('Service: ${pay.serviceName}', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontWeight: FontWeight.bold, fontSize: 14)),
-                    const SizedBox(height: 4),
-                    Text('Amount: ৳${pay.amount.toStringAsFixed(0)} • Method: ${pay.paymentMethod}', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingAccent, fontSize: 12, fontWeight: FontWeight.bold)),
-                    Text('TrxID (Transaction ID): ${pay.transactionId.isNotEmpty ? pay.transactionId : 'N/A'}', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12)),
-                    Text('Sender Phone: ${pay.senderPhone.isNotEmpty ? pay.senderPhone : 'N/A'}', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12)),
-                    Text('Invoice No: ${pay.invoiceNo.isNotEmpty ? pay.invoiceNo : 'N/A'}', style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12)),
-                    Text('Current Status: ${pay.status}', style: GoogleFonts.plusJakartaSans(color: const Color(0xFF367257), fontSize: 12, fontWeight: FontWeight.bold)),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 20),
-
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        SupabaseDatabaseService.updatePaymentStatus(pay.id, 'Verified ✓');
-                        Navigator.pop(context);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Payment TrxID Verified & Approved! ✓'),
-                            backgroundColor: Color(0xFF367257),
-                          ),
-                        );
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF367257),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                      icon: const Icon(Icons.check_circle_rounded, size: 18),
-                      label: const Text('Approve TrxID'),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        SupabaseDatabaseService.updatePaymentStatus(pay.id, 'Rejected ✖');
-                        Navigator.pop(context);
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Payment TrxID Rejected'),
-                            backgroundColor: VoworaColors.error,
-                          ),
-                        );
-                      },
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: VoworaColors.error,
-                        side: const BorderSide(color: VoworaColors.error),
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                      ),
-                      icon: const Icon(Icons.cancel_rounded, size: 18),
-                      label: const Text('Reject TrxID'),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
       },
     );
   }

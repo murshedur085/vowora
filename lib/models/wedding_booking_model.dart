@@ -1,14 +1,23 @@
 import 'package:flutter/material.dart';
 
+import 'wedding_marketplace.dart';
+import 'wedding_vendor_listing.dart';
+
 enum WeddingType { traditional, royal, modern, garden, destination, beach }
+
 enum VenueType { indoor, outdoor, both }
+
 enum RSVPStatus { invited, pending, confirmed, declined }
+
 enum TaskPriority { low, medium, high }
+
 enum TaskStatus { pending, inProgress, completed }
+
 enum InvitationTheme { luxuryGold, floral, minimal, royal, modern }
 
 // --- 1. Venue Model ---
 class VenueModel {
+  final WeddingVendorListing? listing;
   final String id;
   final String name;
   final String location;
@@ -33,11 +42,13 @@ class VenueModel {
     required this.facilities,
     required this.imageUrl,
     required this.description,
+    this.listing,
   });
 }
 
 // --- 2. Package Model ---
 class WeddingPackageModel {
+  final WeddingVendorPackage? marketplacePackage;
   final String id;
   final String name;
   final String tier; // Basic, Standard, Premium
@@ -64,15 +75,19 @@ class WeddingPackageModel {
     required this.stageSummary,
     required this.lightingSummary,
     required this.soundSummary,
+    this.marketplacePackage,
   });
 }
 
 // --- 3. Decoration Item Model ---
 class DecorationItemModel {
+  final WeddingVendorListing? listing;
   final String id;
   final String name;
-  final String category; // Wedding Arch, Stage, Floral, Entrance, Table, Lighting, Centerpieces, Seating
-  final String themeName; // Luxury Floral Arch, Classic White, Royal Red, Modern Golden, Garden Theme
+  final String
+  category; // Wedding Arch, Stage, Floral, Entrance, Table, Lighting, Centerpieces, Seating
+  final String
+  themeName; // Luxury Floral Arch, Classic White, Royal Red, Modern Golden, Garden Theme
   final String description;
   final double price;
   final String imageUrl;
@@ -87,11 +102,13 @@ class DecorationItemModel {
     required this.price,
     required this.imageUrl,
     this.isSelected = false,
+    this.listing,
   });
 }
 
 // --- 4. Catering Package Model ---
 class CateringItemModel {
+  final WeddingVendorListing? listing;
   final String id;
   final String packageName;
   final double perPersonPrice;
@@ -116,6 +133,7 @@ class CateringItemModel {
     required this.vegetables,
     required this.desserts,
     required this.drinks,
+    this.listing,
   });
 }
 
@@ -168,11 +186,7 @@ extension MediaServiceTypeExtension on MediaServiceType {
   }
 }
 
-enum MediaBookingStatus {
-  planned,
-  booked,
-  completed,
-}
+enum MediaBookingStatus { planned, booked, completed }
 
 extension MediaBookingStatusExtension on MediaBookingStatus {
   String get label {
@@ -188,6 +202,7 @@ extension MediaBookingStatusExtension on MediaBookingStatus {
 }
 
 class PhotographyServiceModel {
+  final WeddingVendorListing? listing;
   final String id;
   String title;
   String studioName;
@@ -203,7 +218,8 @@ class PhotographyServiceModel {
   List<String> portfolioImages;
   bool isBooked;
 
-  double get remainingBalance => price > advancePaid ? price - advancePaid : 0.0;
+  double get remainingBalance =>
+      price > advancePaid ? price - advancePaid : 0.0;
 
   PhotographyServiceModel({
     required this.id,
@@ -220,6 +236,7 @@ class PhotographyServiceModel {
     this.description = '',
     List<String>? portfolioImages,
     this.isBooked = false,
+    this.listing,
   }) : portfolioImages = portfolioImages ?? [];
 }
 
@@ -227,7 +244,8 @@ class PhotographyServiceModel {
 class EntertainmentOptionModel {
   final String id;
   final String name;
-  final String category; // DJ, Live Band, Singer, Dance, Sound System, Stage, Special Effects
+  final String
+  category; // DJ, Live Band, Singer, Dance, Sound System, Stage, Special Effects
   final String description;
   final double price;
   final String duration;
@@ -316,7 +334,7 @@ class WeddingNotificationModel {
 // --- Main Complete Booking Entity ---
 class WeddingBookingModel {
   String weddingId;
-  
+
   // Couple
   String brideName;
   String groomName;
@@ -343,7 +361,7 @@ class WeddingBookingModel {
   List<PhotographyServiceModel> selectedMediaServices;
   List<EntertainmentOptionModel> selectedEntertainment;
   List<WeddingTaskModel> tasksList;
-  
+
   // Budget
   double totalPlannedBudget;
   List<PaymentRecordModel> paymentHistory;
@@ -353,6 +371,8 @@ class WeddingBookingModel {
   String fontStyle;
 
   bool isConfirmed;
+  String? packageOrderId;
+  bool requiresDashboardPayment = false;
 
   WeddingBookingModel({
     String? weddingId,
@@ -364,7 +384,8 @@ class WeddingBookingModel {
     this.weddingTime = '06:00 PM',
     this.weddingType = WeddingType.royal,
     this.expectedGuestCount = 300,
-    this.description = 'A royal luxury wedding celebration with family & loved ones.',
+    this.description =
+        'A royal luxury wedding celebration with family & loved ones.',
     this.bridePhotoUrl,
     this.groomPhotoUrl,
     this.coverPhotoUrl,
@@ -382,16 +403,18 @@ class WeddingBookingModel {
     this.invitationTheme = InvitationTheme.luxuryGold,
     this.fontStyle = 'Playfair Display',
     this.isConfirmed = false,
-  })  : weddingId = (weddingId != null && weddingId.trim().isNotEmpty)
-            ? weddingId.trim()
-            : '',
-        weddingDate = weddingDate ?? DateTime.now().add(const Duration(days: 120)),
-        selectedDecorations = selectedDecorations ?? [],
-        guestsList = guestsList ?? [],
-        selectedMediaServices = selectedMediaServices ?? [],
-        selectedEntertainment = selectedEntertainment ?? [],
-        tasksList = tasksList ?? [],
-        paymentHistory = paymentHistory ?? [];
+    this.packageOrderId,
+  }) : weddingId = (weddingId != null && weddingId.trim().isNotEmpty)
+           ? weddingId.trim()
+           : '',
+       weddingDate =
+           weddingDate ?? DateTime.now().add(const Duration(days: 120)),
+       selectedDecorations = selectedDecorations ?? [],
+       guestsList = guestsList ?? [],
+       selectedMediaServices = selectedMediaServices ?? [],
+       selectedEntertainment = selectedEntertainment ?? [],
+       tasksList = tasksList ?? [],
+       paymentHistory = paymentHistory ?? [];
 
   // --- Dynamic Pricing Calculations ---
   double get venueCost => selectedVenue?.price ?? 0.0;
@@ -405,31 +428,83 @@ class WeddingBookingModel {
   double get entertainmentCost =>
       selectedEntertainment.fold(0.0, (sum, item) => sum + item.price);
 
-  double get totalEstimatedCost =>
-      venueCost +
-      packageCost +
-      decorationCost +
-      cateringCost +
-      mediaCost +
-      entertainmentCost;
+  Map<String, double> get billableCosts =>
+      _billableCosts(selectedPackage, selectedPackage?.marketplacePackage);
+
+  Map<String, double> _billableCosts(
+    WeddingPackageModel? selection,
+    WeddingVendorPackage? package,
+  ) => {
+    if (selection != null || package != null)
+      'Package': selection?.price ?? package!.price.toDouble(),
+    if (package?.covers(WeddingVendorCategory.venue) != true)
+      'Venue': venueCost,
+    if (package?.covers(WeddingVendorCategory.decoration) != true)
+      'Decoration': decorationCost,
+    if (package?.covers(WeddingVendorCategory.catering) != true)
+      'Catering': cateringCost,
+    if (package?.covers(WeddingVendorCategory.photography) != true)
+      'Photography': mediaCost,
+    if (package?.templateKey == null) 'Entertainment': entertainmentCost,
+  };
+
+  static int _poisha(num amount) => (amount * 100).round();
+  static int _sum(Iterable<num> prices) =>
+      prices.fold(0, (total, price) => total + _poisha(price));
+
+  double get totalEstimatedCost => _sum(billableCosts.values) / 100;
+
+  double estimateWithPackage(WeddingVendorPackage package) =>
+      _sum(_billableCosts(null, package).values) / 100;
+
+  double estimateWithVendor(WeddingVendorListing listing) {
+    final package = selectedPackage?.marketplacePackage;
+    if (package?.covers(listing.category) == true) return totalEstimatedCost;
+    final costs = billableCosts;
+    final category = switch (listing.category) {
+      WeddingVendorCategory.venue => 'Venue',
+      WeddingVendorCategory.decoration => 'Decoration',
+      WeddingVendorCategory.catering => 'Catering',
+      WeddingVendorCategory.photography => 'Photography',
+    };
+    costs[category] = listing.estimateForGuests(expectedGuestCount).toDouble();
+    return _sum(costs.values) / 100;
+  }
 
   double get totalPaidAmount =>
-      paymentHistory.fold(0.0, (sum, item) => sum + item.amount);
+      _sum(paymentHistory.map((item) => item.amount)) / 100;
 
-  double get remainingBalance => totalEstimatedCost - totalPaidAmount;
+  double get remainingBalance =>
+      ((_poisha(totalEstimatedCost) - _poisha(totalPaidAmount)).clamp(
+        0,
+        double.infinity,
+      )) /
+      100;
 
-  bool get isOverBudget => totalEstimatedCost > totalPlannedBudget;
+  bool get hasBudgetLimit => totalPlannedBudget > 0;
+
+  double budgetDifference(double estimate) =>
+      (_poisha(totalPlannedBudget) - _poisha(estimate)) / 100;
+
+  bool get isOverBudget =>
+      hasBudgetLimit && budgetDifference(totalEstimatedCost) < 0;
 
   int get daysUntilWedding {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final target = DateTime(weddingDate.year, weddingDate.month, weddingDate.day);
+    final target = DateTime(
+      weddingDate.year,
+      weddingDate.month,
+      weddingDate.day,
+    );
     return target.difference(today).inDays;
   }
 
   double get planningProgressPercentage {
     if (tasksList.isEmpty) return 0.0;
-    final completed = tasksList.where((t) => t.status == TaskStatus.completed).length;
+    final completed = tasksList
+        .where((t) => t.status == TaskStatus.completed)
+        .length;
     return completed / tasksList.length;
   }
 }

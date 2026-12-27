@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/services/storage_service.dart';
 import '../core/services/supabase_service.dart';
 import '../models/user_profile.dart';
+import '../models/wedding_account_role.dart';
 
 enum AuthStatus {
   uninitialized,
@@ -19,6 +20,7 @@ class AuthProvider extends ChangeNotifier {
   bool _isLoading = false;
   String? _errorMessage;
   bool _rememberMe = false;
+  bool _awaitingEmailConfirmation = false;
   String? _savedEmail;
   StreamSubscription<AuthState>? _authSubscription;
 
@@ -31,6 +33,7 @@ class AuthProvider extends ChangeNotifier {
   UserProfile? get userProfile => _userProfile;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+  bool get awaitingEmailConfirmation => _awaitingEmailConfirmation;
   bool get rememberMe => _rememberMe;
   String? get savedEmail => _savedEmail;
   bool get isGuest => _status == AuthStatus.guest;
@@ -124,6 +127,7 @@ class AuthProvider extends ChangeNotifier {
         (meta['name'] as String?) ??
         (user.email != null ? user.email!.split('@').first : 'Planner');
     final email = user.email ?? (meta['email'] as String?) ?? '';
+    final role = meta['wedding_signup_role'] == 'vendor' ? 'vendor' : 'client';
 
     return UserProfile(
       id: user.id,
@@ -132,7 +136,7 @@ class AuthProvider extends ChangeNotifier {
       phone: (meta['phone'] as String?) ?? '',
       location: (meta['location'] as String?) ?? '',
       avatarUrl: avatarUrl,
-      role: (meta['role'] as String?) ?? 'normal_user',
+      role: role,
     );
   }
 
@@ -224,7 +228,7 @@ class AuthProvider extends ChangeNotifier {
     _savedEmail = await StorageService.getSavedEmail();
     final isGuest = await StorageService.isGuestMode();
 
-    if (isGuest) {
+    if (isGuest && SupabaseService.currentUser == null) {
       _status = AuthStatus.guest;
       _needsMfaVerification = false;
       _userProfile = UserProfile(
@@ -252,11 +256,11 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> _refreshProfileInBackground() async {
-    if (_userProfile == null) return;
-    if (!SupabaseService.isInitialized) return;
+    final userId = _userProfile?.id;
+    if (userId == null || !SupabaseService.isInitialized) return;
     try {
-      final data = await SupabaseService.fetchUserProfile(_userProfile!.id);
-      if (data != null) {
+      final data = await SupabaseService.fetchUserProfile(userId);
+      if (data != null && _userProfile?.id == userId) {
         _userProfile = UserProfile.fromJson(data);
         notifyListeners();
       }
@@ -273,47 +277,16 @@ class AuthProvider extends ChangeNotifier {
     _isEnrollingMfa = false;
     try {
       if (SupabaseService.isInitialized) {
-        try {
-          final response = await SupabaseService.signInWithEmail(email, password);
-          if (response?.user != null) {
-            _userProfile = _profileFromSupabaseUser(response!.user!);
-            await _checkMfaRequirement();
-            if (!_needsMfaVerification) {
-              _refreshProfileInBackground();
-            }
-          } else {
-            throw Exception('Login failed. Please check your credentials.');
-          }
-        } catch (e) {
-          final errStr = e.toString().toLowerCase();
-          if (errStr.contains('socketexception') ||
-              errStr.contains('failed host lookup') ||
-              errStr.contains('clientexception') ||
-              errStr.contains('network') ||
-              errStr.contains('connection')) {
-            _userProfile = UserProfile(
-              id: 'user_demo_${email.split('@').first}',
-              fullName: email.split('@').first,
-              email: email,
-              phone: '+880 1700000000',
-              location: 'Dhaka, Bangladesh',
-            );
-            _status = AuthStatus.authenticated;
-            _needsMfaVerification = false;
-          } else {
-            rethrow;
-          }
+        final response = await SupabaseService.signInWithEmail(email, password);
+        final user = response?.user;
+        if (user == null || response?.session == null) {
+          throw Exception('Login failed. Please check your credentials.');
         }
+        _userProfile = _profileFromSupabaseUser(user);
+        await _checkMfaRequirement();
+        if (!_needsMfaVerification) _refreshProfileInBackground();
       } else {
-        _userProfile = UserProfile(
-          id: 'user_demo_${email.split('@').first}',
-          fullName: email.split('@').first,
-          email: email,
-          phone: '+880 1700000000',
-          location: 'Dhaka, Bangladesh',
-        );
-        _status = AuthStatus.authenticated;
-        _needsMfaVerification = false;
+        throw Exception('Supabase connection is not initialized. Please configure Supabase.');
       }
 
       await StorageService.setRememberMe(rememberMe, email);
@@ -391,78 +364,95 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  Future<WeddingAccountRole> loadWeddingAccountRole(String userId) async {
+    if (!isAuthenticated || _userProfile?.id != userId) {
+      throw StateError('Sign in to load the Wedding account role.');
+    }
+    if (!SupabaseService.isInitialized && userId.startsWith('user_demo_')) {
+      return WeddingAccountRole.client;
+    }
+    if (SupabaseService.currentUser?.id != userId) {
+      throw StateError('The signed-in account changed.');
+    }
+
+    final row = await SupabaseService.client
+        .from('wedding_account_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .single();
+    final role = WeddingAccountRole.fromDatabase(row['role']);
+    if (_userProfile?.id == userId && _userProfile?.role != role.name) {
+      _userProfile = _userProfile?.copyWith(role: role.name);
+      notifyListeners();
+    }
+    return role;
+  }
+
+  Future<WeddingAccountCounts> loadWeddingAccountCounts() async {
+    final row = await SupabaseService.client.rpc('wedding_admin_account_counts').single();
+    return (clients: row['clients'] as int, vendors: row['vendors'] as int);
+  }
+
+  Future<int> loadRunningOrdersCount() async {
+    if (SupabaseService.isInitialized) {
+      try {
+        final res = await SupabaseService.client
+            .from('wedding_package_orders')
+            .select('id');
+        return (res as List).length;
+      } catch (_) {}
+    }
+    return 0;
+  }
+
   Future<bool> signUp({
     required String fullName,
     required String email,
     required String phone,
     required String location,
     required String password,
+    required WeddingAccountRole role,
   }) async {
     _setLoading(true);
     _clearError();
     _isEnrollingMfa = false;
+    _awaitingEmailConfirmation = false;
     try {
-      final metadata = {
-        'full_name': fullName,
-        'phone': phone,
-        'location': location,
-      };
-
-      if (SupabaseService.isInitialized) {
-        try {
-          final response = await SupabaseService.signUpWithEmail(
-            email: email,
-            password: password,
-            data: metadata,
-          );
-          final user = response?.user;
-          if (user != null) {
-            _userProfile = _profileFromSupabaseUser(user);
-            _status = AuthStatus.authenticated;
-            _needsMfaVerification = false;
-          } else {
-            throw Exception('Signup failed. Please try again.');
-          }
-        } catch (e) {
-          final errStr = e.toString().toLowerCase();
-          if (errStr.contains('socketexception') ||
-              errStr.contains('failed host lookup') ||
-              errStr.contains('clientexception') ||
-              errStr.contains('network') ||
-              errStr.contains('connection')) {
-            _userProfile = UserProfile(
-              id: 'user_demo_${DateTime.now().millisecondsSinceEpoch}',
-              fullName: fullName,
-              email: email,
-              phone: phone,
-              location: location,
-            );
-            _status = AuthStatus.authenticated;
-            _needsMfaVerification = false;
-          } else {
-            rethrow;
-          }
-        }
-      } else {
-        _userProfile = UserProfile(
-          id: 'user_demo_${DateTime.now().millisecondsSinceEpoch}',
-          fullName: fullName,
-          email: email,
-          phone: phone,
-          location: location,
-        );
-        _status = AuthStatus.authenticated;
-        _needsMfaVerification = false;
+      if (role == WeddingAccountRole.admin) {
+        throw ArgumentError('Choose a Client or Vendor account.');
       }
+      if (!SupabaseService.isInitialized) {
+        throw Exception('Account registration is unavailable. Connect to Supabase and retry.');
+      }
+      final response = await SupabaseService.signUpWithEmail(
+        email: email,
+        password: password,
+        data: {
+          'full_name': fullName,
+          'phone': phone,
+          'location': location,
+          'wedding_signup_role': role.name,
+        },
+      );
+      final user = response?.user;
+      if (user == null) throw Exception('Signup failed. Please try again.');
 
       await StorageService.setGuestMode(false);
-      _setLoading(false);
-      notifyListeners();
+      if (response?.session == null) {
+        _awaitingEmailConfirmation = true;
+        _userProfile = null;
+        _status = AuthStatus.unauthenticated;
+        _needsMfaVerification = false;
+      } else {
+        _userProfile = _profileFromSupabaseUser(user);
+        await _checkMfaRequirement();
+      }
       return true;
     } catch (e) {
       _errorMessage = e.toString().replaceAll('Exception: ', '');
-      _setLoading(false);
       return false;
+    } finally {
+      _setLoading(false);
     }
   }
 

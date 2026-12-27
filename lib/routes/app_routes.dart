@@ -8,11 +8,9 @@ import '../screens/auth/forgot_password_screen.dart';
 import '../screens/auth/reset_password_screen.dart';
 import '../screens/auth/mfa_challenge_screen.dart';
 import '../screens/wedding_setup/wedding_setup_screen.dart';
-import '../screens/home/home_dashboard_screen.dart';
 import '../screens/budget/budget_screen.dart';
 import '../screens/guests/guests_screen.dart';
 import '../screens/vendors/vendors_screen.dart';
-import '../screens/events/wedding_vendor_discovery_screen.dart';
 import '../screens/events/birthday_vendor_discovery_screen.dart';
 import '../screens/events/my_events_screen.dart';
 import '../screens/birthday/birthday_home_screen.dart';
@@ -21,12 +19,12 @@ import '../screens/birthday/birthday_booking_calendar_screen.dart';
 import '../screens/birthday/birthday_checkout_screen.dart';
 import '../screens/birthday/birthday_booking_history_screen.dart';
 import '../screens/wedding_module/wedding_wizard_host_screen.dart';
-import '../screens/wedding_module/main_wedding_dashboard_view.dart';
+import '../screens/wedding_module/wedding_dashboard_access.dart';
 import '../screens/wedding_ecosystem/join_wedding_screen.dart';
 import '../screens/wedding_ecosystem/guest_wedding_page_screen.dart';
 import '../screens/wedding_ecosystem/service_provider_marketplace_screen.dart';
 import '../screens/wedding_ecosystem/service_provider_profile_screen.dart';
-import '../screens/wedding_ecosystem/service_provider_dashboard_screen.dart';
+import '../screens/wedding_ecosystem/wedding_role_home.dart';
 import '../screens/wedding_ecosystem/wedding_gallery_screen.dart';
 import '../screens/wedding_ecosystem/wedding_photography_gallery_screen.dart';
 import '../screens/wedding_ecosystem/wedding_schedule_screen.dart';
@@ -114,11 +112,14 @@ class AppRoutes {
       forgotPassword: (context) => const ForgotPasswordScreen(),
       resetPassword: (context) => const ResetPasswordScreen(),
       weddingSetup: (context) => const WeddingSetupScreen(),
-      home: (context) => const StudioPageTheme(child: HomeDashboardScreen()),
+      home: (context) => const StudioPageTheme(child: WeddingRoleHome()),
       budget: (context) => const BudgetScreen(),
       guests: (context) => const GuestsScreen(),
       vendors: (context) => const VendorsScreen(),
-      weddingVendors: (context) => const WeddingVendorDiscoveryScreen(),
+      weddingVendors: (context) => const StudioPageTheme(
+        wedding: true,
+        child: WeddingRoleHome(clientHome: WeddingWizardHostScreen()),
+      ),
       birthdayVendors: (context) => const BirthdayVendorDiscoveryScreen(),
       birthdayStudio: (context) => const BirthdayHomeScreen(),
       birthdayServiceSelection: (context) =>
@@ -128,14 +129,14 @@ class AppRoutes {
       birthdayCheckout: (context) => const BirthdayCheckoutScreen(),
       birthdayBookingHistory: (context) => const BirthdayBookingHistoryScreen(),
       weddingManager: (context) => const StudioPageTheme(wedding: true, child: WeddingWizardHostScreen()),
-      weddingDashboard: (context) => const StudioPageTheme(wedding: true, child: MainWeddingDashboardView()),
+      weddingDashboard: (context) => const StudioPageTheme(wedding: true, child: WeddingDashboardAccess()),
       joinWedding: (context) => const JoinWeddingScreen(),
       guestWeddingPage: (context) => const GuestWeddingPageScreen(),
       serviceProviderMarketplace: (context) =>
           const ServiceProviderMarketplaceScreen(),
       serviceProviderProfile: (context) => const ServiceProviderProfileScreen(),
       serviceProviderDashboard: (context) =>
-          const ServiceProviderDashboardScreen(),
+          const StudioPageTheme(child: WeddingRoleHome()),
       weddingGallery: (context) => const WeddingGalleryScreen(),
       weddingPhotographyGallery: (context) => const WeddingPhotographyGalleryScreen(),
       weddingSchedule: (context) => const WeddingScheduleScreen(),

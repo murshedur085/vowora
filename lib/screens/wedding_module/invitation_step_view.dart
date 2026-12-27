@@ -194,7 +194,9 @@ class InvitationStepView extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '📍 ${booking.selectedVenue?.name ?? 'Radisson Blu'}, ${booking.selectedVenue?.location ?? 'Dhaka'}',
+                  booking.selectedVenue == null
+                      ? 'Venue to be decided'
+                      : '📍 ${booking.selectedVenue!.name}, ${booking.selectedVenue!.location}',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingAccent, fontSize: 11),
                 ),

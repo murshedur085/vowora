@@ -1,280 +1,81 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:uuid/uuid.dart';
 import '../core/services/supabase_database_service.dart';
 import '../models/wedding_booking_model.dart';
+import '../models/wedding_manager_catalog.dart';
+import '../models/wedding_marketplace.dart';
+import '../models/wedding_vendor_listing.dart';
+import '../services/wedding_marketplace_repository.dart';
 
 class WeddingWizardProvider extends ChangeNotifier {
-  int _currentStep = 0; // 0: Entry, 1: Details, 2: Venue, 3: Package, 4: Decor, 5: Catering, 6: Guests, 7: Photography, 8: Entertainment, 9: Checklist, 10: Budget, 11: Invitation, 12: Payment, 13: Summary, 14: Confirmation, 15: Main Dashboard
-  
+  int _currentStep =
+      0; // 0: Entry, 1: Details, 2: Venue, 3: Package, 4: Decor, 5: Catering, 6: Guests, 7: Photography, 8: Entertainment, 9: Checklist, 10: Budget, 11: Invitation, 12: Payment, 13: Summary, 14: Confirmation, 15: Main Dashboard
+
   late WeddingBookingModel _booking;
 
-  // Repositories / Options Lists
-  late List<VenueModel> _venues;
-  late List<WeddingPackageModel> _packages;
-  late List<DecorationItemModel> _decorations;
-  late List<CateringItemModel> _cateringPackages;
-  late List<PhotographyServiceModel> _photographyServices;
-  late List<EntertainmentOptionModel> _entertainmentOptions;
+  final WeddingMarketplaceRepository repository;
+  List<WeddingVendorListing> _directory = const [];
+  List<WeddingVendorPackage> _publishedPackages = const [];
+  Future<List<WeddingVendorListing>>? _directoryLoad;
+  Future<List<WeddingVendorPackage>>? _packageLoad;
   late List<WeddingNotificationModel> _notifications;
+  bool savingPlan = false;
+  bool managerPlanUnavailable = false;
+  String? planError;
+  String? _requestId;
+  VenueModel? _venueBeforePackage;
 
   int get currentStep => _currentStep;
   WeddingBookingModel get booking => _booking;
+  WeddingVendorPackage? get marketplacePackage =>
+      booking.selectedPackage?.marketplacePackage;
+  bool get usesCompletePackage => marketplacePackage?.templateKey != null;
 
-  List<VenueModel> get venues => _venues;
-  List<WeddingPackageModel> get packages => _packages;
-  List<DecorationItemModel> get decorations => _decorations;
-  List<CateringItemModel> get cateringPackages => _cateringPackages;
-  List<PhotographyServiceModel> get photographyServices => _photographyServices;
-  List<EntertainmentOptionModel> get entertainmentOptions => _entertainmentOptions;
+  Iterable<WeddingVendorListing> _byCategory(WeddingVendorCategory category) =>
+      _directory.where(
+        (listing) =>
+            listing.category == category && !listing.additionalOffering,
+      );
+
+  List<VenueModel> get venues =>
+      _byCategory(WeddingVendorCategory.venue).map(directoryVenue).toList();
+  List<WeddingPackageModel> get packages =>
+      _publishedPackages.map(marketplaceOption).toList();
+  List<DecorationItemModel> get decorations => _byCategory(
+    WeddingVendorCategory.decoration,
+  ).map(directoryDecoration).toList();
+  List<CateringItemModel> get cateringPackages => _byCategory(
+    WeddingVendorCategory.catering,
+  ).map(directoryCatering).toList();
+  List<PhotographyServiceModel> get photographyServices => _byCategory(
+    WeddingVendorCategory.photography,
+  ).map(directoryPhotography).toList();
+  List<EntertainmentOptionModel> get entertainmentOptions => const [];
   List<WeddingNotificationModel> get notifications => _notifications;
 
-  WeddingWizardProvider() {
-    _initBookingAndMockData();
+  Future<List<WeddingVendorListing>> loadDirectory({bool refresh = false}) {
+    if (refresh) _directoryLoad = null;
+    return _directoryLoad ??= _fetchDirectory();
   }
 
-  void _initBookingAndMockData() {
-    // Venues
-    _venues = [
-      VenueModel(
-        id: 'v1',
-        name: 'Radisson Garden Ballroom',
-        location: 'Dhanmondi / Airport Road, Dhaka',
-        capacity: 500,
-        rating: 4.9,
-        price: 85000.0,
-        isAvailable: true,
-        venueType: VenueType.indoor,
-        facilities: ['Central AC', 'Bridal Suite', 'Valet Parking', 'Generator Backup'],
-        imageUrl: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3',
-        description: 'Grand royal crystal chandelier ballroom suitable for luxury weddings.',
-      ),
-      VenueModel(
-        id: 'v2',
-        name: 'Grand Heritage Garden Resort',
-        location: 'Purbachal, Dhaka',
-        capacity: 800,
-        rating: 4.8,
-        price: 120000.0,
-        isAvailable: true,
-        venueType: VenueType.both,
-        facilities: ['Lawn Garden', 'Lake View Stage', 'Poolside Lounge', 'Helipad'],
-        imageUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552',
-        description: 'Sprawling lakeside outdoor garden venue with natural floral arches.',
-      ),
-      VenueModel(
-        id: 'v3',
-        name: 'Pan Pacific Crystal Hall',
-        location: 'Kawran Bazar, Dhaka',
-        capacity: 400,
-        rating: 4.7,
-        price: 70000.0,
-        isAvailable: true,
-        venueType: VenueType.indoor,
-        facilities: ['5-Star Catering', 'VIP Lounge', 'Stage Lighting', 'Audio System'],
-        imageUrl: 'https://images.unsplash.com/photo-1544077960-604201fe74bc',
-        description: 'Elegantly decorated luxury hotel hall for grand family receptions.',
-      ),
-    ];
+  Future<List<WeddingVendorListing>> _fetchDirectory() async =>
+      _directory = await repository.listSylhetVendors();
 
-    // Packages
-    _packages = [
-      WeddingPackageModel(
-        id: 'pkg1',
-        name: 'Basic Celebration',
-        tier: 'Basic',
-        targetAudience: 'Suitable for small intimate weddings (Up to 150 guests)',
-        price: 95000.0,
-        decorationSummary: 'Classic Floral Arch & Entry Carpet',
-        cateringSummary: 'Standard Kacchi & Dessert Menu',
-        photographySummary: '1 Senior Photographer (6 Hours)',
-        videographySummary: 'Full HD Highlights Video',
-        stageSummary: 'Traditional Velvet Sofa Stage',
-        lightingSummary: 'Warm Ambient Spotlights',
-        soundSummary: 'Dual Speaker Sound System',
-      ),
-      WeddingPackageModel(
-        id: 'pkg2',
-        name: 'Standard Royal Package',
-        tier: 'Standard',
-        targetAudience: 'Suitable for medium weddings (200 - 400 guests)',
-        price: 185000.0,
-        decorationSummary: '3D Floral Stage, Tunnel Entrance & Centerpieces',
-        cateringSummary: 'Royal Shahi Buffet & Dessert Bar',
-        photographySummary: '2 Senior Photographers + 1 Cinematographer',
-        videographySummary: '4K Cinematic Film + Teaser Reel',
-        stageSummary: '30ft Mirror Floor Royal Stage',
-        lightingSummary: 'Moving Head Beam Lights & Fog Blasts',
-        soundSummary: 'Pro Line Array Sound System',
-      ),
-      WeddingPackageModel(
-        id: 'pkg3',
-        name: 'Imperial Deluxe Package',
-        tier: 'Premium',
-        targetAudience: 'Ultra luxury experience for grand royal weddings (500+ guests)',
-        price: 320000.0,
-        decorationSummary: 'Full Venue Transformation, Crystal Canopy & Live Flowers',
-        cateringSummary: '5-Star Shahi & International Fusion Buffet',
-        photographySummary: 'Chief Photographer + 2 Assistants + 2 Cinematographers',
-        videographySummary: '4K Drone Aerials + Same Day Edit Trailer',
-        stageSummary: 'Custom 3D Theme Stage with Cold Pyros',
-        lightingSummary: 'Laser Matrix, Haze & Cold Fire Blasts',
-        soundSummary: 'Concert Grade Sound & Live DJ Console',
-      ),
-    ];
+  Future<List<WeddingVendorPackage>> loadPackages({bool refresh = false}) {
+    if (refresh) _packageLoad = null;
+    return _packageLoad ??= _fetchPackages();
+  }
 
-    // Decorations
-    _decorations = [
-      DecorationItemModel(
-        id: 'd1',
-        name: 'Luxury Floral Arch',
-        category: 'Wedding Arch',
-        themeName: 'Luxury Floral Arch',
-        description: 'Handcrafted fresh white & blush rose entrance archway.',
-        price: 25000.0,
-        imageUrl: 'https://images.unsplash.com/photo-1519741497674-611481863552',
-        isSelected: true,
-      ),
-      DecorationItemModel(
-        id: 'd2',
-        name: 'Classic White Theme Stage',
-        category: 'Stage Decoration',
-        themeName: 'Classic White Theme',
-        description: 'Clean white silk drapes with crystal chandelier stage.',
-        price: 45000.0,
-        imageUrl: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3',
-        isSelected: true,
-      ),
-      DecorationItemModel(
-        id: 'd3',
-        name: 'Royal Red Floral Tunnel',
-        category: 'Entrance Decoration',
-        themeName: 'Royal Red Theme',
-        description: 'Deep red rose arch tunnel with fairy light pathway.',
-        price: 30000.0,
-        imageUrl: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf',
-      ),
-      DecorationItemModel(
-        id: 'd4',
-        name: 'Golden Crystal Table Centerpiece',
-        category: 'Centerpieces',
-        themeName: 'Modern Golden Theme',
-        description: 'Tall golden candelabra with fresh eucalyptus & orchids.',
-        price: 15000.0,
-        imageUrl: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622',
-      ),
-      DecorationItemModel(
-        id: 'd5',
-        name: 'Garden Canopy Fairy Lights',
-        category: 'Lighting',
-        themeName: 'Garden Wedding Theme',
-        description: 'Thousands of twinkling warm LED fairy lights covering ceiling.',
-        price: 20000.0,
-        imageUrl: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3',
-        isSelected: true,
-      ),
-    ];
+  Future<List<WeddingVendorPackage>> _fetchPackages() async =>
+      _publishedPackages = await repository.listPackages();
 
-    // Catering
-    _cateringPackages = [
-      CateringItemModel(
-        id: 'c1',
-        packageName: 'Royal Shahi Buffet Menu',
-        perPersonPrice: 650.0,
-        appetizers: ['Chicken Reshmi Kebab', 'Paneer Tikka', 'Borhani'],
-        mainCourse: ['Special Mutton Kacchi Biryani', 'Chicken Roast', 'Beef Bhuna'],
-        riceDishes: ['Shahi Basmati Kacchi', 'Plain Polao'],
-        meatDishes: ['Mutton Kacchi', 'Chicken Roast', 'Beef Rezala'],
-        fishDishes: ['Vetki Fish Fry'],
-        vegetables: ['Shahi Mixed Vegetable'],
-        desserts: ['Jorda', 'Firni', 'Ice Cream'],
-        drinks: ['Borhani', 'Soft Drinks', 'Mineral Water'],
-      ),
-      CateringItemModel(
-        id: 'c2',
-        packageName: 'Grand International Fusion Menu',
-        perPersonPrice: 950.0,
-        appetizers: ['Prawn Thermidor', 'Chicken Satay', 'Fresh Salad Bar'],
-        mainCourse: ['Mutton Kacchi', 'Grilled Salmon', 'Beef Steak Medallions'],
-        riceDishes: ['Kacchi Biryani', 'Fried Rice'],
-        meatDishes: ['Mutton Kacchi', 'Chicken Roast'],
-        fishDishes: ['Butter Garlic Prawns', 'Vetki Fry'],
-        vegetables: ['Sauteed Vegetables', 'Creamy Mushroom'],
-        desserts: ['Gourmet Pastries', 'Firni', 'Chocolate Fountain'],
-        drinks: ['Live Mocktail Bar', 'Coffee & Tea Station'],
-      ),
-    ];
-
-    // Photography
-    _photographyServices = [
-      PhotographyServiceModel(
-        id: 'p1',
-        title: 'Cinematic Photography & Film',
-        description: '2 Lead Photographers + 1 Cinematographer for 4K video recording.',
-        price: 35000.0,
-        duration: 'Full Wedding Day (up to 8 Hours)',
-        portfolioImages: [
-          'https://images.unsplash.com/photo-1537633552985-df8429e8048b',
-          'https://images.unsplash.com/photo-1606800052052-a08af7148866',
-        ],
-        isBooked: true,
-      ),
-      PhotographyServiceModel(
-        id: 'p2',
-        title: 'Pre-Wedding & Outdoor Couple Shoot',
-        description: 'Scenic outdoor couple photoshoot with drone cinematic teaser.',
-        price: 20000.0,
-        duration: 'Half Day (4 Hours)',
-        portfolioImages: [
-          'https://images.unsplash.com/photo-1519741497674-611481863552',
-        ],
-      ),
-      PhotographyServiceModel(
-        id: 'p3',
-        title: '4K Drone Aerial Coverage',
-        description: 'Aerial drone footage of venue entrance, fireworks & stage.',
-        price: 15000.0,
-        duration: 'Event Coverage',
-        portfolioImages: [],
-        isBooked: true,
-      ),
-    ];
-
-    // Entertainment
-    _entertainmentOptions = [
-      EntertainmentOptionModel(
-        id: 'e1',
-        name: 'Live DJ & Concert Sound System',
-        category: 'DJ',
-        description: 'Professional DJ with energetic dance playlist & laser show.',
-        price: 20000.0,
-        duration: '3 Hours',
-        imageUrl: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819',
-        isSelected: true,
-      ),
-      EntertainmentOptionModel(
-        id: 'e2',
-        name: 'Acoustic Band & Live Singer',
-        category: 'Live Band',
-        description: 'Live romantic acoustic band for dinner background music.',
-        price: 35000.0,
-        duration: '2 Hours',
-        imageUrl: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6',
-        isSelected: true,
-      ),
-      EntertainmentOptionModel(
-        id: 'e3',
-        name: 'Cold Pyro Sparkler & Fog Blast Effects',
-        category: 'Special Effects',
-        description: '6 cold pyro blasts during entrance & cake cutting.',
-        price: 12000.0,
-        duration: 'Entrance Moment',
-        imageUrl: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30',
-      ),
-    ];
-
+  WeddingWizardProvider({
+    this.repository = const WeddingMarketplaceRepository(),
+  }) {
     _notifications = [];
-
     // Create Clean Initial Zero-Event Booking Object
     _booking = WeddingBookingModel(
       weddingId: '',
@@ -302,7 +103,10 @@ class WeddingWizardProvider extends ChangeNotifier {
   }
 
   // --- Fetch User Saved Wedding Event From Supabase Database ---
-  Future<void> loadUserWeddingFromSupabase(String? userId, {dynamic ecoProvider}) async {
+  Future<void> loadUserWeddingFromSupabase(
+    String? userId, {
+    dynamic ecoProvider,
+  }) async {
     if (userId == null || userId.isEmpty) {
       resetForNewUser();
       if (ecoProvider != null) ecoProvider.clearSessionData();
@@ -313,10 +117,14 @@ class WeddingWizardProvider extends ChangeNotifier {
     try {
       final data = await SupabaseDatabaseService.fetchUserWedding(userId);
       if (data != null && data.isNotEmpty) {
-        final weddingId = data['id'] ?? 'WED-${(100000 + Random().nextInt(899999)).toString()}';
+        final weddingId =
+            data['id'] ??
+            'WED-${(100000 + Random().nextInt(899999)).toString()}';
 
         // Fetch guests for this wedding from Supabase guests table
-        final guestRows = await SupabaseDatabaseService.fetchGuestsByWeddingId(weddingId);
+        final guestRows = await SupabaseDatabaseService.fetchGuestsByWeddingId(
+          weddingId,
+        );
         final loadedGuests = guestRows.map((json) {
           return WeddingGuestModel(
             id: json['id'] ?? '',
@@ -339,7 +147,9 @@ class WeddingWizardProvider extends ChangeNotifier {
           groomName: data['groom_name'] ?? '',
           bridePhone: data['bride_phone'] ?? '',
           groomPhone: data['groom_phone'] ?? '',
-          weddingDate: DateTime.tryParse(data['wedding_date'] ?? '') ?? DateTime.now().add(const Duration(days: 120)),
+          weddingDate:
+              DateTime.tryParse(data['wedding_date'] ?? '') ??
+              DateTime.now().add(const Duration(days: 120)),
           weddingTime: data['wedding_time'] ?? '06:00 PM',
           weddingType: WeddingType.values.firstWhere(
             (e) => e.name == data['wedding_type'],
@@ -350,23 +160,34 @@ class WeddingWizardProvider extends ChangeNotifier {
           bridePhotoUrl: data['bride_photo_url'],
           groomPhotoUrl: data['groom_photo_url'],
           coverPhotoUrl: data['cover_photo_url'],
-          selectedVenue: data['venue_name'] != null ? VenueModel(
-            id: 'v_supabase',
-            name: data['venue_name'],
-            location: data['venue_location'] ?? 'Dhaka',
-            capacity: data['expected_guest_count'] ?? 300,
-            rating: 4.9,
-            price: 85000.0,
-            venueType: VenueType.indoor,
-            facilities: ['AC', 'Bridal Suite'],
-            imageUrl: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3',
-            description: 'Venue selected via Supabase',
-          ) : null,
+          selectedVenue: data['venue_name'] != null
+              ? VenueModel(
+                  id: 'v_supabase',
+                  name: data['venue_name'],
+                  location: data['venue_location'] ?? '',
+                  capacity: 0,
+                  rating: 0,
+                  price: 0,
+                  venueType: VenueType.indoor,
+                  facilities: const [],
+                  imageUrl: '',
+                  description: 'Venue selected via Supabase',
+                )
+              : null,
           guestsList: loadedGuests, // Real guests from Supabase!
-          totalPlannedBudget: (data['total_planned_budget'] as num?)?.toDouble() ?? 400000.0,
+          totalPlannedBudget:
+              (data['total_planned_budget'] as num?)?.toDouble() ?? 400000.0,
           isConfirmed: data['is_confirmed'] ?? true,
         );
-        _currentStep = 15; // Set to Dashboard ready
+        try {
+          final plan = await repository.loadWeddingManagerPlan(weddingId);
+          if (plan != null) _restoreCatalogSelections(plan);
+          managerPlanUnavailable = false;
+        } catch (error) {
+          managerPlanUnavailable = true;
+          debugPrint('Could not load saved Wedding Manager selections: $error');
+        }
+        _currentStep = _booking.requiresDashboardPayment ? 12 : 15;
         notifyListeners();
       } else {
         // Event was deleted in Supabase -> Reset to clean 0-event state!
@@ -377,8 +198,44 @@ class WeddingWizardProvider extends ChangeNotifier {
     }
   }
 
+  void _restoreCatalogSelections(Map<String, dynamic> plan) {
+    final choices = (plan['vendor_choices'] as List)
+        .cast<Map<String, dynamic>>()
+        .map(WeddingVendorListing.fromJson);
+    for (final vendor in choices) {
+      switch (vendor.category) {
+        case WeddingVendorCategory.venue:
+          _booking.selectedVenue = directoryVenue(vendor);
+        case WeddingVendorCategory.catering:
+          _booking.selectedCateringPackage = directoryCatering(vendor);
+        case WeddingVendorCategory.decoration:
+          _booking.selectedDecorations.add(directoryDecoration(vendor));
+        case WeddingVendorCategory.photography:
+          _booking.selectedMediaServices.add(directoryPhotography(vendor));
+      }
+    }
+    _booking.specialFoodRequirements = plan['food_requirements'] as String;
+    _booking.packageOrderId = plan['package_order_id'] as String?;
+    _booking.requiresDashboardPayment = plan['payment_required_at'] != null;
+    if (plan['package_snapshot'] case final Map<String, dynamic> snapshot) {
+      final package = WeddingVendorPackage.fromJson(snapshot);
+      _booking.selectedPackage = marketplaceOption(package);
+      if (package.templateKey != null && package.venue != null) {
+        _booking.selectedVenue = packageVenue(package.venue!);
+      }
+    }
+  }
+
   // --- Reset State For New User Account ---
   void resetForNewUser() {
+    _directory = const [];
+    _publishedPackages = const [];
+    _packageLoad = null;
+    _directoryLoad = null;
+    _requestId = null;
+    _venueBeforePackage = null;
+    planError = null;
+    managerPlanUnavailable = false;
     _currentStep = 0;
     _booking = WeddingBookingModel(
       weddingId: '',
@@ -408,9 +265,14 @@ class WeddingWizardProvider extends ChangeNotifier {
 
   // --- Start New Booking Creation Wizard ---
   void startNewBookingWizard() {
+    _packageLoad = null;
+    _directoryLoad = null;
+    _requestId = null;
+    _venueBeforePackage = null;
+    planError = null;
+    managerPlanUnavailable = false;
     _currentStep = 1;
-    final randomDigits = (100000 + Random().nextInt(899999)).toString();
-    final freshEventId = 'WED-$randomDigits';
+    final freshEventId = _newWeddingId();
     _booking = WeddingBookingModel(
       weddingId: freshEventId,
       brideName: '',
@@ -422,15 +284,15 @@ class WeddingWizardProvider extends ChangeNotifier {
       weddingType: WeddingType.royal,
       expectedGuestCount: 300,
       description: 'Our special dream wedding celebration.',
-      selectedVenue: _venues.isNotEmpty ? _venues[0] : null,
-      selectedPackage: _packages.length > 1 ? _packages[1] : null,
-      selectedDecorations: _decorations.isNotEmpty ? [_decorations[0]] : [],
-      selectedCateringPackage: _cateringPackages.isNotEmpty ? _cateringPackages[0] : null,
+      selectedVenue: null,
+      selectedPackage: null,
+      selectedDecorations: [],
+      selectedCateringPackage: null,
       guestsList: [],
-      selectedMediaServices: _photographyServices.isNotEmpty ? [_photographyServices[0]] : [],
-      selectedEntertainment: _entertainmentOptions.isNotEmpty ? [_entertainmentOptions[0]] : [],
+      selectedMediaServices: [],
+      selectedEntertainment: [],
       tasksList: _createDefaultTasks(),
-      totalPlannedBudget: 400000.0,
+      totalPlannedBudget: 0,
       paymentHistory: [],
       isConfirmed: false,
     );
@@ -444,28 +306,28 @@ class WeddingWizardProvider extends ChangeNotifier {
         title: 'Select Wedding Venue',
         dueDate: DateTime.now().subtract(const Duration(days: 20)),
         priority: TaskPriority.high,
-        status: TaskStatus.completed,
+        status: TaskStatus.pending,
       ),
       WeddingTaskModel(
         id: 't2',
         title: 'Book Stage & Floral Decoration',
         dueDate: DateTime.now().subtract(const Duration(days: 10)),
         priority: TaskPriority.high,
-        status: TaskStatus.completed,
+        status: TaskStatus.pending,
       ),
       WeddingTaskModel(
         id: 't3',
         title: 'Book Catering Menu',
         dueDate: DateTime.now().subtract(const Duration(days: 5)),
         priority: TaskPriority.high,
-        status: TaskStatus.completed,
+        status: TaskStatus.pending,
       ),
       WeddingTaskModel(
         id: 't4',
         title: 'Book Photographer & Videographer',
         dueDate: DateTime.now(),
         priority: TaskPriority.medium,
-        status: TaskStatus.completed,
+        status: TaskStatus.pending,
       ),
       WeddingTaskModel(
         id: 't5',
@@ -525,7 +387,9 @@ class WeddingWizardProvider extends ChangeNotifier {
 
   void previousStep() {
     if (_currentStep > 0) {
-      _currentStep--;
+      _currentStep = _currentStep == 11 && usesCompletePackage
+          ? 3
+          : _currentStep - 1;
       notifyListeners();
     }
   }
@@ -546,7 +410,7 @@ class WeddingWizardProvider extends ChangeNotifier {
     _booking.groomName = groomName;
     _booking.bridePhone = bridePhone;
     _booking.groomPhone = groomPhone;
-    _booking.weddingDate = weddingDate;
+    if (_booking.packageOrderId == null) _booking.weddingDate = weddingDate;
     _booking.weddingTime = weddingTime;
     _booking.weddingType = weddingType;
     _booking.expectedGuestCount = expectedGuestCount;
@@ -556,19 +420,66 @@ class WeddingWizardProvider extends ChangeNotifier {
 
   // --- Step 3: Venue Selection ---
   void selectVenue(VenueModel venue) {
+    if (usesCompletePackage && _booking.packageOrderId != null) return;
+    if (usesCompletePackage && _booking.packageOrderId == null) {
+      selectPackage(null);
+    }
     _booking.selectedVenue = venue;
     notifyListeners();
   }
 
   // --- Step 4: Package Selection ---
-  void selectPackage(WeddingPackageModel pkg) {
+  void selectPackage(WeddingPackageModel? pkg) {
+    if (_booking.packageOrderId != null || _booking.requiresDashboardPayment) {
+      return;
+    }
+    if (_booking.selectedPackage?.id != pkg?.id) _requestId = null;
+    if (_booking.selectedVenue?.id == 'package-venue') {
+      _booking.selectedVenue = _venueBeforePackage;
+    }
     _booking.selectedPackage = pkg;
+    if (pkg?.marketplacePackage case final package?) {
+      if (package.venue case final venue?) {
+        _venueBeforePackage = _booking.selectedVenue;
+        _booking.selectedVenue = packageVenue(venue);
+      }
+    }
     notifyListeners();
   }
 
-  // --- Step 5: Decoration Selection ---
+  void chooseDirectoryVendor(WeddingVendorListing listing) {
+    switch (listing.category) {
+      case WeddingVendorCategory.venue:
+        selectVenue(directoryVenue(listing));
+        return;
+      case WeddingVendorCategory.catering:
+        _booking.selectedCateringPackage = directoryCatering(listing);
+      case WeddingVendorCategory.decoration:
+        _booking.selectedDecorations = [directoryDecoration(listing)];
+      case WeddingVendorCategory.photography:
+        _booking.selectedMediaServices = [directoryPhotography(listing)];
+    }
+    notifyListeners();
+  }
+
+  void clearDirectoryVendor(WeddingVendorCategory category) {
+    switch (category) {
+      case WeddingVendorCategory.venue:
+        _booking.selectedVenue = null;
+      case WeddingVendorCategory.catering:
+        _booking.selectedCateringPackage = null;
+      case WeddingVendorCategory.decoration:
+        _booking.selectedDecorations = [];
+      case WeddingVendorCategory.photography:
+        _booking.selectedMediaServices = [];
+    }
+    notifyListeners();
+  }
+
   void toggleDecoration(DecorationItemModel item) {
-    final index = _booking.selectedDecorations.indexWhere((d) => d.id == item.id);
+    final index = _booking.selectedDecorations.indexWhere(
+      (d) => d.id == item.id,
+    );
     if (index != -1) {
       _booking.selectedDecorations.removeAt(index);
     } else {
@@ -578,7 +489,11 @@ class WeddingWizardProvider extends ChangeNotifier {
   }
 
   // --- Step 6: Catering Selection ---
-  void selectCateringPackage(CateringItemModel catering, int guestsCount, String specialReq) {
+  void selectCateringPackage(
+    CateringItemModel? catering,
+    int guestsCount,
+    String specialReq,
+  ) {
     _booking.selectedCateringPackage = catering;
     _booking.expectedGuestCount = guestsCount;
     _booking.specialFoodRequirements = specialReq;
@@ -588,15 +503,17 @@ class WeddingWizardProvider extends ChangeNotifier {
   // --- Step 7: Guest Management ---
   void addGuest(WeddingGuestModel guest) {
     _booking.guestsList.add(guest);
-    SupabaseDatabaseService.submitGuestRSVP(
-      weddingId: _booking.weddingId,
-      name: guest.name,
-      phone: guest.phone,
-      status: guest.rsvpStatus,
-      attendeesCount: guest.numberOfGuests,
-      mealPref: 'Regular',
-      specialRequest: '',
-    );
+    if (_booking.isConfirmed) {
+      SupabaseDatabaseService.submitGuestRSVP(
+        weddingId: _booking.weddingId,
+        name: guest.name,
+        phone: guest.phone,
+        status: guest.rsvpStatus,
+        attendeesCount: guest.numberOfGuests,
+        mealPref: 'Regular',
+        specialRequest: '',
+      );
+    }
     notifyListeners();
   }
 
@@ -622,7 +539,9 @@ class WeddingWizardProvider extends ChangeNotifier {
   }
 
   void updateMediaService(PhotographyServiceModel service) {
-    final idx = _booking.selectedMediaServices.indexWhere((s) => s.id == service.id);
+    final idx = _booking.selectedMediaServices.indexWhere(
+      (s) => s.id == service.id,
+    );
     if (idx != -1) {
       _booking.selectedMediaServices[idx] = service;
       notifyListeners();
@@ -635,7 +554,9 @@ class WeddingWizardProvider extends ChangeNotifier {
   }
 
   void toggleMediaService(PhotographyServiceModel service) {
-    final idx = _booking.selectedMediaServices.indexWhere((s) => s.id == service.id);
+    final idx = _booking.selectedMediaServices.indexWhere(
+      (s) => s.id == service.id,
+    );
     if (idx != -1) {
       _booking.selectedMediaServices.removeAt(idx);
     } else {
@@ -646,7 +567,9 @@ class WeddingWizardProvider extends ChangeNotifier {
 
   // --- Step 9: Entertainment Selection ---
   void toggleEntertainmentOption(EntertainmentOptionModel option) {
-    final idx = _booking.selectedEntertainment.indexWhere((e) => e.id == option.id);
+    final idx = _booking.selectedEntertainment.indexWhere(
+      (e) => e.id == option.id,
+    );
     if (idx != -1) {
       _booking.selectedEntertainment.removeAt(idx);
     } else {
@@ -680,7 +603,9 @@ class WeddingWizardProvider extends ChangeNotifier {
 
   // --- Step 11: Budget Management ---
   void setTotalPlannedBudget(double budget) {
+    if (!budget.isFinite || budget < 0 || budget > 9999999999.99) return;
     _booking.totalPlannedBudget = budget;
+    planError = null;
     notifyListeners();
   }
 
@@ -736,18 +661,53 @@ class WeddingWizardProvider extends ChangeNotifier {
   }
 
   // --- Step 14 & 15: Final Confirmation ---
-  void confirmWeddingBooking({String? userId}) {
-    _booking.isConfirmed = true;
-    if (_booking.weddingId.trim().isEmpty) {
-      final randomDigits = (100000 + Random().nextInt(899999)).toString();
-      _booking.weddingId = 'WED-$randomDigits';
+  String _newWeddingId() =>
+      'WED-${const Uuid().v4().replaceAll('-', '').substring(0, 12).toUpperCase()}';
+
+  Future<void> confirmWeddingBooking() =>
+      _commitWeddingBooking(requirePayment: false);
+
+  Future<void> startWeddingPayment() =>
+      _commitWeddingBooking(requirePayment: true);
+
+  Future<void> _commitWeddingBooking({required bool requirePayment}) async {
+    if (savingPlan) return;
+    final active = _booking;
+    if (active.isOverBudget) {
+      planError = 'Change your selections or budget limit before saving.';
+      notifyListeners();
+      return;
     }
-    _currentStep = 14; // Confirmation screen step
-
-    // Sync to Supabase Database
-    SupabaseDatabaseService.upsertWedding(_booking, userId: userId);
-
+    if (active.weddingId.isEmpty) active.weddingId = _newWeddingId();
+    savingPlan = true;
+    planError = null;
     notifyListeners();
+    try {
+      if (marketplacePackage != null) _requestId ??= const Uuid().v4();
+      final orderId = requirePayment
+          ? await repository.startWeddingManagerPayment(
+              active,
+              requestId: _requestId,
+            )
+          : await repository.saveWeddingManagerPlan(
+              active,
+              requestId: _requestId,
+            );
+      if (!identical(active, _booking)) return;
+      active.packageOrderId = orderId;
+      active.isConfirmed = true;
+      if (requirePayment) active.requiresDashboardPayment = true;
+      _currentStep = requirePayment ? 12 : 14;
+    } catch (error) {
+      if (identical(active, _booking)) {
+        planError = error is PostgrestException && error.code == 'P0001'
+            ? error.message
+            : 'Could not save your wedding plan. Your selections are still here. Try saving again.';
+      }
+    } finally {
+      savingPlan = false;
+      notifyListeners();
+    }
   }
 
   // --- Cancel and Delete Active Wedding Event ---

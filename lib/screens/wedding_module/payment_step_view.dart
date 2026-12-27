@@ -6,6 +6,8 @@ import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../widgets/vowora_payment_gateway_sheet.dart';
 import '../../widgets/wedding_payment_method_picker.dart';
+import '../wedding_ecosystem/wedding_client_request_screen.dart';
+import 'wedding_manager_payment_flow.dart';
 
 class PaymentStepView extends StatelessWidget {
   const PaymentStepView({super.key});
@@ -14,6 +16,28 @@ class PaymentStepView extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = Provider.of<WeddingWizardProvider>(context);
     final booking = provider.booking;
+    if (!booking.isConfirmed || booking.requiresDashboardPayment) {
+      return const WeddingManagerPaymentFlow();
+    }
+    if (booking.packageOrderId case final requestId?) {
+      return ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          OutlinedButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute<void>(
+                builder: (_) => WeddingClientRequestScreen(
+                  requestId: requestId,
+                  repository: provider.repository,
+                ),
+              ),
+            ),
+            child: const Text('Open wedding request'),
+          ),
+        ],
+      );
+    }
     final payments = booking.paymentHistory;
 
     return SingleChildScrollView(
@@ -226,9 +250,7 @@ class PaymentStepView extends StatelessWidget {
     final booking = provider.booking;
     VoworaPaymentGatewaySheet.show(
       context,
-      payableAmount: booking.remainingBalance > 0
-          ? booking.remainingBalance
-          : booking.totalEstimatedCost,
+      payableAmount: booking.remainingBalance,
       serviceTitle: 'Wedding Package & Services Settlement',
       weddingId: booking.weddingId,
       initialCategory: initialCategory,

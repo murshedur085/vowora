@@ -5,12 +5,52 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vowora/core/theme/studio_theme.dart';
 import 'package:vowora/models/birthday/birthday_gift.dart';
 import 'package:vowora/models/birthday/birthday_task.dart';
+import 'package:vowora/models/wedding_booking_model.dart';
+import 'package:vowora/models/wedding_vendor_listing.dart';
+import 'package:vowora/services/wedding_marketplace_repository.dart';
 import 'package:vowora/providers/birthday_provider.dart';
 import 'package:vowora/providers/auth_provider.dart';
 import 'package:vowora/providers/wedding_wizard_provider.dart';
 import 'package:vowora/screens/auth/signup_screen.dart';
 import 'package:vowora/screens/birthday/services/birthday_service.dart';
 import 'package:vowora/screens/wedding_module/main_wedding_dashboard_view.dart';
+
+class _DashboardCatalog extends WeddingMarketplaceRepository {
+  @override
+  Future<List<WeddingVendorListing>> listSylhetVendors() async => [
+    WeddingVendorListing(
+      category: WeddingVendorCategory.decoration,
+      name: 'Sylhet Decor',
+      location: 'Sylhet',
+      description: 'Wedding stage and entrance styling',
+      phone: '+8801710000000',
+      source: Uri.parse('https://example.com/decor'),
+      sourceType: 'official',
+      contactSource: null,
+      checkedOn: DateTime(2026, 12, 26),
+      price: 30000,
+      estimated: true,
+      priceScope: 'One event',
+    ),
+  ];
+}
+
+class _DashboardPlanner extends WeddingWizardProvider {
+  _DashboardPlanner() : super(repository: _DashboardCatalog());
+
+  @override
+  List<EntertainmentOptionModel> get entertainmentOptions => [
+    EntertainmentOptionModel(
+      id: 'band',
+      name: 'Wedding band',
+      category: 'Music',
+      description: 'Live wedding music',
+      price: 10000,
+      duration: '2 hours',
+      imageUrl: '',
+    ),
+  ];
+}
 
 void main() {
   testWidgets('tapping the signup consent label toggles its checkbox', (
@@ -46,14 +86,15 @@ void main() {
   testWidgets(
     'dashboard selection checks and unchecks without closing either sheet',
     (tester) async {
-      final provider = WeddingWizardProvider();
+      final provider = _DashboardPlanner();
+      await provider.loadDirectory();
       addTearDown(provider.dispose);
       tester.view.physicalSize = const Size(390, 844);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
-        ChangeNotifierProvider.value(
+        ChangeNotifierProvider<WeddingWizardProvider>.value(
           value: provider,
           child: MaterialApp(
             theme: StudioTheme.light(wedding: true),

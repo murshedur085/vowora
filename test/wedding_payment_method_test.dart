@@ -85,7 +85,11 @@ void main() {
       (tester) async {
         await tester.pumpWidget(
           ChangeNotifierProvider(
-            create: (_) => WeddingWizardProvider(),
+            create: (_) {
+              final provider = WeddingWizardProvider();
+              provider.booking.isConfirmed = true;
+              return provider;
+            },
             child: MaterialApp(
               theme: StudioTheme.light(wedding: true),
               home: dashboard

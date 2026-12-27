@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
+import '../../models/wedding_manager_step.dart';
 
 // Step Views
 import 'wedding_entry_step_view.dart';
@@ -20,7 +21,7 @@ import 'invitation_step_view.dart';
 import 'payment_step_view.dart';
 import 'wedding_summary_step_view.dart';
 import 'wedding_confirmation_step_view.dart';
-import 'main_wedding_dashboard_view.dart';
+import 'wedding_dashboard_access.dart';
 
 class WeddingWizardHostScreen extends StatelessWidget {
   const WeddingWizardHostScreen({super.key});
@@ -29,6 +30,7 @@ class WeddingWizardHostScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = Provider.of<WeddingWizardProvider>(context);
     final step = provider.currentStep;
+    if (step == 15) return const WeddingDashboardAccess();
 
     Widget currentBody;
     switch (step) {
@@ -77,9 +79,6 @@ class WeddingWizardHostScreen extends StatelessWidget {
       case 14:
         currentBody = const WeddingConfirmationStepView();
         break;
-      case 15:
-        currentBody = const MainWeddingDashboardView();
-        break;
       default:
         currentBody = const WeddingEntryStepView();
     }
@@ -90,15 +89,23 @@ class WeddingWizardHostScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: StudioTheme.weddingCanvas,
         elevation: 0,
-        leading: step > 0 && step != 15
+        leading: step > 0 && !provider.booking.requiresDashboardPayment
             ? IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.weddingInk),
-                onPressed: () {
-                  provider.previousStep();
-                },
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: StudioTheme.weddingInk,
+                ),
+                onPressed: provider.savingPlan
+                    ? null
+                    : () {
+                        provider.previousStep();
+                      },
               )
             : IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, color: StudioTheme.weddingInk),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  color: StudioTheme.weddingInk,
+                ),
                 onPressed: () => Navigator.pop(context),
               ),
         title: Column(
@@ -110,7 +117,7 @@ class WeddingWizardHostScreen extends StatelessWidget {
             ),
             if (step > 0 && step < 14)
               Text(
-                'Step $step of 13 • ${_getStepTitle(step)}',
+                'Step $step of 13 • ${WeddingManagerStep.values[step - 1].title}',
                 style: GoogleFonts.plusJakartaSans(
                   color: StudioTheme.weddingAccent,
                   fontSize: 10,
@@ -122,38 +129,5 @@ class WeddingWizardHostScreen extends StatelessWidget {
       ),
       body: SafeArea(child: currentBody),
     );
-  }
-
-  String _getStepTitle(int step) {
-    switch (step) {
-      case 1:
-        return 'Couple Details';
-      case 2:
-        return 'Venue Selection';
-      case 3:
-        return 'Package Selection';
-      case 4:
-        return 'Decoration';
-      case 5:
-        return 'Catering Menu';
-      case 6:
-        return 'Guest Management';
-      case 7:
-        return 'Photography';
-      case 8:
-        return 'Entertainment';
-      case 9:
-        return 'Planning Checklist';
-      case 10:
-        return 'Budget Tracking';
-      case 11:
-        return 'Digital Invitation';
-      case 12:
-        return 'Payment & Receipts';
-      case 13:
-        return 'Summary & Confirm';
-      default:
-        return 'Wedding Hub';
-    }
   }
 }

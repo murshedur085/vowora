@@ -196,25 +196,25 @@ class SupabaseService {
   }
 
   // ===== Fetch user from database =====
-  /// Supabase-এর users টেবিল থেকে সম্পূর্ণ প্রোফাইল আনে
   static Future<Map<String, dynamic>?> fetchUserProfile(String userId) async {
     if (!_isInitialized) return null;
     try {
       final response = await client
-          .from('users')
+          .from('profiles')
+          .select()
+          .eq('id', userId)
+          .maybeSingle();
+      if (response != null) return response;
+    } catch (_) {}
+
+    try {
+      final response = await client
+          .from('wedding_profiles')
           .select()
           .eq('id', userId)
           .maybeSingle();
       return response;
-    } on PostgrestException catch (e) {
-      if (kDebugMode) {
-        print('❌ Error fetching profile: ${e.message}');
-      }
-      return null;
-    } catch (e) {
-      if (kDebugMode) {
-        print('❌ Error fetching profile: $e');
-      }
+    } catch (_) {
       return null;
     }
   }

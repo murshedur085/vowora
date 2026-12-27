@@ -28,7 +28,7 @@ static const String supabaseAnonKey = 'your-anon-public-key-here';
 
 ## Step 4: Run SQL Migration & Enable Row Level Security (RLS)
 1. Open your Supabase Dashboard -> **SQL Editor**.
-2. Click **New Query**, paste the contents of `supabase_schema.sql` (found in the root directory).
+2. For a fresh project, click **New Query** and paste `supabase_schema.sql`. For an existing project, apply the relevant incremental migration. The base schema contains data-clearing statements.
 3. Click **Run**. This will automatically create:
    - `profiles`
    - `wedding_profiles`
@@ -38,6 +38,61 @@ static const String supabaseAnonKey = 'your-anon-public-key-here';
    - `checklist_tasks`
    - `timeline_events`
    - Automated `on_auth_user_created` trigger for profile initialization.
+
+### Wedding account roles
+
+Run `supabase_wedding_account_roles_migration.sql` once in the SQL Editor. The migration preserves existing records and assigns the Client role to existing accounts that lack a Wedding role. It can be rerun without resetting assigned roles.
+
+To appoint a Wedding administrator, create or locate the intended account under **Authentication → Users**. Copy its UUID. In **Table Editor → wedding_account_roles**, find that UUID in `user_id` and change `role` to `admin`. The assigned person signs in through the same Vowora Login screen. Promotion and revocation are picked up the next time the account enters Home. The Admin Panel's account-count request checks the current database role on every call.
+
+See [Wedding role routing and report diagrams](docs/wedding-account-routing.md).
+
+### Wedding packages and orders
+
+After the Wedding role migration, run `supabase_wedding_marketplace_migration.sql` in SQL Editor. It creates the package catalog, order records, and the order request and confirmation functions. Existing Wedding bookings remain in their original tables.
+
+Publish an offer under **Vendor Home → Packages**. A Client selects it in **Wedding Manager → Step 3** and sends the request from **Payment & Receipts**. Confirm it under **Vendor Home → Incoming Orders**. The Client can refresh the payment status in Wedding Manager, and the Admin Panel shows vendor-confirmed requests.
+
+See [Wedding marketplace workflow and ER diagram](docs/wedding-marketplace.md).
+
+### Sylhet Wedding vendor directory
+
+Run `supabase_sylhet_wedding_vendor_directory.sql` in SQL Editor to populate venue, decoration, catering, and photography choices in Wedding Manager. The import can be rerun and keeps publicly published prices and planning estimates distinct. See the [Sylhet source verification report](docs/sylhet-wedding-vendor-report.md).
+
+### Recommended Wedding packages
+
+Run `supabase_wedding_package_templates_migration.sql` after the Wedding marketplace migration. Apply the Sylhet directory SQL above for the venue choices. The existing Vendor account can select **Garden Essentials**, **Signature Celebration** or **Grand Reception** on **Vendor Home → Packages**. Choose a venue to prefill its area and public phone, then review the business name and suggested total before saving a draft or publishing. Each Vendor account can save one listing per template. The Admin Panel shows saved packages and vendor-confirmed orders, with the booked venue preserved when a Vendor edits a package later.
+
+### Real providers in Wedding Manager
+
+Apply `supabase_wedding_manager_catalog_migration.sql` after the directory and package template migrations. **Wedding Manager → Create Wedding** uses the real Sylhet directory in its venue, decoration, catering and photography steps. Directory selections are private planning records. The Vendor’s recommended package editor uses the same 13 headings and prefilled inclusions.
+
+Apply [the Wedding budget and photos migration](supabase_wedding_budget_and_photos_migration.sql) next. It adds sourced photo URLs, selectable vendor options with publicly listed prices, and budget tiers for published packages. Under **Venue Selection** or **Package Selection**, clients can set a budget limit and see how their choices affect the estimated total. The final save validates the same limit against the stored package and directory prices. Vendors can choose a budget tier, set an exact package price and mark included services on custom packages.
+
+After configuring Wedding order payments, apply [the Wedding Dashboard payment migration](supabase_wedding_dashboard_payment_gate_migration.sql). Complete packages continue from Step 3 to Step 11 and then to **Payment & Receipts**. Clients can also remove a package and choose individual services. For individual plans, use **Admin Panel → Individual wedding quotes** to record the agreed total and assign a coordinating vendor. Clients can open the Wedding Dashboard once the request is saved. The Payments tab shows the current status and offers **50% Half Advance** or **100% Full Payment** once the Vendor confirms the request.
+
+### Wedding payment verification and vendor payouts
+
+After the marketplace migration, apply `supabase_wedding_payments_migration.sql` in SQL Editor. Configure the merchant payment instructions and commission rate with the SQL in [Wedding payment setup and report diagram](docs/wedding-order-payments.md). No merchant destination or commission is seeded.
+
+Use a confirmed order to test **View payments** as the Client and Admin, then **View settlement** as the assigned Vendor. Client references are checked against the merchant statement before approval. Payout records are added after the transfer has completed outside Vowora.
+
+### Wedding Admin and Vendor workspaces
+
+Apply [the Wedding workspace migration](supabase_wedding_admin_workspace_migration.sql) after the Wedding payment and dashboard payment migrations. Create and confirm the Admin account under **Authentication → Users**. Supabase Auth handles the password. In SQL Editor, replace `admin@example.com` with the confirmed account's email and run:
+
+```sql
+insert into public.wedding_account_roles (user_id, role)
+select id, 'admin' from auth.users
+where lower(email) = 'admin@example.com' and email_confirmed_at is not null
+on conflict (user_id) do update set role = excluded.role;
+
+select user_id, email from public.wedding_admin_accounts;
+```
+
+The same app Login opens the Admin Panel for that account.
+
+The Admin Panel shows live Wedding account counts, order and payment records, and package activity. Admins can approve a pending payment or decline it with a reason. Vendor Home shows the signed-in vendor's package and order activity.
 
 ### Birthday booking schema
 The Birthday module uses separate tables and is not created by `supabase_schema.sql`.

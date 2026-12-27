@@ -362,6 +362,19 @@ class SupabaseDatabaseService {
     }
   }
 
+  static Stream<List<Map<String, dynamic>>>? streamAllPayments() {
+    if (!isReady) return null;
+    try {
+      return SupabaseService.client
+          .from('payment_records')
+          .stream(primaryKey: ['id'])
+          .order('created_at', ascending: false);
+    } catch (e) {
+      if (kDebugMode) debugPrint('❌ Error streaming all payments: $e');
+      return null;
+    }
+  }
+
   static Future<void> insertPaymentRecord(PaymentRecordModel payment) async {
     if (!isReady) return;
     try {

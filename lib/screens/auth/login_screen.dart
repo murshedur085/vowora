@@ -28,12 +28,16 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _rememberMe = false;
   bool _showSupportInfo = false;
   bool _isNavigating = false;
+  bool _submittingCredentials = false;
+  AuthProvider? _auth;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
       final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      _auth = authProvider;
       if (authProvider.savedEmail != null &&
           authProvider.savedEmail!.isNotEmpty) {
         _emailController.text = authProvider.savedEmail!;
@@ -46,7 +50,12 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onAuthChanged() {
-    if (!mounted || _isNavigating) return;
+    if (!mounted ||
+        _isNavigating ||
+        _submittingCredentials ||
+        ModalRoute.of(context)?.isCurrent == false) {
+      return;
+    }
     final authProvider = Provider.of<AuthProvider>(context, listen: false);
     if (authProvider.needsMfaVerification || authProvider.isMfaPending) {
       _isNavigating = true;
@@ -61,10 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    try {
-      final authProvider = Provider.of<AuthProvider>(context, listen: false);
-      authProvider.removeListener(_onAuthChanged);
-    } catch (_) {}
+    _auth?.removeListener(_onAuthChanged);
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
@@ -82,11 +88,13 @@ class _LoginScreenState extends State<LoginScreen> {
       listen: false,
     );
 
+    _submittingCredentials = true;
     final success = await authProvider.login(
       email: _emailController.text.trim(),
       password: _passwordController.text,
       rememberMe: _rememberMe,
     );
+    _submittingCredentials = false;
     if (!mounted || _isNavigating) return;
     if (authProvider.needsMfaVerification || authProvider.isMfaPending) {
       _isNavigating = true;

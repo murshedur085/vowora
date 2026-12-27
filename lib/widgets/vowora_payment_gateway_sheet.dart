@@ -280,13 +280,13 @@ class _VoworaPaymentGatewaySheetState extends State<VoworaPaymentGatewaySheet> {
                   ],
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               WeddingPaymentMethodPicker(
                 selected: _selectedCategory,
                 onSelected: (category) =>
                     setState(() => _selectedCategory = category),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: StudioTheme.card(

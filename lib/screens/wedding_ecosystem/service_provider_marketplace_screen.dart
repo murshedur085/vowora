@@ -71,17 +71,6 @@ class _ServiceProviderMarketplaceScreenState
             fontWeight: FontWeight.bold,
           ),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.dashboard_customize_rounded,
-                color: VoworaColors.champagneGold),
-            tooltip: 'Provider Dashboard',
-            onPressed: () {
-              provider.setActiveRole(UserRole.serviceProvider);
-              Navigator.pushNamed(context, AppRoutes.serviceProviderDashboard);
-            },
-          ),
-        ],
       ),
       body: SafeArea(
         child: Column(

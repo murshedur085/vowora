@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'core/services/supabase_service.dart';
 import 'core/theme/vowora_theme.dart';
@@ -12,6 +13,9 @@ import 'screens/intro_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // The booking screens format dates with the explicit 'en' locale.
+  await initializeDateFormatting('en');
 
   // Safely initialize Supabase auth and postgres services
   await SupabaseService.initialize();

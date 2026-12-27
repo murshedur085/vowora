@@ -5,6 +5,8 @@ import 'package:provider/provider.dart';
 import '../../core/theme/studio_theme.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../routes/app_routes.dart';
+import '../wedding_ecosystem/wedding_client_request_screen.dart';
+import 'wedding_budget_status.dart';
 
 class WeddingConfirmationStepView extends StatelessWidget {
   const WeddingConfirmationStepView({super.key});
@@ -46,7 +48,9 @@ class WeddingConfirmationStepView extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Your wedding booking has been confirmed with official ID.',
+            booking.packageOrderId == null
+                ? 'Your wedding plan has been saved. Contact your selected businesses for quotes and availability.'
+                : 'Your package request was sent. Track it here while the vendor reviews it.',
             textAlign: TextAlign.center,
             style: GoogleFonts.plusJakartaSans(
               color: StudioTheme.weddingAccent,
@@ -86,17 +90,56 @@ class WeddingConfirmationStepView extends StatelessWidget {
                 Divider(color: StudioTheme.weddingBorder),
                 const SizedBox(height: 12),
 
-                _buildTicketRow('Couple', '${booking.brideName} & ${booking.groomName}'),
-                _buildTicketRow('Wedding Date', DateFormat('MMM dd, yyyy').format(booking.weddingDate)),
-                _buildTicketRow('Venue', booking.selectedVenue?.name ?? 'Radisson Garden'),
-                _buildTicketRow('Expected Guests', '${booking.expectedGuestCount} Guests'),
-                _buildTicketRow('Package Tier', booking.selectedPackage?.tier ?? 'Standard'),
-                _buildTicketRow('Total Budget', '৳${booking.totalEstimatedCost.toStringAsFixed(0)}'),
-                _buildTicketRow('Booking Status', 'CONFIRMED ✓'),
+                _buildTicketRow(
+                  'Couple',
+                  '${booking.brideName} & ${booking.groomName}',
+                ),
+                _buildTicketRow(
+                  'Wedding Date',
+                  DateFormat('MMM dd, yyyy').format(booking.weddingDate),
+                ),
+                _buildTicketRow(
+                  'Venue',
+                  booking.selectedVenue?.name ?? 'Choose later',
+                ),
+                _buildTicketRow(
+                  'Expected Guests',
+                  '${booking.expectedGuestCount} Guests',
+                ),
+                _buildTicketRow(
+                  'Package',
+                  booking.selectedPackage?.name ?? 'Individual vendors',
+                ),
+                _buildTicketRow(
+                  'Estimated total',
+                  weddingBdt(booking.totalEstimatedCost),
+                ),
+                _buildTicketRow(
+                  'Status',
+                  booking.packageOrderId == null
+                      ? 'Plan saved'
+                      : 'Package requested',
+                ),
               ],
             ),
           ),
           const SizedBox(height: 28),
+          if (booking.packageOrderId case final requestId?) ...[
+            OutlinedButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => WeddingClientRequestScreen(
+                    requestId: requestId,
+                    repository: provider.repository,
+                  ),
+                ),
+              ),
+              icon: const Icon(Icons.receipt_long_outlined),
+              label: const Text('Track package request'),
+            ),
+            const SizedBox(height: 10),
+          ],
 
           // Buttons
           SizedBox(
@@ -113,11 +156,16 @@ class WeddingConfirmationStepView extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: StudioTheme.weddingAccent,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(StudioTheme.cardRadius)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(StudioTheme.cardRadius),
+                ),
               ),
               child: Text(
                 'Go to Wedding Dashboard',
-                style: GoogleFonts.plusJakartaSans(fontSize: 16, fontWeight: FontWeight.bold),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
           ),
@@ -143,14 +191,20 @@ class WeddingConfirmationStepView extends StatelessWidget {
                 child: OutlinedButton.icon(
                   onPressed: () {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Wedding Booking Link Copied! 🔗')),
+                      const SnackBar(
+                        content: Text('Wedding Booking Link Copied! 🔗'),
+                      ),
                     );
                   },
                   style: OutlinedButton.styleFrom(
                     foregroundColor: StudioTheme.weddingInk,
                     side: const BorderSide(color: StudioTheme.weddingAccent),
                   ),
-                  icon: const Icon(Icons.share_rounded, size: 16, color: StudioTheme.weddingAccent),
+                  icon: const Icon(
+                    Icons.share_rounded,
+                    size: 16,
+                    color: StudioTheme.weddingAccent,
+                  ),
                   label: const Text('Share Wedding'),
                 ),
               ),
@@ -165,10 +219,30 @@ class WeddingConfirmationStepView extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingMuted, fontSize: 12)),
-          Text(val, style: GoogleFonts.plusJakartaSans(color: StudioTheme.weddingInk, fontWeight: FontWeight.bold, fontSize: 12)),
+          Expanded(
+            child: Text(
+              label,
+              style: GoogleFonts.plusJakartaSans(
+                color: StudioTheme.weddingMuted,
+                fontSize: 12,
+              ),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 2,
+            child: Text(
+              val,
+              textAlign: TextAlign.end,
+              style: GoogleFonts.plusJakartaSans(
+                color: StudioTheme.weddingInk,
+                fontWeight: FontWeight.bold,
+                fontSize: 12,
+              ),
+            ),
+          ),
         ],
       ),
     );

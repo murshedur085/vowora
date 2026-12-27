@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/theme/studio_theme.dart';
 import '../../core/theme/vowora_theme.dart';
 import '../../core/utils/vowora_validators.dart';
+import '../../models/wedding_account_role.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/wedding_wizard_provider.dart';
 import '../../routes/app_routes.dart';
@@ -31,6 +32,7 @@ class _SignupScreenState extends State<SignupScreen> {
       TextEditingController();
 
   bool _agreeToTerms = false;
+  WeddingAccountRole _role = WeddingAccountRole.client;
   PasswordStrength _passwordStrength = PasswordStrength(
     score: 0.0,
     label: 'Weak',
@@ -77,11 +79,21 @@ class _SignupScreenState extends State<SignupScreen> {
       phone: _phoneController.text.trim(),
       location: _locationController.text.trim(),
       password: _passwordController.text,
+      role: _role,
     );
 
     if (!mounted) return;
 
-    if (success) {
+    if (success && authProvider.awaitingEmailConfirmation) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Check your email to confirm your account, then sign in.',
+          ),
+        ),
+      );
+      Navigator.pushNamedAndRemoveUntil(context, AppRoutes.login, (_) => false);
+    } else if (success) {
       final wizardProvider = Provider.of<WeddingWizardProvider>(
         context,
         listen: false,
@@ -95,7 +107,13 @@ class _SignupScreenState extends State<SignupScreen> {
           behavior: SnackBarBehavior.floating,
         ),
       );
-      Navigator.pushReplacementNamed(context, AppRoutes.weddingSetup);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        authProvider.needsMfaVerification
+            ? AppRoutes.mfaChallenge
+            : AppRoutes.home,
+        (_) => false,
+      );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -140,6 +158,32 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 const SizedBox(height: 28),
+                Text(
+                  'Account type',
+                  style: StudioTheme.heading(StudioTheme.ink, size: 16),
+                ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<WeddingAccountRole>(
+                    segments: const [
+                      ButtonSegment(
+                        value: WeddingAccountRole.client,
+                        label: Text('Client'),
+                      ),
+                      ButtonSegment(
+                        value: WeddingAccountRole.vendor,
+                        label: Text('Vendor'),
+                      ),
+                    ],
+                    selected: {_role},
+                    onSelectionChanged: authProvider.isLoading
+                        ? null
+                        : (selection) =>
+                              setState(() => _role = selection.single),
+                  ),
+                ),
+                const SizedBox(height: 18),
 
                 // ===== Full Name =====
                 VoworaTextField(
